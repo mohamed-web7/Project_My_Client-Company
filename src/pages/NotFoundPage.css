@@ -1,0 +1,41 @@
+.nf {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-12) 0;
+  text-align: center;
+  max-width: 640px;
+  margin-inline: auto;
+}
+
+.nf__code {
+  font-size: clamp(96px, 14vw, 168px);
+  font-weight: 800;
+  color: var(--c-brand-50);
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.nf__title {
+  font-size: var(--fs-h2);
+  font-weight: 700;
+  margin: 0;
+  color: var(--c-text);
+}
+
+.nf__body {
+  color: var(--c-text-2);
+  font-size: var(--fs-body);
+  line-height: var(--lh-loose);
+  margin: 0;
+  max-width: 48ch;
+}
+
+.nf__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  justify-content: center;
+  margin-top: var(--sp-3);
+}

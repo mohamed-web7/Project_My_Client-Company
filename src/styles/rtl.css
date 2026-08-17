@@ -1,0 +1,19 @@
+/* ============================================================================
+   RTL-specific overrides
+   Most layout uses CSS logical properties so this file is small by design.
+   Anything that must visually flip (icons, arrows) goes here.
+   ============================================================================ */
+
+html[dir="rtl"] {
+  /* Opt-in class for inline-SVG icons that represent a direction */
+}
+
+html[dir="rtl"] .icon-flip {
+  transform: scaleX(-1);
+}
+
+/* The few inline arrow icons that should mirror in RTL */
+html[dir="rtl"] .icon-arrow,
+html[dir="rtl"] .icon-chevron {
+  transform: scaleX(-1);
+}

@@ -1,0 +1,53 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  line-height: 1;
+  border: 1px solid transparent;
+}
+
+.badge--sm { font-size: 11px; padding: 4px 8px; }
+.badge--md { font-size: 12px; padding: 5px 10px; }
+
+.badge--neutral {
+  background: var(--c-bg);
+  color: var(--c-text-2);
+  border-color: var(--c-border);
+}
+
+.badge--brand {
+  background: var(--c-brand-50);
+  color: var(--c-brand-700);
+  border-color: var(--c-brand-100);
+}
+
+.badge--success {
+  background: rgba(22, 132, 91, 0.08);
+  color: var(--c-success);
+  border-color: rgba(22, 132, 91, 0.18);
+}
+
+.badge--warning {
+  background: rgba(217, 154, 0, 0.10);
+  color: #8C6300;
+  border-color: rgba(217, 154, 0, 0.25);
+}
+
+.badge--error {
+  background: rgba(214, 69, 69, 0.08);
+  color: var(--c-error);
+  border-color: rgba(214, 69, 69, 0.22);
+}
+
+/* Optional pulse dot for "available" status etc. */
+.badge__dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}

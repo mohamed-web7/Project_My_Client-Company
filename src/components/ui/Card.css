@@ -1,0 +1,16 @@
+.card {
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-card);
+  display: block;
+}
+
+.card--elev-0 { box-shadow: none; }
+.card--elev-1 { box-shadow: var(--shadow-1); }
+.card--elev-2 { box-shadow: var(--shadow-2); }
+.card--elev-3 { box-shadow: var(--shadow-3); }
+
+.card--pad-none { padding: 0; }
+.card--pad-sm   { padding: var(--sp-4); }
+.card--pad-md   { padding: var(--sp-6); }
+.card--pad-lg   { padding: var(--sp-8); }

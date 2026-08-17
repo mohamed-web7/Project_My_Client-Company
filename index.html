@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#071522" />
+
+    <!-- Favicon & touch icon -->
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="FEIYU INDUSTRIE — Engineered Rubber Flooring" />
+    <meta property="og:description" content="International manufacturer of rubber flooring and rubber products. Gym, playground, sports, and industrial applications." />
+    <meta property="og:image" content="/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="FEIYU INDUSTRIE — Engineered Rubber Flooring" />
+    <meta name="twitter:description" content="International manufacturer of rubber flooring and rubber products." />
+    <meta name="twitter:image" content="/og-image.jpg" />
+
+    <title>FEIYU INDUSTRIE — Engineered Rubber Flooring</title>
+    <meta name="description" content="FEIYU INDUSTRIE is an international manufacturer of rubber flooring and rubber products for gyms, playgrounds, sports facilities, and industrial applications. Request a quote for your project." />
+
+    <!-- Fonts: preconnect + display=swap -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+    />
+
+    <!-- Inline script: apply persisted language direction BEFORE React mounts to prevent FOUC. -->
+    <script>
+      (function () {
+        try {
+          var raw = localStorage.getItem('feiyu.lang');
+          var lang = raw === 'fr' || raw === 'ar' ? raw : 'en';
+          var dir = lang === 'ar' ? 'rtl' : 'ltr';
+          document.documentElement.lang = lang;
+          document.documentElement.dir = dir;
+        } catch (e) {
+          /* localStorage may be blocked; default stays en/ltr */
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

@@ -1,0 +1,35 @@
+.qc-band {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: var(--sp-7);
+  align-items: center;
+}
+
+@media (max-width: 1023.98px) {
+  .qc-band { grid-template-columns: 1fr; }
+}
+
+.qc-band__media {
+  position: relative;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--c-border);
+  background: var(--c-bg);
+}
+
+.qc-band__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.qc-band__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+
+.qc-band__text .section-heading { margin-bottom: 0; }
+
+.qc-band__text .button { align-self: flex-start; }

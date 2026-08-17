@@ -1,0 +1,36 @@
+.ui-image {
+  position: relative;
+  display: block;
+  width: 100%;
+  background: var(--c-bg);
+  border-radius: var(--radius-img);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.ui-image__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+.ui-image__img.is-cover {
+  object-fit: cover;
+  object-position: center;
+}
+
+.ui-image__fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--c-bg);
+  color: var(--c-text-3);
+}
+
+.ui-image__fallback-text {
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}

@@ -1,0 +1,27 @@
+.section {
+  position: relative;
+  padding-block: var(--section-y);
+}
+
+.section--bleed {
+  padding-block: 0;
+}
+
+.section--light { background: var(--c-bg); }
+.section--surface { background: var(--c-surface); }
+.section--deep { background: var(--c-navy); color: #fff; }
+.section--dark { background: #050C14; color: #fff; }
+
+.section--deep h1, .section--deep h2, .section--deep h3, .section--deep h4,
+.section--dark h1, .section--dark h2, .section--dark h3, .section--dark h4 {
+  color: #fff;
+}
+.section--deep p, .section--dark p { color: rgba(255, 255, 255, 0.78); }
+.section--deep .eyebrow, .section--dark .eyebrow { color: rgba(255, 255, 255, 0.55); }
+.section--deep .edn, .section--dark .edn { color: var(--c-orange); }
+
+.section--surface { border-block: 1px solid var(--c-hairline); }
+
+@media (max-width: 767.98px) {
+  .section { padding-block: calc(var(--section-y) * 0.65); }
+}

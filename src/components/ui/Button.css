@@ -1,0 +1,131 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-3);
+  border: 1px solid transparent;
+  border-radius: var(--radius-btn);
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+  letter-spacing: 0.015em;
+  line-height: 1;
+  transition:
+    background var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    padding var(--dur-fast) var(--ease-out);
+}
+
+.btn:active { transform: translateY(1px); }
+.btn:disabled, .btn[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.btn--sm { padding: 10px 18px; font-size: var(--fs-sm); }
+.btn--md { padding: 14px 24px; font-size: var(--fs-body); }
+.btn--lg { padding: 18px 32px; font-size: var(--fs-body-lg); }
+
+.btn--block { width: 100%; }
+
+.btn__icon { flex-shrink: 0; color: currentColor; }
+.btn__label { display: inline-flex; align-items: center; }
+
+/* Primary — restrained orange action. */
+.btn--primary {
+  background: var(--c-orange);
+  color: #fff;
+  border-color: var(--c-orange);
+}
+.btn--primary:hover {
+  background: var(--c-orange-600);
+  border-color: var(--c-orange-600);
+}
+
+/* Outline — used for the most common secondary action. Hairline border. */
+.btn--outline {
+  background: transparent;
+  color: var(--c-text);
+  border-color: var(--c-hairline-strong);
+}
+.btn--outline:hover {
+  background: var(--c-text);
+  color: #fff;
+  border-color: var(--c-text);
+}
+
+/* Outline-light — for ghost outlines over dark surfaces. */
+.btn--outline-light {
+  background: transparent;
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.32);
+}
+.btn--outline-light:hover {
+  background: #fff;
+  color: var(--c-text);
+  border-color: #fff;
+}
+
+/* Secondary — solid navy, used sparingly (form CTA in dark surfaces). */
+.btn--secondary {
+  background: var(--c-navy);
+  color: #fff;
+  border-color: var(--c-navy);
+}
+.btn--secondary:hover {
+  background: var(--c-navy-2);
+  border-color: var(--c-navy-2);
+}
+
+/* Ghost — text only. */
+.btn--ghost {
+  background: transparent;
+  color: var(--c-text);
+  border-color: transparent;
+  padding-inline: 6px;
+}
+.btn--ghost:hover { color: var(--c-brand); }
+
+/* Ghost-light — text only over dark surfaces. */
+.btn--ghost-light {
+  background: transparent;
+  color: #fff;
+  border-color: transparent;
+}
+.btn--ghost-light:hover { color: var(--c-orange); }
+
+/* Link — inline editorial link style with trailing arrow. */
+.btn--link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  color: var(--c-brand);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  border-bottom: 1px solid var(--c-border);
+  padding-bottom: 4px;
+}
+
+.btn--link:hover {
+  color: var(--c-text);
+  border-bottom-color: var(--c-text);
+  padding-bottom: 4px;
+}
+
+.btn--link.btn--brand {
+  color: var(--c-text);
+  border-color: var(--c-hairline-strong);
+}
+.btn--link.btn--brand:hover {
+  color: var(--c-brand);
+  border-color: var(--c-brand);
+}

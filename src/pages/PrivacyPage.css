@@ -1,0 +1,18 @@
+.privacy-prose { max-width: 760px; }
+
+.privacy-block {
+  margin-bottom: var(--sp-5);
+}
+
+.privacy-block h2 {
+  font-size: var(--fs-h5);
+  font-weight: 700;
+  margin: 0 0 var(--sp-3);
+  color: var(--c-text);
+}
+
+.privacy-block p {
+  color: var(--c-text-2);
+  line-height: var(--lh-loose);
+  margin: 0;
+}
