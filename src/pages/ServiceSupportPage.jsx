@@ -2,11 +2,14 @@
  * <ServiceSupportPage>
  * Operational service journey:
  *   1. Compact intro band.
- *   2. Eight-stage journey — 4×2 grid on desktop, vertical on mobile, with
- *      numbered chips and short, operational copy.
- *   3. Three supporting capability tiles — sample support, lead-time
- *      discipline, after-sales engineering.
- *   4. Conversion band — same shape as the QC ribbon.
+ *   2. Featured OEM/Customization block — large surface with key capabilities
+ *      (sourced from translations, no invented claims).
+ *   3. Remaining seven-stage journey grid — icons, numbers, hairline borders.
+ *   4. Supporting capability tiles — sample, lead time, after-sales.
+ *   5. Navy conversion band.
+ *
+ * The OEM step (journey.steps[1]) is rendered BOTH inside the featured block
+ * AND inside the journey grid, so the eight-stage count remains intact.
  */
 import { useLanguage } from '../i18n/LanguageContext.jsx';
 import PageHero from '../components/layout/PageHero.jsx';
@@ -15,14 +18,27 @@ import Section from '../components/layout/Section.jsx';
 import Button from '../components/ui/Button.jsx';
 import Reveal from '../components/ui/Reveal.jsx';
 import Icon from '../components/ui/Icon.jsx';
+import { img } from '../data/assets.js';
 import './ServiceSupportPage.css';
 
 const SUPPORT_ICONS = ['compass', 'sliders', 'package', 'clipboard', 'shield', 'box', 'truck', 'wrench'];
+
+const OEM_CAPABILITIES = [
+  { id: 'dimensions',  icon: 'gauge',       key: 'service.oem.dimensions' },
+  { id: 'thickness',   icon: 'layers',      key: 'service.oem.thickness' },
+  { id: 'colors',      icon: 'sliders',     key: 'service.oem.colors' },
+  { id: 'packaging',   icon: 'package',     key: 'service.oem.packaging' },
+  { id: 'branding',    icon: 'shield',      key: 'service.oem.branding' },
+];
 
 export default function ServiceSupportPage() {
   const { t, tn } = useLanguage();
   const steps = tn('service.journey.steps') || [];
   const sections = tn('service.sections') || [];
+
+  // The featured block surfaces the existing OEM step (index 1) in a wider
+  // composition; the journey grid still lists all eight stages.
+  const oem = steps[1];
 
   return (
     <>
@@ -34,6 +50,51 @@ export default function ServiceSupportPage() {
         tone="minimal"
         size="compact"
       />
+
+      {/* Featured OEM / Customization block — §38 */}
+      <Section tone="surface" aria-labelledby="svc-oem-title">
+        <Container>
+          <Reveal className="svc-oem">
+            <div className="svc-oem__media" aria-hidden="true">
+              <img src={img.matInstallation} alt="" loading="lazy" decoding="async" />
+              <span className="svc-oem__badge">
+                <Icon name="shield" size={16} />
+                <span>02</span>
+              </span>
+            </div>
+
+            <div className="svc-oem__copy">
+              <span className="edn">— {t('service.oem.eyebrow')}</span>
+              <h2 className="svc-oem__title" id="svc-oem-title">
+                {t('service.oem.title')}
+              </h2>
+              <p className="svc-oem__lede">
+                {oem ? oem.text : t('service.pageLede')}
+              </p>
+
+              <ul className="svc-oem__caps">
+                {OEM_CAPABILITIES.map((c) => (
+                  <li key={c.id} className="svc-oem__cap">
+                    <span className="svc-oem__cap-icon">
+                      <Icon name={c.icon} size={18} />
+                    </span>
+                    <span className="svc-oem__cap-label">{t(c.key)}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="svc-oem__actions">
+                <Button to="/contact" variant="primary" size="md" iconRight="arrow">
+                  {t('common.requestQuote')}
+                </Button>
+                <Button to="/products" variant="outline" size="md">
+                  {t('common.exploreProducts')}
+                </Button>
+              </div>
+            </div>
+          </Reveal>
+        </Container>
+      </Section>
 
       {/* Eight-stage operational journey */}
       <Section tone="light" aria-labelledby="svc-journey-title">
@@ -75,7 +136,7 @@ export default function ServiceSupportPage() {
       </Section>
 
       {/* Three supporting capability tiles — pulled from sections */}
-      <Section tone="surface" aria-labelledby="svc-support-title">
+      <Section tone="default" aria-labelledby="svc-support-title">
         <Container>
           <header className="svc-support__intro">
             <Reveal>

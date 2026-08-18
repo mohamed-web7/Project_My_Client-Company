@@ -1,7 +1,8 @@
 /* ============================================================================
    ContactPage — premium procurement surface
    Layout: 0.85fr sticky sidebar (info + steps) / 1.15fr form on desktop.
-   Single column on tablet. Form sits in a soft card on light surface.
+   Form sits on a deep navy gradient panel so the white form surface reads
+   with strong contrast (§48–§49).
    ============================================================================ */
 
 .contact-page__layout {
@@ -180,16 +181,34 @@ a.contact-info__value--link:hover {
 
 /* ----------------------------------------------------------- Form ----- */
 
+/* Deep navy → brand-blue gradient surface. The white form lives on top of it,
+   so the contrast reads as a "premium procurement desk" rather than a plain
+   HTML form (§48–§49). */
 .contact-form-wrap {
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   gap: var(--sp-4);
-  padding: clamp(24px, 3vw, 40px);
-  background: var(--c-surface);
-  border: 1px solid var(--c-hairline);
-  border-radius: var(--radius-img);
-  box-shadow: var(--shadow-2, 0 1px 2px rgba(7, 21, 34, 0.04),
-                            0 4px 14px rgba(7, 21, 34, 0.04));
+  padding: clamp(20px, 2.4vw, 32px);
+  background: linear-gradient(160deg, var(--c-navy) 0%, #0c2a3d 55%, #134764 100%);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-3, 0 10px 30px rgba(7, 21, 34, 0.18));
+  overflow: hidden;
+}
+
+.contact-form-wrap::before {
+  content: '';
+  position: absolute;
+  inset-block-start: -50%;
+  inset-inline-end: -15%;
+  inline-size: 60%;
+  block-size: 200%;
+  background: radial-gradient(circle, rgba(22, 119, 184, 0.28), transparent 65%);
+  z-index: -1;
+  pointer-events: none;
 }
 
 @media (max-width: 599.98px) {

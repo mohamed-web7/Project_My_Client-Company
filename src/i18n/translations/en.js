@@ -326,10 +326,13 @@ const en = {
       application: 'Application',
       allApplications: 'All applications',
       clear: 'Clear all',
+      clearSearch: 'Clear search',
       open: 'Filters',
       apply: 'Show results',
       availableOnly: 'Available only',
       activeCount: '{{count}} active',
+      search: 'Search',
+      searchPlaceholder: 'Search by product or keyword',
     },
 
     /* Product detail page sections */
@@ -784,6 +787,16 @@ const en = {
           text: 'Technical questions, warranty matters and follow-on orders stay with the same team that ran the original project.',
         },
       ],
+    },
+
+    oem: {
+      eyebrow: 'Customization & OEM',
+      title: 'Customization aligned with your project',
+      dimensions: 'Dimensions',
+      thickness: 'Thickness',
+      colors: 'Colors',
+      packaging: 'Packaging',
+      branding: 'Branding',
     },
 
     cta: {

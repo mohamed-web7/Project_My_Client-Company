@@ -2,15 +2,13 @@
  * <ProductsPage>
  * Premium industrial catalog. Visitor reaches the grid quickly.
  *
- *   1. Compact intro band — eyebrow + title + lede + controls (no giant hero).
- *   2. Refined result-bar + chip filters (with icons).
- *   3. Product grid — premium cards.
- *   4. Engineering conversion strip.
+ *   1. Compact editorial intro (no giant whitespace).
+ *   2. Search + filter bar (desktop only — mobile opens a sheet).
+ *   3. Result bar with active-filter chips.
+ *   4. Product grid — 3 columns desktop, 2 tablet, 1 mobile.
+ *   5. Engineering conversion strip.
  *
- * No duplicate category mosaic above the grid; the controlled-by filter covers
- * that surface more efficiently and saves a viewport (§21).
- *
- * Mobile (<1024px) collapses chip filters into a bottom-sheet drawer.
+ * Mobile (<1024px) collapses the filter bar into a bottom-sheet drawer.
  */
 import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
@@ -26,7 +24,6 @@ import Icon from '../components/ui/Icon.jsx';
 import products from '../data/products.js';
 import categories from '../data/categories.js';
 import categoryLabels from '../data/categoryLabels.js';
-import { img } from '../data/assets.js';
 import './ProductsPage.css';
 
 const STATUSES = [
@@ -39,6 +36,7 @@ export default function ProductsPage() {
   const { t } = useLanguage();
   const [searchParams, setSearchParams] = useSearchParams();
   const [filterOpen, setFilterOpen] = useState(false);
+  const [query, setQuery] = useState('');
 
   const category = searchParams.get('category') || '';
   const status = searchParams.get('status') || '';
@@ -47,10 +45,18 @@ export default function ProductsPage() {
     let list = products;
     if (category) list = list.filter((p) => p.category === category);
     if (status) list = list.filter((p) => p.status === status);
+    if (query.trim()) {
+      const q = query.trim().toLowerCase();
+      list = list.filter((p) => {
+        const name = t(p.nameKey).toLowerCase();
+        const desc = t(p.shortDescriptionKey || '').toLowerCase();
+        return name.includes(q) || desc.includes(q);
+      });
+    }
     return list;
-  }, [category, status]);
+  }, [category, status, query, t]);
 
-  function setQuery(next) {
+  function setQuery_(next) {
     const p = new URLSearchParams(searchParams);
     if (next.category !== undefined) {
       if (next.category === '') p.delete('category');
@@ -68,6 +74,7 @@ export default function ProductsPage() {
     p.delete('category');
     p.delete('status');
     setSearchParams(p, { replace: true });
+    setQuery('');
   }
 
   const visibleCount = items.length;
@@ -88,25 +95,48 @@ export default function ProductsPage() {
         lede={t('products.pageLede')}
       />
 
-      {/* Catalog — compact intro folded into the controls, then the grid */}
+      {/* Catalog — compact intro, then filters, then grid */}
       <section className="catalog" aria-labelledby="catalog-title">
         <Container>
-          <header className="catalog__intro">
-            <Reveal>
-              <span className="edn">02 — {t('sections.catalog')}</span>
-              <h2 className="catalog__title" id="catalog-title">
-                {t('products.listTitle')}
-              </h2>
-              <p className="catalog__lede">{t('products.listLede')}</p>
-            </Reveal>
-            <div className="catalog__intro-figure" aria-hidden="true">
-              <img src={img.productionLine} alt="" loading="eager" decoding="async" />
-            </div>
-          </header>
+          <Reveal className="catalog__intro">
+            <span className="edn">02 — {t('sections.catalog')}</span>
+            <h2 className="catalog__title" id="catalog-title">
+              {t('products.listTitle')}
+            </h2>
+            <p className="catalog__lede">{t('products.listLede')}</p>
+          </Reveal>
 
-          {/* Filter control bar — icon + label, segmented, hairline-bordered.
-              Icons clarify what each control does rather than decorate it (§20). */}
+          {/* Filter bar — search + segmented chips, hairline-bordered */}
           <div className="catalog__controls" role="group" aria-label={t('products.filters.title')}>
+            <div className="control control--search">
+              <label className="control__label" htmlFor="catalog-search">
+                <Icon name="search" size={16} className="control__icon" />
+                <span>{t('products.filters.search')}</span>
+              </label>
+              <div className="control__search">
+                <Icon name="search" size={16} className="control__search-icon" aria-hidden="true" />
+                <input
+                  id="catalog-search"
+                  type="search"
+                  className="control__search-input"
+                  placeholder={t('products.filters.searchPlaceholder')}
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  autoComplete="off"
+                />
+                {query && (
+                  <button
+                    type="button"
+                    className="control__search-clear"
+                    onClick={() => setQuery('')}
+                    aria-label={t('products.filters.clearSearch')}
+                  >
+                    ×
+                  </button>
+                )}
+              </div>
+            </div>
+
             <div className="control">
               <span className="control__label" id="cat-filter-label">
                 <Icon name="layers" size={16} className="control__icon" />
@@ -118,7 +148,7 @@ export default function ProductsPage() {
                   role="radio"
                   aria-checked={!category}
                   className={`chip ${!category ? 'is-active' : ''}`}
-                  onClick={() => setQuery({ category: '' })}
+                  onClick={() => setQuery_({ category: '' })}
                 >
                   <span className="chip__dot" aria-hidden="true" />
                   <span>{t('products.filters.allCategories')}</span>
@@ -130,7 +160,7 @@ export default function ProductsPage() {
                     role="radio"
                     aria-checked={category === c.id}
                     className={`chip ${category === c.id ? 'is-active' : ''}`}
-                    onClick={() => setQuery({ category: c.id })}
+                    onClick={() => setQuery_({ category: c.id })}
                   >
                     <span className="chip__dot" aria-hidden="true" />
                     <span>{t(categoryLabels[c.id] || c.labelKey)}</span>
@@ -152,7 +182,7 @@ export default function ProductsPage() {
                     role="radio"
                     aria-checked={status === s.id}
                     className={`chip ${status === s.id ? 'is-active' : ''}`}
-                    onClick={() => setQuery({ status: s.id })}
+                    onClick={() => setQuery_({ status: s.id })}
                   >
                     <span className="chip__dot" aria-hidden="true" />
                     <span>{t(s.key)}</span>
@@ -176,7 +206,7 @@ export default function ProductsPage() {
                 <button
                   type="button"
                   className="active-chip"
-                  onClick={() => setQuery({ category: '' })}
+                  onClick={() => setQuery_({ category: '' })}
                 >
                   <Icon name="layers" size={14} />
                   <span>{activeCategoryLabel}</span>
@@ -187,14 +217,25 @@ export default function ProductsPage() {
                 <button
                   type="button"
                   className="active-chip"
-                  onClick={() => setQuery({ status: '' })}
+                  onClick={() => setQuery_({ status: '' })}
                 >
                   <Icon name="check" size={14} />
                   <span>{activeStatusLabel}</span>
                   <span className="active-chip__x" aria-hidden="true">×</span>
                 </button>
               )}
-              {(category || status) && (
+              {query.trim() && (
+                <button
+                  type="button"
+                  className="active-chip"
+                  onClick={() => setQuery('')}
+                >
+                  <Icon name="search" size={14} />
+                  <span>{query.trim()}</span>
+                  <span className="active-chip__x" aria-hidden="true">×</span>
+                </button>
+              )}
+              {(category || status || query) && (
                 <button
                   type="button"
                   className="catalog__clear"
@@ -270,7 +311,7 @@ export default function ProductsPage() {
         activeCategory={category}
         activeStatus={status}
         onApply={(next) => {
-          setQuery(next);
+          setQuery_(next);
           setFilterOpen(false);
         }}
         onClear={() => {

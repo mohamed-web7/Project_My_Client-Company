@@ -2,6 +2,12 @@
   display: flex;
   flex-direction: column;
   gap: var(--sp-5);
+  padding: clamp(20px, 2.4vw, 32px);
+  border-radius: var(--radius-card);
+  background: var(--c-surface);
+  color: var(--c-text);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: var(--shadow-3, 0 10px 30px rgba(7, 21, 34, 0.18));
 }
 
 .quote-form__intro {
@@ -71,9 +77,9 @@
 .quote-form__select,
 .quote-form__textarea {
   width: 100%;
-  padding: 12px 14px;
-  border-radius: var(--radius-input);
-  border: 1px solid var(--c-border);
+  padding: 13px 16px;
+  border-radius: var(--radius-input, 8px);
+  border: 1px solid var(--c-border-2, #d6dde4);
   background: var(--c-surface);
   color: var(--c-text);
   font-size: var(--fs-body);
@@ -81,7 +87,7 @@
   line-height: var(--lh-snug);
   transition: border-color var(--dur-fast) var(--ease-out),
               box-shadow var(--dur-fast) var(--ease-out);
-  min-height: 48px;
+  min-height: 50px;
 }
 
 .quote-form__textarea {
@@ -94,7 +100,13 @@
 .quote-form__textarea:focus-visible {
   outline: none;
   border-color: var(--c-brand);
-  box-shadow: 0 0 0 3px var(--c-brand-50);
+  box-shadow: 0 0 0 4px rgba(22, 119, 184, 0.18);
+}
+
+.quote-form__input:hover:not(:focus-visible),
+.quote-form__select:hover:not(:focus-visible),
+.quote-form__textarea:hover:not(:focus-visible) {
+  border-color: var(--c-border-3, #b3bec9);
 }
 
 .quote-form__input[aria-invalid="true"],
@@ -127,10 +139,10 @@
   gap: var(--sp-3);
   font-size: var(--fs-sm);
   color: var(--c-text-2);
-  background: var(--c-bg);
+  background: var(--c-bg, #f7f9fb);
   padding: var(--sp-4);
   border-radius: var(--radius-card);
-  border: 1px solid var(--c-border);
+  border: 1px solid var(--c-hairline);
 }
 
 .quote-form__consent input[type="checkbox"] {
