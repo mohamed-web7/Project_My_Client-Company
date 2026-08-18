@@ -12,61 +12,70 @@ export default function ContactPage() {
   return (
     <>
       <PageHero
-        eyebrow={t('contact.pageTitle')}
+        eyebrow={t('sections.contact')}
         title={t('contact.pageTitle')}
         lede={t('contact.pageLede')}
+        sequence="06"
       />
-      <Section tone="default" size="lg">
+
+      <Section tone="light" className="contact-page__layout">
         <Container>
           <div className="contact-layout">
-            <aside className="contact-info">
-              <h2 className="contact-info__heading">{t('contact.info.title')}</h2>
+            <aside className="contact-info" aria-labelledby="contact-info-heading">
+              <span className="edn">— Reach the team</span>
+              <h2 className="contact-info__heading" id="contact-info-heading">
+                {t('contact.info.title')}
+              </h2>
+              <p className="contact-info__lede">{t('contact.pageLede')}</p>
 
-              <div className="contact-info__row">
-                <Icon name="pin" size={20} className="contact-info__icon" />
-                <div>
-                  <div className="contact-info__label">{t('contact.info.address')}</div>
-                  <div className="contact-info__value">
-                    {site.addressLines.map((line, i) => (
-                      <span key={i} className="contact-info__line">{line}</span>
-                    ))}
+              <ul className="contact-info__list">
+                <li className="contact-info__row">
+                  <Icon name="pin" size={20} className="contact-info__icon" />
+                  <div>
+                    <div className="contact-info__label">{t('contact.info.address')}</div>
+                    <div className="contact-info__value">
+                      {site.addressLines.map((line, i) => (
+                        <span key={i} className="contact-info__line">{line}</span>
+                      ))}
+                    </div>
                   </div>
-                </div>
-              </div>
+                </li>
 
-              <div className="contact-info__row">
-                <Icon name="phone" size={20} className="contact-info__icon" />
-                <div>
-                  <div className="contact-info__label">{t('contact.info.phone')}</div>
-                  <a
-                    className="contact-info__value"
-                    href={`tel:${site.contactPhone.replace(/\s+/g, '')}`}
-                  >
-                    {site.contactPhone}
-                  </a>
-                </div>
-              </div>
+                <li className="contact-info__row">
+                  <Icon name="phone" size={20} className="contact-info__icon" />
+                  <div>
+                    <div className="contact-info__label">{t('contact.info.phone')}</div>
+                    <a
+                      className="contact-info__value"
+                      href={`tel:${site.contactPhone.replace(/\s+/g, '')}`}
+                    >
+                      {site.contactPhone}
+                    </a>
+                  </div>
+                </li>
 
-              <div className="contact-info__row">
-                <Icon name="mail" size={20} className="contact-info__icon" />
-                <div>
-                  <div className="contact-info__label">{t('contact.info.email')}</div>
-                  <a className="contact-info__value" href={`mailto:${site.contactEmail}`}>
-                    {site.contactEmail}
-                  </a>
-                </div>
-              </div>
+                <li className="contact-info__row">
+                  <Icon name="mail" size={20} className="contact-info__icon" />
+                  <div>
+                    <div className="contact-info__label">{t('contact.info.email')}</div>
+                    <a className="contact-info__value" href={`mailto:${site.contactEmail}`}>
+                      {site.contactEmail}
+                    </a>
+                  </div>
+                </li>
 
-              <div className="contact-info__row">
-                <Icon name="globe" size={20} className="contact-info__icon" />
-                <div>
-                  <div className="contact-info__label">{t('contact.info.hours')}</div>
-                  <div className="contact-info__value">{t('contact.info.hoursValue')}</div>
-                </div>
-              </div>
+                <li className="contact-info__row">
+                  <Icon name="globe" size={20} className="contact-info__icon" />
+                  <div>
+                    <div className="contact-info__label">{t('contact.info.hours')}</div>
+                    <div className="contact-info__value">{t('contact.info.hoursValue')}</div>
+                  </div>
+                </li>
+              </ul>
             </aside>
 
             <div className="contact-form-wrap">
+              <span className="edn">— Project discussion</span>
               <QuoteForm />
             </div>
           </div>

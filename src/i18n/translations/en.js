@@ -70,18 +70,24 @@ const en = {
   home: {
     hero: {
       eyebrow: 'International rubber flooring manufacturer',
-      title: 'Engineered Rubber Flooring for Demanding Environments',
+      sectionLabel: '00 — Brand',
+      title: 'Engineered <em>rubber flooring</em> for demanding environments',
       lede: 'FEIYU INDUSTRIE designs and manufactures rubber flooring, rubber mats, sound-proof rolls and EPDM granules for B2B projects worldwide — from fitness facilities and sports venues to playgrounds and industrial sites.',
       primaryCta: 'Request a Quote',
       secondaryCta: 'Explore Products',
       trust1: 'Direct from the manufacturer',
       trust2: 'Multiple product categories',
       trust3: 'Export-ready supply chain',
+      trustLabel: 'At a glance',
     },
     credibility: {
       eyebrow: 'Manufacturing, not reselling',
       title: 'A manufacturer with production control at every step',
       lede: 'From raw material selection to finished product inspection, FEIYU controls the process on its own production lines. The result is consistent quality, dependable lead times and the ability to support project specifications, OEM and private-label requirements.',
+      imageSrc: 'assets/images/ai/factory-floor-installation.png',
+      captionTitle: 'Production halls',
+      captionBody: 'Mixing, calendering, vulcanizing, cutting and finishing on FEIYU-controlled lines.',
+      action: 'See the production process',
       pillars: [
         {
           title: 'In-house production',
@@ -102,12 +108,15 @@ const en = {
       title: 'Engineered for each application',
       lede: 'Rubber flooring, mats, rolls and granules for commercial, sports, playground and industrial use cases.',
       cta: 'Browse the catalog',
+      heroCta: 'Explore the category',
     },
     applications: {
       eyebrow: 'Where FEIYU flooring is used',
       title: 'Built for real projects, not showrooms',
       lede: 'Our products are installed in commercial gyms, weight rooms, playgrounds, sports halls, shooting ranges, soundproofed spaces and industrial facilities.',
       cta: 'See applications',
+      exploreCta: 'Explore the environment',
+      envTag: 'Environment',
     },
     why: {
       eyebrow: 'Why FEIYU',
@@ -136,11 +145,25 @@ const en = {
       title: 'A process designed to reduce risk on every shipment',
       body: 'Quality is treated as a process, not a final step. Each production run passes through documented checks before it leaves the facility.',
       cta: 'Learn about our QC process',
+      badge: 'In-house lab',
+      steps: {
+        a: { label: 'Raw material', body: 'Compounds, EPDM and additives checked against spec.' },
+        b: { label: 'In-process', body: 'Thickness, density, weight and finish verified.' },
+        c: { label: 'Finished-good', body: 'Dimensions, color and edge on every batch.' },
+        d: { label: 'Pre-shipment', body: 'Final review before container loading.' },
+      },
     },
     factory: {
       eyebrow: 'Factory',
       title: 'See the production environment',
       body: 'Production halls, mixing lines, vulcanizing presses, finished-goods warehouse and lab testing are part of the same facility.',
+      labelA: 'Production',
+      labelB: 'Rolls line',
+      labelC: 'Facility',
+      cta: 'Visit the facility story',
+      cellA: 'assets/images/ai/rubber-rolls-production.png',
+      cellB: 'assets/images/ai/production-line-mats.png',
+      cellC: 'assets/images/ai/company-facility-exterior.png',
     },
     global: {
       eyebrow: 'Global',
@@ -155,10 +178,11 @@ const en = {
       ],
     },
     cta: {
-      title: 'Have a project in mind?',
+      tag: 'Next step',
+      title: 'Have a project in mind? Let’s <em>discuss specifications.</em>',
       body: 'Tell us about your application, quantities and target specifications. Our team will get back with pricing, lead time and engineering notes.',
       primary: 'Request a Quote',
-      secondary: 'Contact us',
+      secondary: 'Talk to engineering',
     },
   },
 
@@ -785,6 +809,14 @@ const en = {
 
   meta: {
     homeHeroImage: 'assets/images/ai/hero-factory-production.png',
+  },
+
+  sections: {
+    catalog: 'The catalog',
+    detail: 'Technical dossier',
+    app: 'Environments',
+    service: 'Project journey',
+    contact: 'Project discussion',
   },
 };
 

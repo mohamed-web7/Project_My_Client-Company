@@ -70,18 +70,24 @@ const fr = {
   home: {
     hero: {
       eyebrow: 'Fabricant international de revêtements de sol en caoutchouc',
-      title: 'Revêtement de sol en caoutchouc pour environnements exigeants',
+      sectionLabel: '00 — Marque',
+      title: 'Revêtement de sol en caoutchouc <em>technique</em> pour environnements exigeants',
       lede: 'FEIYU INDUSTRIE conçoit et fabrique des revêtements de sol en caoutchouc, dalles caoutchouc, rouleaux phoniques et granulés EPDM pour les projets B2B dans le monde entier — des salles de fitness et installations sportives aux aires de jeux et sites industriels.',
       primaryCta: 'Demander un devis',
       secondaryCta: 'Voir les produits',
       trust1: 'Direct fabricant',
       trust2: 'Plusieurs catégories de produits',
       trust3: 'Logistique internationale',
+      trustLabel: 'En un coup d\'œil',
     },
     credibility: {
       eyebrow: 'Fabricant, pas revendeur',
       title: 'Un fabricant qui contrôle la production à chaque étape',
       lede: 'De la sélection des matières premières au contrôle des produits finis, FEIYU maîtrise le process sur ses propres lignes de production. Résultat : qualité constante, délais fiables et capacité à répondre aux cahiers des charges, à l\'OEM et au private label.',
+      imageSrc: 'assets/images/ai/factory-floor-installation.png',
+      captionTitle: 'Halls de production',
+      captionBody: 'Malaxage, calandrage, vulcanisation, découpe et finition sur les lignes FEIYU.',
+      action: 'Voir le process de production',
       pillars: [
         {
           title: 'Production interne',
@@ -102,12 +108,15 @@ const fr = {
       title: 'Conçue pour chaque application',
       lede: 'Revêtements, dalles, rouleaux et granulés caoutchouc pour les usages commerciaux, sportifs, aires de jeux et industriels.',
       cta: 'Parcourir le catalogue',
+      heroCta: 'Explorer la catégorie',
     },
     applications: {
       eyebrow: 'Là où les sols FEIYU sont utilisés',
       title: 'Conçus pour de vrais projets, pas pour des showrooms',
       lede: 'Nos produits sont installés dans des salles de sport, salles de musculation, aires de jeux, gymnases, stands de tir, espaces à isoler acoustiquement et sites industriels.',
       cta: 'Voir les applications',
+      exploreCta: 'Explorer l\'environnement',
+      envTag: 'Environnement',
     },
     why: {
       eyebrow: 'Pourquoi FEIYU',
@@ -136,11 +145,25 @@ const fr = {
       title: 'Un process conçu pour réduire le risque sur chaque expédition',
       body: 'La qualité est traitée comme un process, pas comme une étape finale. Chaque production passe par des contrôles documentés avant de quitter l\'usine.',
       cta: 'Découvrir notre processus qualité',
+      badge: 'Laboratoire interne',
+      steps: {
+        a: { label: 'Matières premières', body: 'Compounds, EPDM et additifs contrôlés par rapport au cahier.' },
+        b: { label: 'En cours', body: 'Épaisseur, densité, poids et finition vérifiés.' },
+        c: { label: 'Produits finis', body: 'Dimensions, couleur et bords sur chaque lot.' },
+        d: { label: 'Avant expédition', body: 'Revue finale avant chargement conteneur.' },
+      },
     },
     factory: {
       eyebrow: 'Usine',
       title: 'Découvrez l\'environnement de production',
       body: 'Halls de production, lignes de malaxage, presses de vulcanisation, entrepôt de produits finis et laboratoire font partie du même site.',
+      labelA: 'Production',
+      labelB: 'Ligne rouleaux',
+      labelC: 'Site',
+      cta: 'Visite du site',
+      cellA: 'assets/images/ai/rubber-rolls-production.png',
+      cellB: 'assets/images/ai/production-line-mats.png',
+      cellC: 'assets/images/ai/company-facility-exterior.png',
     },
     global: {
       eyebrow: 'International',
@@ -155,10 +178,11 @@ const fr = {
       ],
     },
     cta: {
-      title: 'Un projet en tête ?',
+      tag: 'Étape suivante',
+      title: 'Un projet en tête ? Discutons <em>des spécifications.</em>',
       body: 'Parlez-nous de votre application, de vos quantités et de vos spécifications cibles. Notre équipe reviendra vers vous avec prix, délais et notes d\'ingénierie.',
       primary: 'Demander un devis',
-      secondary: 'Nous contacter',
+      secondary: 'Parler à l\'ingénierie',
     },
   },
 
@@ -591,6 +615,28 @@ const fr = {
     ],
   },
 
+  service: {
+    pageTitle: 'Service & Support',
+    pageLede: 'Notre service va au-delà de la livraison d\'un produit. Nous accompagnons les partenaires B2B de la spécification à la livraison.',
+    sections: [
+      { title: 'Personnalisation & OEM', body: 'Couleur, dimensions, densité, épaisseur, emballage et branding peuvent être alignés sur les exigences projet et OEM. Notre équipe ingénierie accompagne la validation des échantillons et l\'alignement des spécifications.' },
+      { title: 'Échantillons', body: 'Les acheteurs projets et distributeurs peuvent demander des échantillons physiques pour évaluer matériau, couleur et finition avant commande.' },
+      { title: 'Délais & planification', body: 'Les plannings de production et le chargement conteneur sont coordonnés avec l\'acheteur. Des points d\'avancement sont fournis tout au long du cycle de production.' },
+      { title: 'Logistique & export', body: 'Emballage, palettisation, chargement conteneur et documents d\'export sont organisés pour l\'expédition internationale. Conditions standards FOB ; autres Incoterms sur demande.' },
+      { title: 'Service après-vente', body: 'Notre équipe accompagne les demandes de garantie, questions techniques et pièces de rechange après livraison.' },
+    ],
+    journey: {
+      step1: { label: 'Premier contact', text: 'Le client partage les grandes lignes du projet — application, environnement, quantités approximatives.' },
+      step2: { label: 'Cahier des charges', text: 'Notre équipe échange sur les spécifications cibles : épaisseur, densité, dimensions, couleur et finition.' },
+      step3: { label: 'Échantillons', text: 'Des échantillons physiques sont envoyés pour valider matériau, couleur et finition avant production.' },
+      step4: { label: 'Devis & planning', text: 'Le devis est confirmé avec prix, Incoterm et planning de production coordonné avec le client.' },
+      step5: { label: 'Production', text: 'La production est lancée sur les lignes FEIYU avec contrôles en cours de fabrication à chaque étape.' },
+      step6: { label: 'Contrôles qualité', text: 'Tests dimensionnels, de finition et revue finale par rapport au cahier des charges avant expédition.' },
+      step7: { label: 'Expédition', text: 'Emballage, palettisation, chargement conteneur et documents d\'export organisés pour la livraison internationale.' },
+      step8: { label: 'Service après-vente', text: 'Accompagnement post-livraison : garantie, questions techniques et suivi des relations récurrentes.' },
+    },
+  },
+
   quality: {
     pageTitle: 'Contrôle qualité',
     pageLede: 'La qualité est traitée comme un process chez FEIYU, pas comme une étape finale. Chaque production passe par des contrôles documentés avant de quitter l\'usine.',
@@ -781,6 +827,14 @@ const fr = {
 
   meta: {
     homeHeroImage: 'assets/images/ai/hero-factory-production.png',
+  },
+
+  sections: {
+    catalog: 'Le catalogue',
+    detail: 'Dossier technique',
+    app: 'Environnements',
+    service: 'Parcours projet',
+    contact: 'Discussion projet',
   },
 };
 

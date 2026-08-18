@@ -4,42 +4,71 @@ import { Link } from 'react-router-dom';
 import { useLanguage } from '../../i18n/LanguageContext.jsx';
 import Section from '../layout/Section.jsx';
 import Container from '../layout/Container.jsx';
-import SectionHeading from '../layout/SectionHeading.jsx';
+import SectionHeader from '../editorial/SectionHeader.jsx';
 import Button from '../ui/Button.jsx';
 import Reveal from '../ui/Reveal.jsx';
 import Icon from '../ui/Icon.jsx';
 import './ApplicationsStrip.css';
 
+/**
+ * Static image-by-application mapping (image routes already in
+ * assets/images/, no fabricated references).
+ */
+const APP_IMAGE = {
+  gym: 'assets/images/Origin/gym-showroom.webp',
+  playground: 'assets/images/Origin/playground-rubber-mat.png',
+  sports: 'assets/images/ai/industrial-gym-floor.png',
+  industrial: 'assets/images/ai/warehouse-rubber-products.png',
+  acoustic: 'assets/images/ai/production-line-mats.png',
+  landscaping: 'assets/images/ai/rubber-rolls-production.png',
+};
+
 export default function ApplicationsStrip({ applications }) {
   const { t } = useLanguage();
+  if (!applications?.length) return null;
+
   return (
-    <Section tone="surface" size="lg" aria-labelledby="apps-heading">
+    <Section tone="light" aria-labelledby="apps-heading">
       <Container>
-        <SectionHeading
+        <SectionHeader
+          number="03"
           eyebrow={t('home.applications.eyebrow')}
           title={t('home.applications.title')}
           lede={t('home.applications.lede')}
+          tone="dark"
         />
-        <ul className="apps-strip">
-          {applications.map((app, i) => (
-            <Reveal key={app.id} as="li" delay={i * 50}>
-              <Link
-                to={app.to || `/applications?app=${app.id}`}
-                className="apps-strip__card"
-              >
-                <div className="apps-strip__icon-wrap">
-                  <Icon name={app.icon || 'layers'} size={26} />
+
+        <div className="apps">
+          {applications.map((app, i) => {
+            const flip = i % 2 === 1;
+            const image = APP_IMAGE[app.id] || APP_IMAGE.industrial;
+            return (
+              <Reveal key={app.id} className={`app-row ${flip ? 'app-row--flip' : ''}`}>
+                <figure className="app-row__media">
+                  <img src={image} alt="" loading="lazy" decoding="async" />
+                </figure>
+                <div className="app-row__body">
+                  <div className="app-row__meta">
+                    <span className="app-row__num">{String(i + 1).padStart(2, '0')}</span>
+                    <span className="app-row__sep" aria-hidden="true" />
+                    <span className="app-row__tag">{t('home.applications.envTag')}</span>
+                  </div>
+                  <h3 className="app-row__title">{t(app.titleKey)}</h3>
+                  <p className="app-row__text">{t(app.bodyKey || app.summaryKey)}</p>
+                  <Link
+                    to={app.to || `/applications?app=${app.id}`}
+                    className="app-row__link"
+                  >
+                    {t('home.applications.exploreCta')}
+                    <Icon name="arrow" size={18} />
+                  </Link>
                 </div>
-                <div className="apps-strip__body">
-                  <h3 className="apps-strip__title">{t(app.titleKey)}</h3>
-                  <p className="apps-strip__body-text">{t(app.summaryKey)}</p>
-                </div>
-                <Icon name="chevron" size={18} className="apps-strip__arrow icon-chevron" />
-              </Link>
-            </Reveal>
-          ))}
-        </ul>
-        <div className="apps-strip__actions">
+              </Reveal>
+            );
+          })}
+        </div>
+
+        <div className="apps__actions">
           <Button to="/applications" variant="outline" iconRight="arrow">
             {t('home.applications.cta')}
           </Button>
@@ -49,4 +78,6 @@ export default function ApplicationsStrip({ applications }) {
   );
 }
 
-ApplicationsStrip.propTypes = { applications: PropTypes.array.isRequired };
+ApplicationsStrip.propTypes = {
+  applications: PropTypes.array.isRequired,
+};

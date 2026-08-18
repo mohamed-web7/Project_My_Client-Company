@@ -1,19 +1,20 @@
-import { useMemo, useState, useEffect } from 'react';
+import { useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 
 import { useLanguage } from '../i18n/LanguageContext.jsx';
 import PageHero from '../components/layout/PageHero.jsx';
 import Section from '../components/layout/Section.jsx';
 import Container from '../components/layout/Container.jsx';
+import SectionHeader from '../components/editorial/SectionHeader.jsx';
 import ProductCard from '../components/product/ProductCard.jsx';
 import products, { getProductsByCategory } from '../data/products.js';
 import categories from '../data/categories.js';
 import './ProductsPage.css';
 
 const STATUSES = [
-  { id: '', value: 'all' },
-  { id: 'available', value: 'available' },
-  { id: 'coming-soon', value: 'coming-soon' },
+  { id: '', key: 'products.filters.allStatuses' },
+  { id: 'available', key: 'status.available' },
+  { id: 'coming-soon', key: 'status.comingSoon' },
 ];
 
 export default function ProductsPage() {
@@ -22,11 +23,6 @@ export default function ProductsPage() {
 
   const category = searchParams.get('category') || '';
   const status = searchParams.get('status') || '';
-
-  // Sync incoming ?category=... query on Home / Categories tap.
-  useEffect(() => {
-    // no-op — reading from searchParams is reactive
-  }, [searchParams]);
 
   const items = useMemo(() => {
     let list = products;
@@ -37,33 +33,45 @@ export default function ProductsPage() {
 
   function setQuery(next) {
     const p = new URLSearchParams(searchParams);
-    if (next.category === undefined) {
-      // remove key
-    } else if (next.category === '') {
-      p.delete('category');
-    } else {
-      p.set('category', next.category);
+    if (next.category !== undefined) {
+      if (next.category === '') p.delete('category');
+      else p.set('category', next.category);
     }
-    if (next.status === undefined) {
-      // skip
-    } else if (next.status === '') {
-      p.delete('status');
-    } else {
-      p.set('status', next.status);
+    if (next.status !== undefined) {
+      if (next.status === '') p.delete('status');
+      else p.set('status', next.status);
     }
     setSearchParams(p, { replace: true });
   }
 
+  const visibleLabel = category
+    ? categories.find((c) => c.id === category)
+      ? t(categories.find((c) => c.id === category).labelKey)
+      : t('products.pageTitle')
+    : t('products.pageTitle');
+
+  const featured = items[0];
+  const rest = items.slice(1);
+
   return (
     <>
       <PageHero
-        eyebrow={t('common.products')}
+        sequence="02"
+        eyebrow={t('sections.catalog')}
         title={t('products.pageTitle')}
         lede={t('products.pageLede')}
       />
-      <Section tone="default" contained={false} className="products-page__layout">
+
+      <Section tone="light" contained={false} className="products-page__layout">
         <Container>
-          <div className="products-page__filters" role="group" aria-label="Product filters">
+          <SectionHeader
+            number="02"
+            eyebrow={visibleLabel}
+            title={t('products.pageTitle')}
+            tone="dark"
+          />
+
+          <div className="products-page__filters" role="group" aria-label={t('products.filters.category')}>
             <div className="filter-group">
               <span className="filter-group__label" id="cat-filter-label">
                 {t('products.filters.category')}
@@ -115,21 +123,42 @@ export default function ProductsPage() {
                     className={`filter-chip ${status === s.id ? 'is-active' : ''}`}
                     onClick={() => setQuery({ status: s.id })}
                   >
-                    {s.id ? t(`status.${s.id}`) : t('products.filters.allStatuses')}
+                    {t(s.key)}
                   </button>
                 ))}
               </div>
             </div>
           </div>
 
+          <div className="filter-meta">
+            <span className="filter-meta__count">{String(items.length).padStart(2, '0')}</span>
+            <span>{t('products.pageTitle')}</span>
+          </div>
+
           {items.length === 0 ? (
             <p className="products-page__empty">{t('products.empty')}</p>
           ) : (
-            <div className="products-page__grid">
-              {items.map((p) => (
-                <ProductCard key={p.slug} product={p} />
-              ))}
-            </div>
+            <>
+              {featured && (
+                <div className="products-page__featured">
+                  <ProductCard
+                    product={featured}
+                    variant="featured"
+                    index={0}
+                  />
+                  <div className="filter-meta" aria-hidden="true">
+                    <span className="filter-meta__count">/01</span>
+                    <span>{t('home.categories.heroCta')}</span>
+                  </div>
+                </div>
+              )}
+
+              <div className="products-page__grid">
+                {rest.map((p, i) => (
+                  <ProductCard key={p.slug} product={p} index={i + 1} />
+                ))}
+              </div>
+            </>
           )}
         </Container>
       </Section>
