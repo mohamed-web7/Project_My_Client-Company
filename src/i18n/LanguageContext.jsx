@@ -29,6 +29,22 @@ function resolvePath(obj, path) {
   return cur;
 }
 
+/**
+ * Humanize a missing key so the UI never displays a raw translation key.
+ * Example: "home.credibility.title" -> "Title"
+ */
+function humanizeKey(key) {
+  if (!key) return '';
+  const last = String(key).split('.').pop() || String(key);
+  return last
+    .replace(/[_]+/g, ' ')
+    .replace(/([a-z])([A-Z])/g, '$1 $2')
+    .replace(/[-]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/^./, (c) => c.toUpperCase());
+}
+
 export function LanguageProvider({ children, defaultLang = 'en' }) {
   const [lang, setLangRaw] = useLocalStorage(STORAGE_KEY, defaultLang);
 
@@ -61,7 +77,7 @@ export function LanguageProvider({ children, defaultLang = 'en' }) {
   const t = useCallback((key, vars) => {
     const current = resolvePath(TRANSLATIONS[safeLang], key);
     const fallback = current !== undefined ? current : resolvePath(TRANSLATIONS.en, key);
-    let value = fallback !== undefined ? fallback : `[[${key}]]`;
+    let value = fallback !== undefined ? fallback : humanizeKey(key);
     if (vars && typeof value === 'string') {
       value = value.replace(/\{\{\s*(\w+)\s*\}\}/g, (m, name) => {
         if (Object.prototype.hasOwnProperty.call(vars, name)) {
@@ -99,7 +115,7 @@ export function LanguageProvider({ children, defaultLang = 'en' }) {
     if (value === undefined && enBase && typeof enBase === 'object') {
       value = enBase[rule] ?? enBase.other;
     }
-    if (value === undefined) value = `[[${key}]]`;
+    if (value === undefined) value = humanizeKey(key);
     return String(value).replace('{{count}}', String(num));
   }, [safeLang]);
 

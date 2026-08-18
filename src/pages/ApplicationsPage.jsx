@@ -42,6 +42,10 @@ export default function ApplicationsPage() {
         title={t('applications.pageTitle')}
         lede={t('applications.pageLede')}
         sequence="03"
+        tone="dark"
+        size="tall"
+        imageSrc={APP_IMAGE.sports}
+        imageAlt={t('applications.pageTitle')}
       />
 
       <div className="applications-page">

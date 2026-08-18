@@ -20,7 +20,6 @@ export default function QualitySection({ imageSrc, imageAlt = '' }) {
   const { t } = useLanguage();
 
   // 4-step process drawn from translations. Defaults stay neutral.
-  const steps = (typeof t === 'function' ? null : null);
   const stepKeys = ['a', 'b', 'c', 'd'];
   const labels = stepKeys.map((k) => t(`home.quality.steps.${k}.label`));
   const bodies = stepKeys.map((k) => t(`home.quality.steps.${k}.body`));

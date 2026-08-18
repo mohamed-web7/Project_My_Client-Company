@@ -18,7 +18,8 @@ export default function AboutPage() {
         title={t('about.hero.title')}
         lede={t('about.hero.lede')}
         imageSrc={facility}
-        sequence="02"
+        sequence="01"
+        tone="image"
       />
 
       <Section className="about-introduction" tone="surface">

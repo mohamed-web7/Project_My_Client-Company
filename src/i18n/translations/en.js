@@ -65,13 +65,14 @@ const en = {
     siteTagline: 'Engineered Rubber Flooring',
     siteDescription:
       'FEIYU INDUSTRIE is an international manufacturer of rubber flooring and rubber products for gyms, playgrounds, sports facilities and industrial applications. Request a quote for your project.',
+    homeHeroImage: 'assets/images/ai/hero-factory-production.png',
   },
 
   home: {
     hero: {
       eyebrow: 'International rubber flooring manufacturer',
       sectionLabel: '00 — Brand',
-      title: 'Engineered <em>rubber flooring</em> for demanding environments',
+      title: 'Engineered rubber flooring for demanding environments',
       lede: 'FEIYU INDUSTRIE designs and manufactures rubber flooring, rubber mats, sound-proof rolls and EPDM granules for B2B projects worldwide — from fitness facilities and sports venues to playgrounds and industrial sites.',
       primaryCta: 'Request a Quote',
       secondaryCta: 'Explore Products',
@@ -179,7 +180,7 @@ const en = {
     },
     cta: {
       tag: 'Next step',
-      title: 'Have a project in mind? Let’s <em>discuss specifications.</em>',
+      title: 'Have a project in mind? Let’s discuss specifications.',
       body: 'Tell us about your application, quantities and target specifications. Our team will get back with pricing, lead time and engineering notes.',
       primary: 'Request a Quote',
       secondary: 'Talk to engineering',
@@ -805,10 +806,6 @@ const en = {
     sportsDesc: 'Rubber flooring for sports halls, multi-purpose courts, weight rooms and shooting ranges.',
     flooringSystems: 'Acoustic & underlay',
     flooringSystemsDesc: 'Sound-proof rolls, turf underlay and EPDM granules for acoustic and landscaping projects.',
-  },
-
-  meta: {
-    homeHeroImage: 'assets/images/ai/hero-factory-production.png',
   },
 
   sections: {

@@ -17,8 +17,6 @@ import SectionHeader from '../editorial/SectionHeader.jsx';
 import Reveal from '../ui/Reveal.jsx';
 import './WhyFeiyu.css';
 
-const ITEM_ICONS = ['shield', 'wrench', 'search', 'phone'];
-
 export default function WhyFeiyu({ items }) {
   const { t } = useLanguage();
   return (

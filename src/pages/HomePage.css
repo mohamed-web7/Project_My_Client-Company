@@ -12,3 +12,22 @@
 .home-conversion { background: var(--c-brand); color: #fff; padding-block: clamp(78px,9vw,140px); }.home-conversion__inner { display: grid; grid-template-columns: 1.1fr .9fr; column-gap: var(--sp-9); }.home-conversion .edn { color: rgba(255,255,255,.72); grid-column: 1 / -1; margin-bottom: var(--sp-4); }.home-conversion h2 { color: #fff; }.home-conversion p { color: rgba(255,255,255,.8); align-self: end; max-width: 48ch; }.home-conversion__actions { grid-column: 2; display: flex; gap: var(--sp-3); margin-top: var(--sp-5); }
 @media (max-width:899.98px) { .home-manufacturing__layout, .home-partnership__layout, .home-quality__layout { grid-template-columns: 1fr; }.home-partnership__media { order: 2; }.home-manufacturing__points { grid-template-columns: 1fr; margin-top: var(--sp-9); }.home-manufacturing__points li + li { border-inline-start: 0; border-top: 1px solid var(--c-border); }.home-products__heading, .home-applications__intro { grid-template-columns: 1fr; gap: var(--sp-4); }.home-product-stage { grid-template-columns: 1fr 1fr; }.home-product-stage__item--1 { grid-row: auto; grid-column: span 2; min-height: 350px; }.home-applications__mosaic { grid-template-columns: repeat(2,1fr); grid-template-rows: repeat(3,260px); }.home-application--1, .home-application--4 { grid-column: span 1; }.home-conversion__inner { grid-template-columns: 1fr; gap: var(--sp-4); }.home-conversion .edn { grid-column: auto; }.home-conversion__actions { grid-column: auto; } }
 @media (max-width:599.98px) { .home-product-stage { grid-template-columns: 1fr; }.home-product-stage__item--1 { grid-column: auto; min-height: 320px; }.home-product-stage__item { min-height: 230px; }.home-applications__mosaic { grid-template-columns: 1fr; grid-template-rows: repeat(6,215px); }.home-manufacturing__points li { padding-inline: 0; }.home-partnership__copy dl div { grid-template-columns: 1fr; gap: var(--sp-2); }.home-conversion__actions { flex-direction: column; align-items: flex-start; } }
+
+/* Wide-screen tuning — 1280 / 1366 / 1440 laptops should keep editorial rhythm. */
+@media (min-width: 1280px) {
+  .home-product-stage { grid-template-rows: minmax(280px, 1fr) minmax(280px, 1fr); }
+  .home-applications__mosaic { grid-template-rows: 320px 320px; }
+}
+@media (min-width: 1366px) {
+  .home-product-stage { grid-template-rows: minmax(320px, 1fr) minmax(320px, 1fr); }
+}
+@media (max-width: 480px) {
+  .home-applications__mosaic { grid-template-rows: repeat(6, 200px); }
+  .home-product-stage__item { min-height: 210px; }
+  .home-applications__intro { margin-bottom: var(--sp-6); }
+}
+@media (max-width: 390px) {
+  .home-applications__mosaic { grid-template-rows: repeat(6, 180px); gap: 6px; }
+  .home-product-stage { gap: 1px; }
+  .home-product-stage__item { min-height: 200px; }
+}

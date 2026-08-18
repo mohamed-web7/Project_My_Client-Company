@@ -37,6 +37,9 @@ export default function ServiceSupportPage() {
         title={t('service.pageTitle')}
         lede={t('service.pageLede')}
         sequence="04"
+        tone="split"
+        imageSrc="assets/images/ai/product-consultation.png"
+        imageAlt={t('service.pageTitle')}
       />
 
       <Section tone="light">

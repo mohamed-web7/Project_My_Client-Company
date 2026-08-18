@@ -6,7 +6,6 @@ import Header from './Header.jsx';
 import Footer from './Footer.jsx';
 import MobileBottomNav from './MobileBottomNav.jsx';
 import { useLanguage } from '../../i18n/LanguageContext.jsx';
-import VisuallyHidden from '../ui/VisuallyHidden.jsx';
 
 /**
  * <PageShell>

@@ -57,6 +57,7 @@ export default function ProductsPage() {
     <>
       <PageHero
         sequence="02"
+        tone="light"
         eyebrow={t('sections.catalog')}
         title={t('products.pageTitle')}
         lede={t('products.pageLede')}

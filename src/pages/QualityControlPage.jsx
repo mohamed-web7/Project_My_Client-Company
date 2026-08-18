@@ -31,6 +31,7 @@ export default function QualityControlPage() {
         title={t('quality.pageTitle')}
         lede={t('quality.pageLede')}
         sequence="05"
+        tone="minimal"
       />
 
       {/* Dark technical opening */}

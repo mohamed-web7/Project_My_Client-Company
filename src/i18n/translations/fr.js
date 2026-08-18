@@ -65,13 +65,14 @@ const fr = {
     siteTagline: 'Revêtement de sol en caoutchouc technique',
     siteDescription:
       'FEIYU INDUSTRIE est un fabricant international de revêtements de sol en caoutchouc et de produits caoutchouc pour salles de sport, aires de jeux, installations sportives et applications industrielles. Demandez un devis pour votre projet.',
+    homeHeroImage: 'assets/images/ai/hero-factory-production.png',
   },
 
   home: {
     hero: {
       eyebrow: 'Fabricant international de revêtements de sol en caoutchouc',
       sectionLabel: '00 — Marque',
-      title: 'Revêtement de sol en caoutchouc <em>technique</em> pour environnements exigeants',
+      title: 'Revêtement de sol en caoutchouc technique pour environnements exigeants',
       lede: 'FEIYU INDUSTRIE conçoit et fabrique des revêtements de sol en caoutchouc, dalles caoutchouc, rouleaux phoniques et granulés EPDM pour les projets B2B dans le monde entier — des salles de fitness et installations sportives aux aires de jeux et sites industriels.',
       primaryCta: 'Demander un devis',
       secondaryCta: 'Voir les produits',
@@ -179,7 +180,7 @@ const fr = {
     },
     cta: {
       tag: 'Étape suivante',
-      title: 'Un projet en tête ? Discutons <em>des spécifications.</em>',
+      title: 'Un projet en tête ? Discutons des spécifications.',
       body: 'Parlez-nous de votre application, de vos quantités et de vos spécifications cibles. Notre équipe reviendra vers vous avec prix, délais et notes d\'ingénierie.',
       primary: 'Demander un devis',
       secondary: 'Parler à l\'ingénierie',
@@ -589,33 +590,6 @@ const fr = {
   },
 
   service: {
-    pageTitle: 'Service & assistance',
-    pageLede: 'Notre service va au-delà de la livraison d\'un produit. Nous accompagnons les partenaires B2B de la spécification à la livraison.',
-    sections: [
-      {
-        title: 'Personnalisation & OEM',
-        body: 'Couleur, dimensions, densité, épaisseur, emballage et branding peuvent être alignés sur les exigences projet et OEM. Notre équipe ingénierie accompagne la validation des échantillons et l\'alignement des spécifications.',
-      },
-      {
-        title: 'Échantillons',
-        body: 'Les acheteurs projets et distributeurs peuvent demander des échantillons physiques pour évaluer matériau, couleur et finition avant commande.',
-      },
-      {
-        title: 'Délais & planification',
-        body: 'Les plannings de production et le chargement conteneur sont coordonnés avec l\'acheteur. Des points d\'avancement sont fournis tout au long du cycle de production.',
-      },
-      {
-        title: 'Logistique & export',
-        body: 'Emballage, palettisation, chargement conteneur et documents d\'export sont organisés pour l\'expédition internationale. Conditions standards FOB ; autres Incoterms sur demande.',
-      },
-      {
-        title: 'Service après-vente',
-        body: 'Notre équipe accompagne les demandes de garantie, questions techniques et pièces de rechange après livraison.',
-      },
-    ],
-  },
-
-  service: {
     pageTitle: 'Service & Support',
     pageLede: 'Notre service va au-delà de la livraison d\'un produit. Nous accompagnons les partenaires B2B de la spécification à la livraison.',
     sections: [
@@ -823,10 +797,6 @@ const fr = {
     sportsDesc: 'Revêtements pour gymnases, terrains multi-sports, salles de musculation et stands de tir.',
     flooringSystems: 'Acoustique & sous-couche',
     flooringSystemsDesc: 'Rouleaux phoniques, sous-couches gazon et granulés EPDM pour projets acoustiques et paysagers.',
-  },
-
-  meta: {
-    homeHeroImage: 'assets/images/ai/hero-factory-production.png',
   },
 
   sections: {

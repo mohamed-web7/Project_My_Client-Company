@@ -20,7 +20,7 @@ import QuoteForm from '../components/forms/QuoteForm.jsx';
 import PageHero from '../components/layout/PageHero.jsx';
 import categories from '../data/categories.js';
 import applications from '../data/applications.js';
-import products, { getProductBySlug, getRelatedProducts } from '../data/products.js';
+import { getProductBySlug, getRelatedProducts } from '../data/products.js';
 import './ProductDetailPage.css';
 
 export default function ProductDetailPage() {
@@ -39,6 +39,8 @@ export default function ProductDetailPage() {
     <>
       <PageHero
         sequence="02"
+        tone="minimal"
+        size="compact"
         eyebrow={t('sections.detail')}
         title={t(product.nameKey)}
         lede={t(product.shortDescriptionKey)}

@@ -12,7 +12,7 @@ const FIELDS = ['name', 'company', 'country', 'email', 'phone', 'product', 'mess
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_RE = /^[+()\d\s.-]{6,}$/;
 
-function validate(name, value, values) {
+function validate(name, value, _values) {
   switch (name) {
     case 'name':
       return value.trim().length >= 2 ? null : 'name';

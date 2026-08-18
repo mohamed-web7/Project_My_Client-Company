@@ -299,3 +299,33 @@ small, .small { font-size: var(--fs-sm); color: var(--c-text-2); }
 
 /* Make sure RTL doesn't accidentally visually flip logical flex children */
 [dir="rtl"] .flip-on-rtl { transform: scaleX(-1); }
+
+/* Body scroll-lock used by the mobile menu drawer. Setting overflow on
+   html AND body ensures iOS Safari honors the lock (overflow only on body
+   sometimes fails when html scrolls separately). */
+html.is-scroll-locked,
+html.is-scroll-locked body {
+  overflow: hidden;
+  touch-action: none;
+}
+
+/* ============================================================================
+   Tight mobile typography — preventing oversized headlines from wrapping
+   awkwardly on small phones (390px / 375px). Re-uses the editorial scale
+   so the editor can stay DRY.
+   ============================================================================ */
+
+@media (max-width: 480px) {
+  h1 { font-size: clamp(1.6rem, 1.3rem + 2vw, 2.5rem); }
+  h2 { font-size: clamp(1.4rem, 1.15rem + 1.6vw, 2rem); }
+  .display-text { font-size: clamp(2.2rem, 1.6rem + 4vw, 3.4rem); }
+}
+
+/* Container on extra-small phones gets a touch more breathing room — but
+   never below 16px (Apple HIG safe margin). */
+@media (max-width: 390px) {
+  .container,
+  :where(section, header, footer, main, nav, aside) > .container {
+    padding-inline: clamp(16px, 4vw, 20px);
+  }
+}

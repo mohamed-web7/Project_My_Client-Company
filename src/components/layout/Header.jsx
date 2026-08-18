@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import PropTypes from 'prop-types';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 
 import { useLanguage } from '../../i18n/LanguageContext.jsx';
@@ -93,5 +92,3 @@ export default function Header() {
     </>
   );
 }
-
-Header.propTypes = {};
