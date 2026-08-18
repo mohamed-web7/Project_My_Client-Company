@@ -1,13 +1,19 @@
+/* ============================================================================
+   Mobile Bottom Navigation — premium app-like
+   Strong iconography, hairline top border, brand-blue active state,
+   subtle top tick, generous touch targets, dark backplate.
+   ============================================================================ */
+
 .mobile-bottom-nav {
   display: none;
   position: fixed;
   inset-inline: 0;
   bottom: 0;
   z-index: var(--z-header);
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: saturate(180%) blur(14px);
-  -webkit-backdrop-filter: saturate(180%) blur(14px);
-  border-top: 1px solid var(--c-hairline);
+  background: rgba(255, 255, 255, 0.96);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+          backdrop-filter: saturate(180%) blur(20px);
+  border-block-start: 1px solid var(--c-hairline);
   padding-bottom: env(safe-area-inset-bottom, 0);
 }
 
@@ -25,7 +31,10 @@
   list-style: none;
 }
 
-.mobile-bottom-nav__item { display: flex; }
+.mobile-bottom-nav__item {
+  display: flex;
+  min-width: 0;
+}
 
 .mobile-bottom-nav__link {
   position: relative;
@@ -34,28 +43,46 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  font-size: 11px;
-  font-weight: 500;
-  font-family: inherit;
-  letter-spacing: 0.01em;
+  gap: 4px;
+  padding: 8px 4px 6px;
   color: var(--c-text-3);
   text-decoration: none;
-  min-height: 44px;
-  padding: 10px 4px 8px;
+  min-height: var(--bottom-nav-h);
   transition: color var(--dur-fast) var(--ease-out);
 }
 
+.mobile-bottom-nav__link:active {
+  background: var(--c-brand-50);
+}
+
 .mobile-bottom-nav__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
   color: currentColor;
-  transition: transform var(--dur-fast) var(--ease-out);
+  transition: transform var(--dur-fast) var(--ease-out),
+              color var(--dur-fast) var(--ease-out);
 }
 
 .mobile-bottom-nav__link:active .mobile-bottom-nav__icon {
   transform: scale(0.94);
 }
 
-/* Active state — hairline brand-blue top tick */
+.mobile-bottom-nav__label {
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  white-space: nowrap;
+  max-width: 100%;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Active state — brand-blue top tick + tinted label */
 .mobile-bottom-nav__link::before {
   content: '';
   position: absolute;
@@ -69,11 +96,15 @@
 }
 
 .mobile-bottom-nav__link.is-active::before {
-  width: 28px;
+  width: 26px;
 }
 
 .mobile-bottom-nav__link.is-active {
-  color: var(--c-text);
+  color: var(--c-brand);
+}
+
+.mobile-bottom-nav__link.is-active .mobile-bottom-nav__label {
+  color: var(--c-brand);
   font-weight: 600;
 }
 
@@ -81,6 +112,23 @@
   color: var(--c-brand);
 }
 
-.mobile-bottom-nav__label {
-  font-variant-numeric: tabular-nums;
+/* RTL mirror — the active tick anchors to inline-end which is correct
+   for both LTR (visually right) and RTL (visually left). */
+[dir="rtl"] .mobile-bottom-nav__link::before {
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+}
+
+@media (max-width: 480px) {
+  .mobile-bottom-nav__link { padding-block: 6px; }
+}
+
+@media (max-width: 390px) {
+  .mobile-bottom-nav__label { font-size: 10px; }
+  .mobile-bottom-nav__icon { width: 26px; height: 26px; }
+}
+
+@media (max-width: 320px) {
+  .mobile-bottom-nav__label { font-size: 9px; letter-spacing: -0.01em; }
+  .mobile-bottom-nav__link { padding-inline: 2px; }
 }

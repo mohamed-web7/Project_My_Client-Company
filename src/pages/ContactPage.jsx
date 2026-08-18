@@ -16,8 +16,8 @@ export default function ContactPage() {
         title={t('contact.pageTitle')}
         lede={t('contact.pageLede')}
         sequence="06"
-        tone="dark"
-        size="tall"
+        tone="minimal"
+        size="compact"
       />
 
       <Section tone="light" className="contact-page__layout">

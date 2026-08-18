@@ -20,6 +20,7 @@ import {
   rubberCloseup,
   warehouse,
 } from '../data/visuals.js';
+import TrustStats from '../components/home/TrustStats.jsx';
 import './HomePage.css';
 
 const applicationVisuals = [gymFloor, playground, factoryFloor, rubberCloseup, laboratory, warehouse];
@@ -71,6 +72,8 @@ export default function HomePage() {
           </ol>
         </Container>
       </Section>
+
+      <TrustStats />
 
       <Section className="home-products" tone="default">
         <Container>

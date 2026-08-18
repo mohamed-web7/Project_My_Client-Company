@@ -1,32 +1,46 @@
+/* ============================================================================
+   MobileMenu — slide-in drawer with proper RTL support
+   - Open/close on every close path (X, scrim, ESC, route, lang, resize)
+   - Body scroll lock with html + body class
+   - Animates from inline-end (visually right in LTR, left in RTL)
+   ============================================================================ */
+
 .mobile-menu-scrim {
   position: fixed;
   inset: 0;
   background: rgba(7, 21, 34, 0.5);
   opacity: 0;
   pointer-events: none;
-  transition: opacity var(--dur-base) var(--ease-out);
+  visibility: hidden;
+  transition: opacity var(--dur-base) var(--ease-out),
+              visibility var(--dur-base) var(--ease-out);
   z-index: var(--z-overlay);
 }
 
 .mobile-menu-scrim.is-open {
   opacity: 1;
   pointer-events: auto;
+  visibility: visible;
 }
 
 .mobile-menu {
   position: fixed;
-  inset-block: 0;
+  top: 0;
+  bottom: 0;
   inset-inline-end: 0;
   width: min(92vw, 460px);
   background: var(--c-navy);
   color: #fff;
   z-index: var(--z-drawer);
+  /* Start fully off-screen in the inline-end direction. LTR → +X, RTL → -X. */
   transform: translateX(100%);
   transition: transform var(--dur-base) var(--ease-out);
   display: flex;
   flex-direction: column;
   padding-top: env(safe-area-inset-top, 0);
   padding-bottom: env(safe-area-inset-bottom, 0);
+  visibility: hidden;
+  will-change: transform;
 }
 
 html[dir="rtl"] .mobile-menu {
@@ -35,7 +49,14 @@ html[dir="rtl"] .mobile-menu {
   transform: translateX(-100%);
 }
 
-.mobile-menu.is-open { transform: none; }
+/* Open state: explicit reset in BOTH directions. translateX(0) is the only
+   safe value; "transform: none" on rtl was wiping the inset override path. */
+.mobile-menu.is-open {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+/* ---------- Top bar ---------- */
 
 .mobile-menu__top {
   display: flex;
@@ -62,13 +83,21 @@ html[dir="rtl"] .mobile-menu {
   border-radius: var(--radius-btn);
   background: transparent;
   color: #fff;
-  transition: background var(--dur-fast) var(--ease-out);
+  transition: background var(--dur-fast) var(--ease-out),
+              color var(--dur-fast) var(--ease-out);
 }
 
 .mobile-menu__close:hover {
   background: rgba(255, 255, 255, 0.08);
   color: var(--c-orange);
 }
+
+.mobile-menu__close:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.18);
+}
+
+/* ---------- Nav list ---------- */
 
 .mobile-menu__list {
   flex: 1;
@@ -78,10 +107,12 @@ html[dir="rtl"] .mobile-menu {
   flex-direction: column;
 }
 
+.mobile-menu__item { display: block; }
+
 .mobile-menu__link {
   display: grid;
   grid-template-columns: 56px 1fr auto;
-  align-items: baseline;
+  align-items: center;
   gap: var(--sp-3);
   width: 100%;
   padding: var(--sp-4) 0;
@@ -96,16 +127,14 @@ html[dir="rtl"] .mobile-menu {
   transition: color var(--dur-fast) var(--ease-out);
 }
 
-.mobile-menu__link:hover {
-  color: #fff;
-}
+.mobile-menu__link:hover { color: #fff; }
 
-.mobile-menu__link.is-active {
-  color: #fff;
-}
+.mobile-menu__link.is-active { color: #fff; font-weight: 600; }
+.mobile-menu__link.is-active .mobile-menu__link-num { color: var(--c-orange); }
 
-.mobile-menu__link.is-active .mobile-menu__link-num {
-  color: var(--c-orange);
+.mobile-menu__link:focus-visible {
+  outline: none;
+  background: rgba(255, 255, 255, 0.04);
 }
 
 .mobile-menu__link-num {
@@ -114,14 +143,12 @@ html[dir="rtl"] .mobile-menu {
   letter-spacing: var(--tr-mono);
   font-variant-numeric: tabular-nums;
   color: rgba(255, 255, 255, 0.4);
-  align-self: start;
-  padding-top: 4px;
 }
 
 .mobile-menu__link-arrow {
   color: rgba(255, 255, 255, 0.4);
-  align-self: center;
-  transition: transform var(--dur-fast) var(--ease-out);
+  transition: transform var(--dur-fast) var(--ease-out),
+              color var(--dur-fast) var(--ease-out);
 }
 
 .mobile-menu__link:hover .mobile-menu__link-arrow {
@@ -132,6 +159,8 @@ html[dir="rtl"] .mobile-menu {
 html[dir="rtl"] .mobile-menu__link:hover .mobile-menu__link-arrow {
   transform: translateX(-4px);
 }
+
+/* ---------- CTA + lang ---------- */
 
 .mobile-menu__cta {
   padding: var(--sp-5) var(--sp-7);
@@ -157,8 +186,14 @@ html[dir="rtl"] .mobile-menu__link:hover .mobile-menu__link-arrow {
   padding: 4px 0;
   border: 0;
   cursor: pointer;
+  transition: color var(--dur-fast) var(--ease-out);
 }
 
-.mobile-menu__lang button.is-active {
-  color: var(--c-orange);
+.mobile-menu__lang button:hover { color: #fff; }
+.mobile-menu__lang button.is-active { color: var(--c-orange); }
+
+/* Hide the drawer entirely on desktop, even if state was left open. */
+@media (min-width: 1024px) {
+  .mobile-menu,
+  .mobile-menu-scrim { display: none !important; }
 }

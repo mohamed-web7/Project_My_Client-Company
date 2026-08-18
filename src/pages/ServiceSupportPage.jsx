@@ -37,9 +37,8 @@ export default function ServiceSupportPage() {
         title={t('service.pageTitle')}
         lede={t('service.pageLede')}
         sequence="04"
-        tone="split"
-        imageSrc="assets/images/ai/product-consultation.png"
-        imageAlt={t('service.pageTitle')}
+        tone="minimal"
+        size="compact"
       />
 
       <Section tone="light">
@@ -69,23 +68,21 @@ export default function ServiceSupportPage() {
         </Container>
       </Section>
 
-      <Section tone="surface">
+      <Section tone="default" className="svc-conversion">
         <Container>
-          <Reveal className="svc-cta-band">
-            <div className="svc-cta-band__copy">
-              <span className="edn" style={{ color: 'rgba(255,255,255,0.7)' }}>— End / Next</span>
-              <h3 className="svc-cta-band__title">{t('home.cta.title')}</h3>
-              <p className="svc-cta-band__text">{t('home.cta.body')}</p>
-            </div>
-            <div className="svc-cta-band__actions">
+          <div className="svc-conversion__inner">
+            <span className="edn">— End / Next</span>
+            <h2>{t('home.cta.title')}</h2>
+            <p>{t('home.cta.body')}</p>
+            <div className="svc-conversion__actions">
               <Button to="/contact" variant="primary" size="lg" iconRight="arrow">
                 {t('common.requestQuote')}
               </Button>
-              <Button to="/products" variant="outline" size="lg" iconRight="arrow">
+              <Button to="/products" variant="ghost-light" size="lg">
                 {t('common.exploreProducts')}
               </Button>
             </div>
-          </Reveal>
+          </div>
         </Container>
       </Section>
     </>

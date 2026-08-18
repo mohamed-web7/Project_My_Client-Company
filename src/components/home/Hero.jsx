@@ -8,14 +8,12 @@ import './Hero.css';
 
 /**
  * <Hero>
- * Cinematic full-bleed hero. Editorial composition: section number + label
- * pinned to the top-left under the header, large display typography anchored
- * to the bottom-left, restrained orange single accent.
+ * Cinematic full-bleed hero. Industrial image, restrained scrim, structured
+ * composition: brand section tag (top) → headline + lede + CTAs (bottom)
+ * → trust strip (foot). Single visual asset, intentional negative space.
  *
- * TRUST-SIGNAL GUARDRAIL
- * No specific numbers, years, country counts, factory sizes, or capacities.
- * Anything that looks numeric in `metaItems` must be neutral structural text
- * (e.g., the section index, a category label).
+ * TRUST-SIGNAL GUARDRAIL: numeric claims belong in dedicated sections,
+ * not here. The trust row uses category-level labels only.
  */
 export default function Hero({ imageSrc, imageAlt = '', trustItems = [] }) {
   const { t } = useLanguage();
@@ -33,14 +31,13 @@ export default function Hero({ imageSrc, imageAlt = '', trustItems = [] }) {
         />
       </div>
 
-      <Container className="hero__meta">
-        <span className="hero__meta-num">00</span>
-        <span className="hero__meta-label">{t('home.hero.sectionLabel')}</span>
+      <Container className="hero__top">
+        <span className="hero__num">00</span>
+        <span className="hero__num-label">{t('home.hero.sectionLabel')}</span>
       </Container>
 
       <Container className="hero__inner">
         <div className="hero__content">
-          <span className="hero__meta-num" aria-hidden="true">00</span>
           <h1 className="hero__title" id="hero-title">{t('home.hero.title')}</h1>
           <p className="hero__lede">{t('home.hero.lede')}</p>
           <div className="hero__ctas">

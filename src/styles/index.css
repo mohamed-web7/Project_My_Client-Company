@@ -1,69 +1,102 @@
 /* ============================================================================
-   FEIYU INDUSTRIE — Design System
-   Single source of truth for all design tokens. Edit here to retheme.
+   FEIYU INDUSTRIE — Design System (v2)
+   Single source of truth for all design tokens.
+   Color economy: 60% neutral, 25% navy, 10% brand-blue, 5% orange.
+   Orange = ACTION color only. Blue/navy = structural.
    ============================================================================ */
 
 :root {
-  /* --- Color tokens (per brief — restrained orange, stronger blue/navy) -- */
-  --c-brand:      #1677B8;
-  --c-navy:       #071522;
-  --c-orange:     #FF6B18;
-  --c-bg:         #F7F9FB;
-  --c-surface:    #FFFFFF;
-  --c-text:       #0B1724;
-  --c-text-2:     #526579;
-  --c-text-3:     #7B8A9A;
+  /* ============================================================
+     COLOR — strategic, restrained economy
+     ============================================================ */
+
+  /* Brand blue — structural; carries hierarchy */
+  --c-brand:      #1677B8;        /* primary blue (Restrained) */
+  --c-brand-50:   #EEF5FA;
+  --c-brand-100:  #D5E8F4;
+  --c-brand-200:  #A8CCE6;        /* tint used on dark surfaces */
+  --c-brand-300:  #6EA9D2;
+  --c-brand-600:  #125F92;        /* hover/active */
+  --c-brand-700:  #0E4D77;
+  --c-brand-800:  #093A5C;
+  --c-brand-900:  #062A45;
+
+  /* Navy — structural deep, used for dark sections, header, footer */
+  --c-navy:       #071522;        /* the brand depth */
+  --c-navy-2:     #0E2536;
+  --c-navy-3:     #14344A;
+  --c-navy-100:   #E2EAF1;
+
+  /* Surface — magazine, airy */
+  --c-bg:         #F7F9FB;        /* page surface */
+  --c-surface:    #FFFFFF;        /* card/panel surface */
+  --c-surface-2:  #FBFCFD;        /* subtle differentiation */
+
+  /* Text — informational hierarchy */
+  --c-text:       #0B1724;        /* primary body/headline */
+  --c-text-2:     #526579;        /* secondary */
+  --c-text-3:     #7B8A9A;        /* metadata, captions */
+  --c-text-4:     #A8B3BF;        /* disabled / placeholder */
+
+  /* Hairlines — premium editor uses very subtle dividers */
   --c-border:     #E3E9EF;
   --c-border-2:   #D4DCE4;
+  --c-hairline:        rgba(7, 21, 34, 0.08);
+  --c-hairline-strong: rgba(7, 21, 34, 0.18);
+
+  /* Orange — restricted to ACTION only */
+  --c-orange:     #FF6B18;        /* primary action */
+  --c-orange-50:  #FFF3EB;
+  --c-orange-100: #FFE0CD;
+  --c-orange-600: #D85809;        /* hover */
+  --c-orange-700: #B7470A;        /* pressed */
+
+  /* Status */
   --c-success:    #16845B;
   --c-warning:    #D99A00;
   --c-error:      #D64545;
 
-  /* Stronger blue hierarchy. Blue is the brand's *structural* color. */
-  --c-brand-50:   #EEF5FA;
-  --c-brand-100:  #CFE2F1;
-  --c-brand-200:  #A8CCE6;
-  --c-brand-600:  #125F92;
-  --c-brand-700:  #0E4D77;
-  --c-navy-2:     #0E2536;
-  --c-navy-3:     #14344A;
-  --c-navy-100:   #E2EAF1;
-  --c-hairline:   rgba(7, 21, 34, 0.08);
-  --c-hairline-strong: rgba(7, 21, 34, 0.18);
+  /* On-dark text */
+  --c-on-dark:        #FFFFFF;
+  --c-on-dark-mute:   rgba(255, 255, 255, 0.72);
+  --c-on-dark-faint:  rgba(255, 255, 255, 0.50);
 
-  /* Restrained orange — only for primary actions and minor accents. */
-  --c-orange-50:  #FFF3EB;
-  --c-orange-600: #D85809;
-  --c-orange-700: #B7470A;
+  /* ============================================================
+     SURFACES, RADII, SHADOWS — restrained
+     ============================================================ */
 
-  /* --- Surface / shadow tokens -------------------------------------------- */
-  /* Cards are de-emphasized. The system relies on hairline dividers and
-     shadows are only used for floating/elevated elements (drawer, modal). */
-  --radius-card:  20px;
+  --radius-sm:    4px;            /* buttons, inputs */
   --radius-btn:   4px;
-  --radius-img:   4px;
+  --radius-card:  8px;            /* premium cards: subtle radius */
+  --radius-img:   4px;            /* product images: square-ish */
   --radius-input: 6px;
   --radius-pill:  999px;
-  --radius-sm:    4px;
 
-  --shadow-1: 0 1px 2px rgba(7, 21, 34, 0.04), 0 1px 1px rgba(7, 21, 34, 0.03);
+  /* Shadows are reserved for floating elements only */
+  --shadow-1: 0 1px 2px rgba(7, 21, 34, 0.04);
   --shadow-2: 0 4px 16px rgba(7, 21, 34, 0.06), 0 1px 2px rgba(7, 21, 34, 0.04);
   --shadow-3: 0 12px 32px rgba(7, 21, 34, 0.08);
   --shadow-4: 0 20px 48px rgba(7, 21, 34, 0.12);
 
-  /* --- Layout tokens ------------------------------------------------------ */
-  --container:    1320px;
-  --pad-x:        clamp(20px, 4vw, 48px);
+  /* ============================================================
+     LAYOUT
+     ============================================================ */
 
-  /* --- Typography tokens -------------------------------------------------- */
-  --font-latin: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --container:        1320px;     /* matches the brief — 1440px hero room */
+  --container-narrow: 1080px;     /* text blocks / wide editorial */
+  --pad-x:            clamp(20px, 4vw, 48px);
+
+  /* ============================================================
+     TYPOGRAPHY — editorial, restrained
+     ============================================================ */
+
+  --font-latin: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-ar:    "IBM Plex Sans Arabic", "IBM Plex Sans", system-ui, sans-serif;
 
-  /* Editorial type scale. Headlines tightened, body unchanged, micro
-     typography for section numbers and eyebrows. */
-  --fs-display: clamp(3rem, 1.5rem + 5.6vw, 6rem);
-  --fs-hero:    clamp(2.5rem, 1.5rem + 4vw, 5rem);
-  --fs-h1:      clamp(2rem, 1.3rem + 2.6vw, 3.25rem);
+  /* Modular editorial scale — confident but not loud */
+  --fs-display: clamp(3rem,  1.7rem + 5vw,  5.4rem);
+  --fs-hero:    clamp(2.5rem, 1.4rem + 4vw,  4.6rem);
+  --fs-h1:      clamp(2rem,   1.3rem + 2.6vw, 3.25rem);
   --fs-h2:      clamp(1.625rem, 1.1rem + 1.8vw, 2.5rem);
   --fs-h3:      clamp(1.25rem, 1rem + 0.9vw, 1.625rem);
   --fs-h4:      1.125rem;
@@ -71,7 +104,7 @@
   --fs-body-lg: 1.125rem;
   --fs-sm:      0.875rem;
   --fs-xs:      0.8125rem;
-  --fs-micro:   0.6875rem;     /* 11 — eyebrows, section numbers */
+  --fs-micro:   0.6875rem;        /* eyebrows, section numbers */
 
   --lh-display: 1.02;
   --lh-tight:   1.12;
@@ -79,11 +112,13 @@
   --lh-normal:  1.5;
   --lh-loose:   1.7;
 
-  /* Tracking for technical micro typography */
-  --tr-mono: 0.12em;
-  --tr-tight: -0.022em;
+  --tr-mono: 0.12em;                /* eyebrows */
+  --tr-tight: -0.022em;             /* headlines */
 
-  /* --- Spacing tokens (calmer, more generous, dramatic vertical rhythms) -- */
+  /* ============================================================
+     SPACING — consistent vertical rhythm
+     ============================================================ */
+
   --sp-1:  4px;
   --sp-2:  8px;
   --sp-3:  12px;
@@ -98,21 +133,27 @@
   --sp-12: 128px;
   --sp-13: 160px;
 
-  /* Editorial section vertical rhythm */
-  --section-y: clamp(72px, 6vw + 32px, 128px);
+  /* Section vertical rhythm — calmer, intentional */
+  --section-y:  clamp(72px, 6vw + 24px, 128px);
 
-  /* --- Motion tokens ------------------------------------------------------ */
+  /* ============================================================
+     MOTION
+     ============================================================ */
+
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --dur-fast: 140ms;
-  --dur-base: 220ms;
-  --dur-slow: 380ms;
+  --dur-fast:   140ms;
+  --dur-base:   220ms;
+  --dur-slow:   380ms;
 
-  /* --- Layout chrome tokens ---------------------------------------------- */
-  --header-h:        72px;
+  /* ============================================================
+     CHROME / Z-INDEX
+     ============================================================ */
+
+  --header-h:        76px;
   --header-h-shrink: 64px;
-  --bottom-nav-h:    60px;
-  --max-content-w:   72ch; /* ~70 character max line for body text */
+  --bottom-nav-h:    64px;
+  --max-content-w:   72ch;
   --z-header:   100;
   --z-overlay:  200;
   --z-drawer:   300;
@@ -127,9 +168,28 @@ html[dir="rtl"] {
   --font-latin: var(--font-ar);
 }
 
-/* ============================================================================
-   Reset
-   ============================================================================ */
+/* ============================================================
+   RESPONSIVE BREAKPOINTS — 11 official stops
+   Use as @media (max-width: <token>) inside component CSS files.
+
+   1920 — wide desktop (no rules needed; container scales)
+   1440 — standard desktop
+   1366 — common laptop
+   1280 — small desktop / large tablet landscape
+   1243 — mid-tablet landscape (iPad Pro 11")
+   1024 — tablet landscape
+    900 — tablet portrait
+    768 — phablet / large phone landscape
+    600 — small tablet portrait
+    480 — large phone
+    390 — iPhone 14 / 15 baseline
+    375 — iPhone SE baseline
+    320 — narrow phone (edge case)
+   ============================================================ */
+
+/* ============================================================
+   RESET
+   ============================================================ */
 
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -138,7 +198,10 @@ html, body, h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd, ol, ul, field
   padding: 0;
 }
 
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
 
 body {
   font-family: var(--font-latin);
@@ -175,9 +238,9 @@ ul, ol { list-style: none; }
   border-radius: 4px;
 }
 
-/* ============================================================================
+/* ============================================================
    Typography defaults
-   ============================================================================ */
+   ============================================================ */
 
 h1, h2, h3, h4 {
   color: var(--c-text);
@@ -198,15 +261,17 @@ small, .small { font-size: var(--fs-sm); color: var(--c-text-2); }
 
 ::selection { background: var(--c-brand); color: #fff; }
 
-/* ============================================================================
-   Editorial primitives — micro typography for section numbers, technical
-   metadata, dividers. These are the connective tissue of the new design
-   language.
-   ============================================================================ */
+/* ============================================================
+   Editorial primitives — micro typography for section numbers,
+   technical metadata, dividers. The connective tissue of the
+   editorial design language.
+   ============================================================ */
 
 /* Section number — uppercase technical label, brand-blue. */
 .edn {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   font-size: var(--fs-micro);
   font-weight: 700;
   letter-spacing: var(--tr-mono);
@@ -215,7 +280,14 @@ small, .small { font-size: var(--fs-sm); color: var(--c-text-2); }
   font-variant-numeric: tabular-nums;
 }
 
-/* Eyebrow — uppercase label, generic. */
+.edn::after {
+  content: '';
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+}
+
+/* Eyebrow — uppercase label, generic muted. */
 .eyebrow {
   display: inline-block;
   font-size: var(--fs-micro);
@@ -225,12 +297,10 @@ small, .small { font-size: var(--fs-sm); color: var(--c-text-2); }
   color: var(--c-text-3);
 }
 
-/* Hairstrokes */
-.hr-hairline { background: var(--c-hairline); height: 1px; border: 0; }
-.hr-hairline--strong { background: var(--c-hairline-strong); }
+/* Eyebrow that turns orange only when paired with .is-orange modifier */
+.eyebrow.is-orange { color: var(--c-orange); }
 
-/* Editorial display heading when a page wants a hero-scale typographic
-   moment. */
+/* Editorial display heading for hero-scale typographic moments. */
 .display-text {
   font-size: var(--fs-display);
   font-weight: 700;
@@ -239,13 +309,38 @@ small, .small { font-size: var(--fs-sm); color: var(--c-text-2); }
   color: var(--c-text);
 }
 
-/* ============================================================================
-   Utility classes
-   ============================================================================ */
+/* ============================================================
+   Hairlines & dividers
+   ============================================================ */
+
+.hr-hairline        { background: var(--c-hairline); height: 1px; border: 0; }
+.hr-hairline--strong { background: var(--c-hairline-strong); }
+
+/* Horizontal hairline group used between editorial blocks */
+.hr-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-7);
+}
+.hr-stack > * + * {
+  border-block-start: 1px solid var(--c-hairline);
+  padding-block-start: var(--sp-7);
+}
+
+/* ============================================================
+   Utilities
+   ============================================================ */
 
 .container {
   width: 100%;
   max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--pad-x);
+}
+
+.container-narrow {
+  width: 100%;
+  max-width: var(--container-narrow);
   margin-inline: auto;
   padding-inline: var(--pad-x);
 }
@@ -277,16 +372,19 @@ small, .small { font-size: var(--fs-sm); color: var(--c-text-2); }
 }
 .skip-link:focus { transform: translateY(0); }
 
-/* Page main padding for sticky bottom nav on mobile */
+/* ============================================================
+   Mobile bottom-nav safe area
+   ============================================================ */
+
 @media (max-width: 1023.98px) {
   .page-main {
     padding-bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px) + var(--sp-6));
   }
 }
 
-/* ============================================================================
-   Body-level reveals & accessibility
-   ============================================================================ */
+/* ============================================================
+   Accessibility & motion
+   ============================================================ */
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -297,23 +395,19 @@ small, .small { font-size: var(--fs-sm); color: var(--c-text-2); }
   }
 }
 
-/* Make sure RTL doesn't accidentally visually flip logical flex children */
+/* RTL chevron flip — applies only to elements that opt in */
 [dir="rtl"] .flip-on-rtl { transform: scaleX(-1); }
 
-/* Body scroll-lock used by the mobile menu drawer. Setting overflow on
-   html AND body ensures iOS Safari honors the lock (overflow only on body
-   sometimes fails when html scrolls separately). */
+/* Body scroll-lock used by the mobile menu drawer. */
 html.is-scroll-locked,
 html.is-scroll-locked body {
   overflow: hidden;
   touch-action: none;
 }
 
-/* ============================================================================
-   Tight mobile typography — preventing oversized headlines from wrapping
-   awkwardly on small phones (390px / 375px). Re-uses the editorial scale
-   so the editor can stay DRY.
-   ============================================================================ */
+/* ============================================================
+   Responsive type tightening for tiny phones
+   ============================================================ */
 
 @media (max-width: 480px) {
   h1 { font-size: clamp(1.6rem, 1.3rem + 2vw, 2.5rem); }
@@ -321,8 +415,6 @@ html.is-scroll-locked body {
   .display-text { font-size: clamp(2.2rem, 1.6rem + 4vw, 3.4rem); }
 }
 
-/* Container on extra-small phones gets a touch more breathing room — but
-   never below 16px (Apple HIG safe margin). */
 @media (max-width: 390px) {
   .container,
   :where(section, header, footer, main, nav, aside) > .container {

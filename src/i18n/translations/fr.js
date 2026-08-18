@@ -185,6 +185,16 @@ const fr = {
       primary: 'Demander un devis',
       secondary: 'Parler à l\'ingénierie',
     },
+    stats: {
+      eyebrow: '04 / En un coup d\'œil',
+      lede: 'Attributs opérationnels de FEIYU. Les chiffres concrets et les comptes certifiés sont fournis sur demande — chaque demande est traitée comme un projet distinct.',
+      items: [
+        { value: 'ISO 9001',    label: 'Management qualité documenté sur toute la chaîne de production' },
+        { value: 'OEM / ODM',   label: 'Fabrication marque blanche, spécifications personnalisées, support ingénierie' },
+        { value: 'Export',      label: 'Expéditions régulières vers des destinations internationales avec documentation complète' },
+        { value: 'B2B',         label: 'Exclusivement — distributeurs, entrepreneurs, acheteurs projets' },
+      ],
+    },
   },
 
   about: {
@@ -199,6 +209,7 @@ const fr = {
     },
     capability: {
       title: 'Capacité de fabrication',
+      lede: 'Six étapes contrôlées — du compoundage du caoutchouc brut à la palette finale — sous un même toit et une même chaîne documentaire.',
       items: [
         { title: 'Malaxage et compoundage', body: 'Compoundage interne du caoutchouc pour maîtriser les performances matériau.' },
         { title: 'Calandrage et extrusion', body: 'Lignes de rouleaux et feuilles pour épaisseur et finition constantes.' },
@@ -212,17 +223,46 @@ const fr = {
       title: 'Notre engagement envers les partenaires B2B',
       body: 'Nous travaillons en partant du principe que nos partenaires ont un projet à livrer. Notre engagement : qualité produit constante, communication transparente et support ingénierie tout au long du cycle du projet.',
     },
+    values: {
+      title: 'Comment nous opérons avec nos partenaires B2B',
+      items: [
+        { title: 'Spécification d\'abord', body: 'Nous alignons les spécifications techniques avant tout outillage ou matière, jamais après.' },
+        { title: 'Lots documentés', body: 'Chaque lot de production est accompagné d\'un dossier matière, dimensions et résultats labo.' },
+        { title: 'Contact ingénierie direct', body: 'Votre projet passe par un ingénieur, pas un centre d\'appels. Les décisions restent proches de l\'usine.' },
+        { title: 'Discipline export', body: 'Palettisation, marquage et chargement conteneur suivent les normes export, pas les raccourcis domestiques.' },
+      ],
+    },
+    cta: {
+      title: 'Envoyez-nous une spécification ou un échantillon',
+      body: 'Indiquez l\'application, l\'état de surface et la performance visée. Notre équipe revient avec une proposition, des échantillons et un délai réaliste.',
+    },
   },
 
   products: {
     pageTitle: 'Produits',
     pageLede: 'Parcourez la gamme FEIYU. Filtrez par catégorie d\'application ou disponibilité pour trouver le produit adapté à votre projet.',
+    countLabel: 'sur',
     filters: {
+      title: 'Filtrer les produits',
       all: 'Tous les produits',
       allCategories: 'Toutes les catégories',
       allStatuses: 'Tous les statuts',
       category: 'Catégorie',
       status: 'Disponibilité',
+      clear: 'Tout effacer',
+      open: 'Filtrer',
+      apply: 'Appliquer',
+      availableOnly: 'Disponibles uniquement',
+    },
+    mosaic: {
+      title: 'Parcourir par application',
+      lede: 'Cinq familles d\'applications. Chacune est conçue avec un profil de performance différent et testée pour son propre cas d\'usage.',
+    },
+    listTitle: 'Le catalogue complet',
+    listLede: 'Chaque produit FEIYU, prêt pour la spécification de votre projet. Filtrez par catégorie ou disponibilité pour restreindre la liste.',
+    cta: {
+      title: 'Besoin d\'un produit qui non n\'est pas listé ici ?',
+      body: 'Nous développons des compounds, dimensions et finitions sur mesure pour les projets B2B. Envoyez-nous votre spécification et notre équipe ingénierie vous répondra.',
     },
     empty: 'Aucun produit ne correspond aux filtres actuels.',
     details: {

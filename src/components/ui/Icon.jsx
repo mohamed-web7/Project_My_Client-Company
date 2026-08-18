@@ -99,6 +99,38 @@ const ICONS = {
       <path d="M3 13l9 5 9-5M3 18l9 5 9-5" />
     </g>
   ),
+  /* Bottom-nav navigation glyphs — refined 1.6-stroke, single source */
+  'nav-home': (
+    <g fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M3 11l9-7 9 7" />
+      <path d="M5 10v10h14V10" />
+      <path d="M10 20v-6h4v6" />
+    </g>
+  ),
+  'nav-products': (
+    <g fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="3" y="6" width="18" height="14" rx="1.5" />
+      <path d="M3 10h18" />
+      <path d="M8 3v4M16 3v4" />
+    </g>
+  ),
+  'nav-applications': (
+    <g fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M12 3l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" />
+    </g>
+  ),
+  'nav-contact': (
+    <g fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M4 5h16v11H12l-4 4v-4H4z" />
+    </g>
+  ),
+  'nav-more': (
+    <g fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+      <circle cx="6" cy="12" r="1.4" fill="currentColor" />
+      <circle cx="12" cy="12" r="1.4" fill="currentColor" />
+      <circle cx="18" cy="12" r="1.4" fill="currentColor" />
+    </g>
+  ),
 };
 
 export default function Icon({ name, size = 20, className = '', title, ...rest }) {

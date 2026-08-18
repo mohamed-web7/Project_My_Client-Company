@@ -5,14 +5,11 @@ import Icon from '../ui/Icon.jsx';
 import nav from '../../data/nav.js';
 import './MobileBottomNav.css';
 
-const ICON_BY_ID = {
-  home: 'layers',
-  products: 'shield',
-  applications: 'factory',
-  contact: 'mail',
-  more: 'menu',
-};
-
+/**
+ * Premium app-style bottom navigation. Five fixed items with strong
+ * iconography (24px refined SVG), generous touch targets, brand-blue
+ * active state, subtle top tick. RTL-aware.
+ */
 export default function MobileBottomNav() {
   const { t } = useLanguage();
   return (
@@ -26,12 +23,11 @@ export default function MobileBottomNav() {
               className={({ isActive }) =>
                 `mobile-bottom-nav__link ${isActive ? 'is-active' : ''}`
               }
+              aria-label={t(item.labelKey)}
             >
-              <Icon
-                name={ICON_BY_ID[item.id] || 'layers'}
-                size={22}
-                className="mobile-bottom-nav__icon"
-              />
+              <span className="mobile-bottom-nav__icon" aria-hidden="true">
+                <Icon name={`nav-${item.id}`} size={22} />
+              </span>
               <span className="mobile-bottom-nav__label">{t(item.labelKey)}</span>
             </NavLink>
           </li>

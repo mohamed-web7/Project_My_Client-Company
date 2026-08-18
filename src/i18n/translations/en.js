@@ -185,6 +185,16 @@ const en = {
       primary: 'Request a Quote',
       secondary: 'Talk to engineering',
     },
+    stats: {
+      eyebrow: '04 / At a glance',
+      lede: 'Operating attributes of FEIYU. Concrete figures and certified counts are provided on request — each inquiry is treated as a separate engineering project.',
+      items: [
+        { value: 'ISO 9001',     label: 'Documented quality management across the production chain' },
+        { value: 'OEM / ODM',    label: 'Private-label manufacturing, spec customization, engineering support' },
+        { value: 'Export-ready', label: 'Regular shipments to international destinations with full documentation' },
+        { value: 'B2B-only',     label: 'Exclusively distributors, contractors and project procurement' },
+      ],
+    },
   },
 
   about: {
@@ -199,6 +209,7 @@ const en = {
     },
     capability: {
       title: 'Manufacturing capability',
+      lede: 'Six controlled stages — from raw rubber compounding to finished pallet — handled under one integrated facility and one documentation chain.',
       items: [
         { title: 'Mixing and compounding', body: 'In-house rubber compounding to control material performance.' },
         { title: 'Calendering and extrusion', body: 'Roll and sheet forming lines for consistent thickness and finish.' },
@@ -212,17 +223,46 @@ const en = {
       title: 'Our commitment to B2B partners',
       body: 'We work with the assumption that our partners have a project to deliver. Our commitment is to provide consistent product quality, transparent communication, and engineering support across the project lifecycle.',
     },
+    values: {
+      title: 'How we operate with B2B partners',
+      items: [
+        { title: 'Specification first', body: 'We align on technical specs before tooling and material are committed, not after.' },
+        { title: 'Documented batches', body: 'Every production run carries a batch record with material, dimensions and lab results.' },
+        { title: 'Direct engineering contact', body: 'Your project goes through an engineer, not a call centre. Decisions stay close to the factory.' },
+        { title: 'Export discipline', body: 'Palletization, marking and container loading follow export norms, not domestic shortcuts.' },
+      ],
+    },
+    cta: {
+      title: 'Bring us a specification or a sample',
+      body: 'Send us the application, the surface conditions and the target performance. Our team will return with a proposal, samples and a realistic lead time.',
+    },
   },
 
   products: {
     pageTitle: 'Products',
     pageLede: 'Browse the FEIYU product range. Filter by application category or availability to find the right product for your project.',
+    countLabel: 'of',
     filters: {
+      title: 'Filter products',
       all: 'All products',
       allCategories: 'All categories',
       allStatuses: 'All statuses',
       category: 'Category',
       status: 'Availability',
+      clear: 'Clear all',
+      open: 'Filter',
+      apply: 'Apply',
+      availableOnly: 'Available only',
+    },
+    mosaic: {
+      title: 'Browse by application',
+      lede: 'Five application families. Each one engineered with a different performance profile and tested against its own use-case.',
+    },
+    listTitle: 'The full catalogue',
+    listLede: 'Every FEIYU product, ready for project specification. Filter by category or availability to narrow the view.',
+    cta: {
+      title: 'Need a product that is not listed here?',
+      body: 'We develop custom compounds, dimensions and finishes for B2B projects. Send us your specification and our engineering team will respond.',
     },
     empty: 'No products match the current filters.',
     details: {
