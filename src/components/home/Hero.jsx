@@ -8,14 +8,20 @@ import './Hero.css';
 
 /**
  * <Hero>
- * Cinematic full-bleed hero. Industrial image, restrained scrim, structured
- * composition: brand section tag (top) → headline + lede + CTAs (bottom)
- * → trust strip (foot). Single visual asset, intentional negative space.
+ * The homepage opening. One job: in about two seconds a visitor must read
+ * FEIYU INDUSTRIE = industrial rubber manufacturer, and see how to ask for a
+ * quote (§15).
  *
- * TRUST-SIGNAL GUARDRAIL: numeric claims belong in dedicated sections,
- * not here. The trust row uses category-level labels only.
+ * Composition, top to bottom: eyebrow → headline → short lede → primary CTA →
+ * secondary CTA → capability strip. Nothing else. The previous version opened
+ * with a decorative "00 — Brand" label that communicated nothing; it is gone.
+ *
+ * Desktop  cinematic, copy anchored to the inline-start over the image.
+ * Mobile   centred composition, capability strip removed, CTAs full-width
+ *          inside the viewport (§18, §46). The strip is not rendered at all
+ *          below 768px — it is not merely hidden — so it costs no layout.
  */
-export default function Hero({ imageSrc, imageAlt = '', trustItems = [] }) {
+export default function Hero({ imageSrc, imageAlt = '', capabilities = [] }) {
   const { t } = useLanguage();
 
   return (
@@ -31,37 +37,40 @@ export default function Hero({ imageSrc, imageAlt = '', trustItems = [] }) {
         />
       </div>
 
-      <Container className="hero__top">
-        <span className="hero__num">00</span>
-        <span className="hero__num-label">{t('home.hero.sectionLabel')}</span>
-      </Container>
-
       <Container className="hero__inner">
         <div className="hero__content">
-          <h1 className="hero__title" id="hero-title">{t('home.hero.title')}</h1>
+          <span className="hero__eyebrow">{t('home.hero.eyebrow')}</span>
+
+          <h1 className="hero__title" id="hero-title">
+            {t('home.hero.title')}
+          </h1>
+
           <p className="hero__lede">{t('home.hero.lede')}</p>
-          <div className="hero__ctas">
+
+          <div className="hero__ctas btn-row">
             <Button to="/contact" variant="primary" size="lg" iconRight="arrow">
               {t('home.hero.primaryCta')}
             </Button>
-            <Button to="/products" variant="ghost-light" size="lg" iconRight="arrow">
+            <Button to="/products" variant="outline-light" size="lg" iconRight="arrow">
               {t('home.hero.secondaryCta')}
             </Button>
           </div>
         </div>
       </Container>
 
-      {trustItems.length > 0 && (
-        <Container>
-          <ul className="hero__trust" aria-label={t('home.hero.trustLabel')}>
-            {trustItems.map((item, i) => (
-              <li key={i} className="hero__trust-item">
-                <Icon name={item.icon} size={18} />
-                <span>{item.label}</span>
-              </li>
-            ))}
-          </ul>
-        </Container>
+      {capabilities.length > 0 && (
+        <div className="hero__strip">
+          <Container>
+            <ul className="hero__strip-list">
+              {capabilities.map((item) => (
+                <li key={item.label} className="hero__strip-item">
+                  <Icon name={item.icon} size={19} className="hero__strip-icon" />
+                  <span>{item.label}</span>
+                </li>
+              ))}
+            </ul>
+          </Container>
+        </div>
       )}
     </section>
   );
@@ -70,8 +79,11 @@ export default function Hero({ imageSrc, imageAlt = '', trustItems = [] }) {
 Hero.propTypes = {
   imageSrc: PropTypes.string.isRequired,
   imageAlt: PropTypes.string,
-  trustItems: PropTypes.arrayOf(PropTypes.shape({
-    icon: PropTypes.string,
-    label: PropTypes.string.isRequired,
-  })),
+  /** Capability labels for the strip below the fold edge. Desktop/tablet only. */
+  capabilities: PropTypes.arrayOf(
+    PropTypes.shape({
+      icon: PropTypes.string.isRequired,
+      label: PropTypes.string.isRequired,
+    }),
+  ),
 };

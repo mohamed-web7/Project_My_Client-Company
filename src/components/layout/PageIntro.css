@@ -1,0 +1,281 @@
+/* ============================================================================
+   PAGE INTRO
+   ============================================================================
+   Vertical budget is the point of this file. The previous internal-page header
+   burned 60–70vh before any content. Here the tallest variant tops out around
+   340px on desktop and ~200px on a phone, so products, applications and
+   contact forms all appear inside the first viewport (§10, §23, §26).
+
+   Every variant uses --intro-y, never --section-y.
+   ============================================================================ */
+
+.page-intro {
+  position: relative;
+  isolation: isolate;
+}
+
+.page-intro__inner {
+  padding-block: var(--intro-y);
+}
+
+.page-intro__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-3);
+  min-inline-size: 0;
+}
+
+.page-intro__crumb { margin-block-end: var(--sp-1); }
+
+.page-intro__title {
+  font-size: var(--fs-h1);
+  letter-spacing: var(--tr-tight);
+  margin: 0;
+}
+
+.page-intro__lede {
+  font-size: var(--fs-lead);
+  color: var(--c-text-2);
+  max-inline-size: 62ch;
+  margin: 0;
+}
+
+.page-intro__actions { margin-block-start: var(--sp-3); }
+
+/* Centred variant — used only where centring genuinely helps scanning (§45). */
+.page-intro--center .page-intro__copy {
+  align-items: center;
+  text-align: center;
+  margin-inline: auto;
+  max-inline-size: 760px;
+}
+
+/* ---------------------------------------------------------------------------
+   Metadata rail — small technical facts under the title.
+   --------------------------------------------------------------------------- */
+
+.page-intro__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-6) var(--sp-9);
+  margin-block-start: var(--sp-6);
+  padding-block-start: var(--sp-5);
+  border-block-start: 1px solid var(--c-hairline);
+}
+
+.page-intro__meta-item { min-inline-size: 0; }
+
+.page-intro__meta dt {
+  font-size: var(--fs-micro);
+  font-weight: 700;
+  letter-spacing: var(--tr-mono);
+  text-transform: uppercase;
+  color: var(--c-text-3);
+  margin-block-end: 5px;
+}
+
+html[dir="rtl"] .page-intro__meta dt {
+  text-transform: none;
+  letter-spacing: 0.02em;
+  font-size: var(--fs-xs);
+}
+
+.page-intro__meta dd {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--c-text);
+}
+
+/* ============================================================================
+   VARIANT · compact
+   Title + lede on a hairline-ruled band. Content follows immediately.
+   ============================================================================ */
+
+.page-intro--compact {
+  background: var(--c-surface);
+  border-block-end: 1px solid var(--c-border);
+}
+
+.page-intro--compact .page-intro__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--sp-6) var(--sp-8);
+}
+
+.page-intro--compact .page-intro__aside {
+  align-self: end;
+  flex: none;
+}
+
+.page-intro--compact .page-intro__meta { grid-column: 1 / -1; }
+
+/* ============================================================================
+   VARIANT · split
+   Asymmetric copy / portrait image. Used where the page benefits from showing
+   the company or a product context immediately (About).
+   ============================================================================ */
+
+.page-intro--split {
+  background: var(--c-surface);
+  border-block-end: 1px solid var(--c-border);
+}
+
+.page-intro--split .page-intro__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: center;
+  gap: clamp(28px, 4vw, 64px);
+  padding-block: clamp(32px, 3.4vw + 14px, 64px);
+}
+
+.page-intro--split .page-intro__figure {
+  margin: 0;
+  border-radius: var(--radius-img);
+  overflow: hidden;
+  background: var(--c-surface-3);
+}
+
+.page-intro--split .page-intro__figure img {
+  inline-size: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.page-intro--split .page-intro__meta { grid-column: 1 / -1; }
+
+/* ============================================================================
+   VARIANT · panel
+   Wide image with a direction-aware scrim. Text sits at the inline-START so it
+   is always on the reading-entry side, and the gradient is built with logical
+   `to inline-end`, which flips automatically in Arabic (§38, §39).
+   ============================================================================ */
+
+.page-intro--panel {
+  background: var(--c-navy);
+  color: #fff;
+  min-block-size: clamp(240px, 26vw, 380px);
+  display: grid;
+  align-items: end;
+}
+
+.page-intro--panel .page-intro__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+.page-intro--panel .page-intro__bg img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+}
+
+.page-intro--panel .page-intro__bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(7, 21, 34, 0.20) 0%, rgba(7, 21, 34, 0.80) 100%),
+    linear-gradient(to inline-end, rgba(7, 21, 34, 0.82) 0%, rgba(7, 21, 34, 0.10) 72%, rgba(7, 21, 34, 0) 100%);
+}
+
+.page-intro--panel .page-intro__inner {
+  padding-block: clamp(28px, 3vw + 12px, 56px);
+}
+
+.page-intro--panel .page-intro__title { color: #fff; }
+.page-intro--panel .page-intro__lede { color: rgba(255, 255, 255, 0.82); }
+.page-intro--panel .page-intro__meta { border-block-start-color: var(--c-on-dark-line); }
+.page-intro--panel .page-intro__meta dt { color: var(--c-on-dark-faint); }
+.page-intro--panel .page-intro__meta dd { color: #fff; }
+
+/* `to inline-end` is not universally supported yet; give those engines a
+   direction-correct fallback rather than a wrong-side gradient. */
+@supports not (background: linear-gradient(to inline-end, #000, #fff)) {
+  .page-intro--panel .page-intro__bg::after {
+    background:
+      linear-gradient(to bottom, rgba(7, 21, 34, 0.20) 0%, rgba(7, 21, 34, 0.80) 100%),
+      linear-gradient(to right, rgba(7, 21, 34, 0.82) 0%, rgba(7, 21, 34, 0.10) 72%, rgba(7, 21, 34, 0) 100%);
+  }
+  html[dir="rtl"] .page-intro--panel .page-intro__bg::after {
+    background:
+      linear-gradient(to bottom, rgba(7, 21, 34, 0.20) 0%, rgba(7, 21, 34, 0.80) 100%),
+      linear-gradient(to left, rgba(7, 21, 34, 0.82) 0%, rgba(7, 21, 34, 0.10) 72%, rgba(7, 21, 34, 0) 100%);
+  }
+}
+
+/* ============================================================================
+   VARIANT · technical
+   Navy band, no imagery. The engineering register — used where the subject is
+   process and measurement rather than product or place.
+   ============================================================================ */
+
+.page-intro--technical {
+  background: var(--c-navy);
+  color: #fff;
+  /* A hairline of brand blue along the top edge — a technical tell, cheap in
+     attention, and it keeps blue (not orange) as the accent. */
+  border-block-start: 2px solid var(--c-brand);
+}
+
+.page-intro--technical .page-intro__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--sp-6) var(--sp-8);
+  padding-block: clamp(30px, 3vw + 12px, 56px);
+}
+
+.page-intro--technical .page-intro__title { color: #fff; }
+.page-intro--technical .page-intro__lede { color: rgba(255, 255, 255, 0.78); }
+.page-intro--technical .page-intro__meta {
+  grid-column: 1 / -1;
+  border-block-start-color: var(--c-on-dark-line);
+}
+.page-intro--technical .page-intro__meta dt { color: var(--c-on-dark-faint); }
+.page-intro--technical .page-intro__meta dd { color: #fff; }
+
+/* ============================================================================
+   RESPONSIVE
+   Each variant collapses in a way that suits its own composition rather than
+   all of them stacking identically (§45).
+   ============================================================================ */
+
+@media (max-width: 900px) {
+  .page-intro--split .page-intro__inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-6);
+  }
+  /* Image first on narrow screens: it establishes the subject faster than a
+     heading does, and it keeps the fold interesting. */
+  .page-intro--split .page-intro__figure { order: -1; }
+  .page-intro--split .page-intro__figure img { aspect-ratio: 16 / 9; }
+
+  .page-intro__meta { gap: var(--sp-5) var(--sp-7); }
+}
+
+@media (max-width: 767.98px) {
+  .page-intro--compact .page-intro__inner,
+  .page-intro--technical .page-intro__inner {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+  .page-intro__aside { inline-size: 100%; }
+}
+
+@media (max-width: 600px) {
+  .page-intro__lede { font-size: var(--fs-body); }
+  .page-intro__meta {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-4);
+  }
+  .page-intro--panel { min-block-size: 220px; }
+}
+
+@media (max-width: 390px) {
+  .page-intro__meta { grid-template-columns: minmax(0, 1fr); }
+}

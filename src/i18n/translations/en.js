@@ -46,6 +46,35 @@ const en = {
     applications: 'Applications',
     relatedProducts: 'Related products',
     gallery: 'Gallery',
+    overview: 'Overview',
+    filters: 'Filters',
+    apply: 'Apply',
+    clearAll: 'Clear all',
+    results: 'Results',
+    sortBy: 'Sort by',
+    productCode: 'Product code',
+    keyFacts: 'Key facts',
+    technicalData: 'Technical data',
+    availability: 'Availability',
+    viewAll: 'View all products',
+    next: 'Next',
+    previous: 'Previous',
+  },
+
+  /* Screen-reader and assistive-technology strings. These are never visible
+     but must still be translated — they are the only labelling some visitors
+     receive. */
+  a11y: {
+    primaryNav: 'Primary navigation',
+    mobileNav: 'Main sections',
+    breadcrumb: 'Breadcrumb',
+    gallery: 'Product images',
+    previousImage: 'Previous image',
+    nextImage: 'Next image',
+    imageCounter: 'Image {{current}} of {{total}}',
+    selectImage: 'Show image {{index}}',
+    filterPanel: 'Product filters',
+    capabilityStrip: 'Manufacturing capability at a glance',
   },
 
   nav: {
@@ -58,6 +87,11 @@ const en = {
     contact: 'Contact Us',
     more: 'More',
     quote: 'Request a Quote',
+    /* Short forms for the five-item mobile bottom bar, where a full label
+       would truncate. Same destinations, tighter wording (§13). */
+    applicationsTab: 'Uses',
+    aboutTab: 'Company',
+    contactTab: 'Contact',
   },
 
   meta: {
@@ -65,27 +99,35 @@ const en = {
     siteTagline: 'Engineered Rubber Flooring',
     siteDescription:
       'FEIYU INDUSTRIE is an international manufacturer of rubber flooring and rubber products for gyms, playgrounds, sports facilities and industrial applications. Request a quote for your project.',
-    homeHeroImage: 'assets/images/ai/hero-factory-production.png',
   },
 
   home: {
+    /* Editorial labels for the homepage movements. These used to be hardcoded
+       English inside HomePage.jsx, so they stayed English in French and
+       Arabic. */
+    sections: {
+      manufacturing: 'Manufacturing integrity',
+      library: 'Product library',
+      applications: 'Application environments',
+      quality: 'Quality as a system',
+      facility: 'Inside the facility',
+      partnership: 'B2B coordination',
+      conversion: 'Start a project discussion',
+    },
     hero: {
       eyebrow: 'International rubber flooring manufacturer',
-      sectionLabel: '00 — Brand',
       title: 'Engineered rubber flooring for demanding environments',
-      lede: 'FEIYU INDUSTRIE designs and manufactures rubber flooring, rubber mats, sound-proof rolls and EPDM granules for B2B projects worldwide — from fitness facilities and sports venues to playgrounds and industrial sites.',
+      lede: 'FEIYU INDUSTRIE manufactures rubber flooring, mats, sound-proof rolls and EPDM granules for B2B projects worldwide — from fitness facilities and sports venues to playgrounds and industrial sites.',
       primaryCta: 'Request a Quote',
       secondaryCta: 'Explore Products',
       trust1: 'Direct from the manufacturer',
       trust2: 'Multiple product categories',
       trust3: 'Export-ready supply chain',
-      trustLabel: 'At a glance',
     },
     credibility: {
       eyebrow: 'Manufacturing, not reselling',
       title: 'A manufacturer with production control at every step',
       lede: 'From raw material selection to finished product inspection, FEIYU controls the process on its own production lines. The result is consistent quality, dependable lead times and the ability to support project specifications, OEM and private-label requirements.',
-      imageSrc: 'assets/images/ai/factory-floor-installation.png',
       captionTitle: 'Production halls',
       captionBody: 'Mixing, calendering, vulcanizing, cutting and finishing on FEIYU-controlled lines.',
       action: 'See the production process',
@@ -147,6 +189,13 @@ const en = {
       body: 'Quality is treated as a process, not a final step. Each production run passes through documented checks before it leaves the facility.',
       cta: 'Learn about our QC process',
       badge: 'In-house lab',
+      /* Rendered as the check list beside the quality visual. Previously
+         hardcoded English in HomePage.jsx. */
+      checks: [
+        'Raw material inspection',
+        'In-process production review',
+        'Finished-goods inspection',
+      ],
       steps: {
         a: { label: 'Raw material', body: 'Compounds, EPDM and additives checked against spec.' },
         b: { label: 'In-process', body: 'Thickness, density, weight and finish verified.' },
@@ -162,9 +211,6 @@ const en = {
       labelB: 'Rolls line',
       labelC: 'Facility',
       cta: 'Visit the facility story',
-      cellA: 'assets/images/ai/rubber-rolls-production.png',
-      cellB: 'assets/images/ai/production-line-mats.png',
-      cellC: 'assets/images/ai/company-facility-exterior.png',
     },
     global: {
       eyebrow: 'Global',
@@ -187,6 +233,7 @@ const en = {
     },
     stats: {
       eyebrow: '04 / At a glance',
+      title: 'How FEIYU operates',
       lede: 'Operating attributes of FEIYU. Concrete figures and certified counts are provided on request — each inquiry is treated as a separate engineering project.',
       items: [
         { value: 'ISO 9001',     label: 'Documented quality management across the production chain' },
@@ -198,6 +245,15 @@ const en = {
   },
 
   about: {
+    sections: {
+      identity: 'Manufacturing identity',
+      process: 'Controlled process',
+      shipment: 'Factory to shipment',
+      principles: 'Operating principles',
+      contact: 'Work with our team',
+    },
+    plateCaption: 'Integrated production environment',
+    signature: 'B2B manufacturing',
     hero: {
       eyebrow: 'About FEIYU INDUSTRIE',
       title: 'A rubber flooring manufacturer built around engineering and reliability',
@@ -240,8 +296,26 @@ const en = {
 
   products: {
     pageTitle: 'Products',
-    pageLede: 'Browse the FEIYU product range. Filter by application category or availability to find the right product for your project.',
+    pageLede: 'Rubber flooring, mats, rolls and granules manufactured for commercial, sports, playground and industrial projects.',
     countLabel: 'of',
+
+    /* Catalog controls */
+    search: {
+      label: 'Search products',
+      placeholder: 'Search by name or product code',
+      clear: 'Clear search',
+    },
+    sort: {
+      label: 'Sort',
+      featured: 'Featured',
+      nameAsc: 'Name (A–Z)',
+      nameDesc: 'Name (Z–A)',
+      category: 'Category',
+    },
+    resultsShowing: 'Showing {{visible}} of {{total}} products',
+    noResultsTitle: 'No products match those filters',
+    noResultsBody: 'Try clearing a filter or searching for a different term. Our team can also source or develop a product to your specification.',
+
     filters: {
       title: 'Filter products',
       all: 'All products',
@@ -249,11 +323,33 @@ const en = {
       allStatuses: 'All statuses',
       category: 'Category',
       status: 'Availability',
+      application: 'Application',
+      allApplications: 'All applications',
       clear: 'Clear all',
-      open: 'Filter',
-      apply: 'Apply',
+      open: 'Filters',
+      apply: 'Show results',
       availableOnly: 'Available only',
+      activeCount: '{{count}} active',
     },
+
+    /* Product detail page sections */
+    detail: {
+      overviewTitle: 'Overview',
+      featuresTitle: 'Key features',
+      applicationsTitle: 'Suitable applications',
+      applicationsLede: 'This product is specified for the following environments. Each links through to the full application brief.',
+      specsTitle: 'Technical specifications',
+      specsLede: 'Values are typical production ranges. Project-specific tolerances are confirmed at quotation.',
+      galleryTitle: 'Product detail',
+      galleryLede: 'Construction, surface and installation detail from production and reference installations.',
+      relatedTitle: 'Related products',
+      relatedLede: 'Frequently specified alongside this product.',
+      quoteTitle: 'Request a quote for this product',
+      quoteLede: 'Tell us the quantity, thickness and destination. Our team responds with pricing, lead time and engineering notes.',
+      variantsTitle: 'Available colours',
+      variantsNote: 'Custom colours are available for project quantities.',
+    },
+
     mosaic: {
       title: 'Browse by application',
       lede: 'Five application families. Each one engineered with a different performance profile and tested against its own use-case.',
@@ -261,6 +357,7 @@ const en = {
     listTitle: 'The full catalogue',
     listLede: 'Every FEIYU product, ready for project specification. Filter by category or availability to narrow the view.',
     cta: {
+      eyebrow: 'Talk to engineering',
       title: 'Need a product that is not listed here?',
       body: 'We develop custom compounds, dimensions and finishes for B2B projects. Send us your specification and our engineering team will respond.',
     },
@@ -596,7 +693,17 @@ const en = {
 
   applications: {
     pageTitle: 'Applications',
-    pageLede: 'FEIYU rubber flooring and rubber products are installed in a wide range of commercial, sports, playground and industrial applications.',
+    pageLede: 'Where FEIYU rubber flooring is installed — and which product suits each environment.',
+    envLabel: 'Environment',
+    needLabel: 'What the environment demands',
+    productsLabel: 'Suitable products',
+    viewProduct: 'View product',
+    exploreAll: 'See all products',
+    cta: {
+      eyebrow: 'Next step',
+      title: 'Not sure which product fits your environment?',
+      body: 'Describe the space, the traffic and the performance you need. Our engineering team will recommend a specification and send samples.',
+    },
     items: {
       gym: {
         title: 'Gyms & fitness',
@@ -633,7 +740,58 @@ const en = {
 
   service: {
     pageTitle: 'Service & Support',
-    pageLede: 'Our service goes beyond delivering a product. We work with B2B partners from specification to delivery.',
+    pageLede: 'How a FEIYU order actually runs — from the first specification question to after-sales support.',
+
+    /* The eight-stage operational journey (§40).
+       The page previously read these from `service.journey.stepN.label`, which
+       did not exist — so every step rendered as the humanised fallback
+       "Label" / "Text". This is the real content. */
+    journey: {
+      eyebrow: 'Project journey',
+      title: 'Eight stages, one accountable team',
+      lede: 'Each stage has a named owner and a document trail. You always know which stage your order is in.',
+      steps: [
+        {
+          label: 'Specification',
+          text: 'We start from the application, not the catalogue. Surface conditions, traffic, impact loads and acoustic targets determine thickness, density and compound before anything is quoted.',
+        },
+        {
+          label: 'Customization & OEM',
+          text: 'Colour, dimensions, density, thickness, surface pattern, packaging and branding are aligned with your project or OEM programme.',
+        },
+        {
+          label: 'Samples',
+          text: 'Physical samples are prepared so material, colour and finish can be validated on site before any production commitment.',
+        },
+        {
+          label: 'Production planning',
+          text: 'The confirmed specification is scheduled against line capacity. You receive the production window and the loading date together.',
+        },
+        {
+          label: 'Quality control',
+          text: 'Raw material, in-process and finished-goods checks are recorded against the batch. Lab data is available on request.',
+        },
+        {
+          label: 'Packing',
+          text: 'Packing is chosen for the destination and the handling chain — palletized, wrapped and marked for the receiving warehouse.',
+        },
+        {
+          label: 'Export & documentation',
+          text: 'Container loading, export documentation and Incoterms are handled by the project team. Standard terms are FOB; others on request.',
+        },
+        {
+          label: 'After-sales support',
+          text: 'Technical questions, warranty matters and follow-on orders stay with the same team that ran the original project.',
+        },
+      ],
+    },
+
+    cta: {
+      eyebrow: 'Next step',
+      title: 'Bring us a project, not just a part number',
+      body: 'Send the application and the quantities. We will come back with a specification, samples and a realistic lead time.',
+    },
+
     sections: [
       {
         title: 'Customization & OEM',
@@ -660,7 +818,13 @@ const en = {
 
   quality: {
     pageTitle: 'Quality Control',
-    pageLede: 'Quality is treated as a process at FEIYU, not as a final step. Each production run passes through documented checks before it leaves the facility.',
+    pageLede: 'Quality is a process here, not a final inspection. Every run carries a document trail before it leaves the facility.',
+    sections: {
+      process: 'Process',
+      stages: 'Control stages',
+      lab: 'Lab capability',
+      facility: 'Production environment',
+    },
     process: {
       title: 'Multi-stage QC process',
       body: 'Each production run is checked at every step — from raw material through finished goods and pre-shipment review.',
@@ -684,8 +848,17 @@ const en = {
   },
 
   contact: {
-    pageTitle: 'Contact & Quotation',
-    pageLede: 'Tell us about your project. Our team will respond with pricing, lead time and engineering notes.',
+    pageTitle: 'Start a project conversation',
+    pageLede: 'Send the application, the quantities and the destination. Our team replies with pricing, lead time and engineering notes.',
+    eyebrow: 'Request a quote',
+    infoEyebrow: 'Reach the team',
+    formEyebrow: 'Project enquiry',
+    responseTitle: 'What happens next',
+    responseSteps: [
+      'An engineer reviews your application and specification.',
+      'You receive pricing, lead time and any technical notes.',
+      'Samples are prepared if the specification needs validating.',
+    ],
     info: {
       title: 'Reach the FEIYU team',
       address: 'Address',
@@ -854,6 +1027,8 @@ const en = {
     app: 'Environments',
     service: 'Project journey',
     contact: 'Project discussion',
+    quality: 'Quality engineering',
+    company: 'Company profile',
   },
 };
 

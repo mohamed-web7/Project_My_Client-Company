@@ -1,0 +1,57 @@
+/* ============================================================================
+   BREADCRUMB
+   Small, quiet, and cheap in vertical space — it orients without becoming a
+   design element in its own right.
+   ============================================================================ */
+
+.breadcrumb {
+  font-size: var(--fs-xs);
+  line-height: 1.4;
+}
+
+.breadcrumb__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 6px;
+}
+
+.breadcrumb__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-inline-size: 0;
+}
+
+.breadcrumb__link {
+  color: var(--c-text-3);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.breadcrumb__link:hover {
+  color: var(--c-brand-700);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.breadcrumb__current {
+  color: var(--c-text-2);
+  font-weight: 600;
+  /* A long product name must wrap, not push the page sideways. */
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.breadcrumb__sep {
+  color: var(--c-text-4);
+  flex: none;
+}
+
+/* ---------------------------------------------------------------------------
+   On navy / image surfaces
+   --------------------------------------------------------------------------- */
+
+.breadcrumb--dark .breadcrumb__link { color: var(--c-on-dark-faint); }
+.breadcrumb--dark .breadcrumb__link:hover { color: #fff; }
+.breadcrumb--dark .breadcrumb__current { color: var(--c-on-dark-mute); }
+.breadcrumb--dark .breadcrumb__sep { color: rgba(255, 255, 255, 0.3); }

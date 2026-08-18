@@ -1,12 +1,14 @@
 /**
- * Site-level constants. All VALUES that affect rendering (URLs, emails,
- * phone numbers, addresses) live here. All VALUES that affect user-visible
- * text come from the translation files under src/i18n/translations/.
+ * Site-level constants. Values that affect rendering (URLs, emails, phone
+ * numbers, addresses, assets) live here. Values that affect user-visible copy
+ * live in src/i18n/translations/.
  *
- * Per project policy, this file contains NO fabricated numbers, years,
- * country counts, factory sizes, or capacity claims. Contact details are
+ * Per project policy this file contains NO fabricated numbers, years, country
+ * counts, factory sizes or capacity claims. Contact details below are
  * placeholders and must be replaced before launch.
  */
+
+import { logo } from './assets.js';
 
 const site = {
   name: 'FEIYU INDUSTRIE',
@@ -31,8 +33,11 @@ const site = {
   defaultOgImage: '/og-image.jpg',
   themeColor: '#071522',
 
-  // The brand asset is owned by the company and lives in assets/images/Origin.
-  logoPath: 'assets/images/Origin/company-logo.png',
+  /**
+   * The company's own brand mark, resolved through the asset registry so Vite
+   * fingerprints and emits it. Never replace this with a generated logo.
+   */
+  logo,
 };
 
 export default site;

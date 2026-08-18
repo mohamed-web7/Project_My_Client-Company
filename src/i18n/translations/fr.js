@@ -46,6 +46,34 @@ const fr = {
     applications: 'Applications',
     relatedProducts: 'Produits associés',
     gallery: 'Galerie',
+    overview: 'Présentation',
+    filters: 'Filtres',
+    apply: 'Appliquer',
+    clearAll: 'Tout effacer',
+    results: 'Résultats',
+    sortBy: 'Trier par',
+    productCode: 'Référence produit',
+    keyFacts: 'Informations clés',
+    technicalData: 'Données techniques',
+    availability: 'Disponibilité',
+    viewAll: 'Voir tous les produits',
+    next: 'Suivant',
+    previous: 'Précédent',
+  },
+
+  /* Chaînes destinées aux lecteurs d'écran. Jamais visibles, mais ce sont les
+     seules informations d'étiquetage que reçoivent certains visiteurs. */
+  a11y: {
+    primaryNav: 'Navigation principale',
+    mobileNav: 'Sections principales',
+    breadcrumb: 'Fil d\'Ariane',
+    gallery: 'Images du produit',
+    previousImage: 'Image précédente',
+    nextImage: 'Image suivante',
+    imageCounter: 'Image {{current}} sur {{total}}',
+    selectImage: 'Afficher l\'image {{index}}',
+    filterPanel: 'Filtres produits',
+    capabilityStrip: 'Capacités de fabrication en un coup d\'œil',
   },
 
   nav: {
@@ -58,6 +86,11 @@ const fr = {
     contact: 'Contact',
     more: 'Plus',
     quote: 'Demander un devis',
+    /* Formes courtes pour la barre mobile à cinq entrées, où un libellé
+       complet serait tronqué. Mêmes destinations, formulation resserrée. */
+    applicationsTab: 'Usages',
+    aboutTab: 'Société',
+    contactTab: 'Contact',
   },
 
   meta: {
@@ -65,27 +98,34 @@ const fr = {
     siteTagline: 'Revêtement de sol en caoutchouc technique',
     siteDescription:
       'FEIYU INDUSTRIE est un fabricant international de revêtements de sol en caoutchouc et de produits caoutchouc pour salles de sport, aires de jeux, installations sportives et applications industrielles. Demandez un devis pour votre projet.',
-    homeHeroImage: 'assets/images/ai/hero-factory-production.png',
   },
 
   home: {
+    /* Libellés éditoriaux des mouvements de la page d'accueil. Ces textes
+       étaient codés en dur en anglais dans HomePage.jsx. */
+    sections: {
+      manufacturing: 'Intégrité de fabrication',
+      library: 'Catalogue produits',
+      applications: 'Environnements d\'application',
+      quality: 'La qualité comme système',
+      facility: 'Au cœur du site',
+      partnership: 'Coordination B2B',
+      conversion: 'Lancer une discussion projet',
+    },
     hero: {
       eyebrow: 'Fabricant international de revêtements de sol en caoutchouc',
-      sectionLabel: '00 — Marque',
       title: 'Revêtement de sol en caoutchouc technique pour environnements exigeants',
-      lede: 'FEIYU INDUSTRIE conçoit et fabrique des revêtements de sol en caoutchouc, dalles caoutchouc, rouleaux phoniques et granulés EPDM pour les projets B2B dans le monde entier — des salles de fitness et installations sportives aux aires de jeux et sites industriels.',
+      lede: 'FEIYU INDUSTRIE fabrique des revêtements de sol en caoutchouc, dalles, rouleaux phoniques et granulés EPDM pour les projets B2B dans le monde entier — des salles de fitness et installations sportives aux aires de jeux et sites industriels.',
       primaryCta: 'Demander un devis',
       secondaryCta: 'Voir les produits',
       trust1: 'Direct fabricant',
       trust2: 'Plusieurs catégories de produits',
       trust3: 'Logistique internationale',
-      trustLabel: 'En un coup d\'œil',
     },
     credibility: {
       eyebrow: 'Fabricant, pas revendeur',
       title: 'Un fabricant qui contrôle la production à chaque étape',
       lede: 'De la sélection des matières premières au contrôle des produits finis, FEIYU maîtrise le process sur ses propres lignes de production. Résultat : qualité constante, délais fiables et capacité à répondre aux cahiers des charges, à l\'OEM et au private label.',
-      imageSrc: 'assets/images/ai/factory-floor-installation.png',
       captionTitle: 'Halls de production',
       captionBody: 'Malaxage, calandrage, vulcanisation, découpe et finition sur les lignes FEIYU.',
       action: 'Voir le process de production',
@@ -147,6 +187,13 @@ const fr = {
       body: 'La qualité est traitée comme un process, pas comme une étape finale. Chaque production passe par des contrôles documentés avant de quitter l\'usine.',
       cta: 'Découvrir notre processus qualité',
       badge: 'Laboratoire interne',
+      /* Liste de contrôles affichée à côté du visuel qualité. Auparavant codée
+         en dur en anglais dans HomePage.jsx. */
+      checks: [
+        'Contrôle des matières premières',
+        'Revue de production en cours',
+        'Contrôle des produits finis',
+      ],
       steps: {
         a: { label: 'Matières premières', body: 'Compounds, EPDM et additifs contrôlés par rapport au cahier.' },
         b: { label: 'En cours', body: 'Épaisseur, densité, poids et finition vérifiés.' },
@@ -162,9 +209,6 @@ const fr = {
       labelB: 'Ligne rouleaux',
       labelC: 'Site',
       cta: 'Visite du site',
-      cellA: 'assets/images/ai/rubber-rolls-production.png',
-      cellB: 'assets/images/ai/production-line-mats.png',
-      cellC: 'assets/images/ai/company-facility-exterior.png',
     },
     global: {
       eyebrow: 'International',
@@ -187,6 +231,7 @@ const fr = {
     },
     stats: {
       eyebrow: '04 / En un coup d\'œil',
+      title: 'Comment FEIYU opère',
       lede: 'Attributs opérationnels de FEIYU. Les chiffres concrets et les comptes certifiés sont fournis sur demande — chaque demande est traitée comme un projet distinct.',
       items: [
         { value: 'ISO 9001',    label: 'Management qualité documenté sur toute la chaîne de production' },
@@ -198,6 +243,15 @@ const fr = {
   },
 
   about: {
+    sections: {
+      identity: 'Identité industrielle',
+      process: 'Process maîtrisé',
+      shipment: 'De l\'usine à l\'expédition',
+      principles: 'Principes de fonctionnement',
+      contact: 'Travailler avec notre équipe',
+    },
+    plateCaption: 'Environnement de production intégré',
+    signature: 'Fabrication B2B',
     hero: {
       eyebrow: 'À propos de FEIYU INDUSTRIE',
       title: 'Un fabricant de revêtements de sol caoutchouc construit autour de l\'ingénierie et de la fiabilité',
@@ -240,8 +294,26 @@ const fr = {
 
   products: {
     pageTitle: 'Produits',
-    pageLede: 'Parcourez la gamme FEIYU. Filtrez par catégorie d\'application ou disponibilité pour trouver le produit adapté à votre projet.',
+    pageLede: 'Revêtements de sol, dalles, rouleaux et granulés caoutchouc fabriqués pour les projets commerciaux, sportifs, ludiques et industriels.',
     countLabel: 'sur',
+
+    /* Commandes du catalogue */
+    search: {
+      label: 'Rechercher un produit',
+      placeholder: 'Rechercher par nom ou référence',
+      clear: 'Effacer la recherche',
+    },
+    sort: {
+      label: 'Trier',
+      featured: 'Mis en avant',
+      nameAsc: 'Nom (A–Z)',
+      nameDesc: 'Nom (Z–A)',
+      category: 'Catégorie',
+    },
+    resultsShowing: '{{visible}} produits affichés sur {{total}}',
+    noResultsTitle: 'Aucun produit ne correspond à ces filtres',
+    noResultsBody: 'Essayez de retirer un filtre ou de modifier votre recherche. Notre équipe peut également développer un produit selon votre cahier des charges.',
+
     filters: {
       title: 'Filtrer les produits',
       all: 'Tous les produits',
@@ -249,11 +321,33 @@ const fr = {
       allStatuses: 'Tous les statuts',
       category: 'Catégorie',
       status: 'Disponibilité',
+      application: 'Application',
+      allApplications: 'Toutes les applications',
       clear: 'Tout effacer',
-      open: 'Filtrer',
-      apply: 'Appliquer',
+      open: 'Filtres',
+      apply: 'Afficher les résultats',
       availableOnly: 'Disponibles uniquement',
+      activeCount: '{{count}} actif(s)',
     },
+
+    /* Sections de la fiche produit */
+    detail: {
+      overviewTitle: 'Présentation',
+      featuresTitle: 'Caractéristiques clés',
+      applicationsTitle: 'Applications adaptées',
+      applicationsLede: 'Ce produit est prescrit pour les environnements suivants. Chaque lien mène au dossier d\'application complet.',
+      specsTitle: 'Spécifications techniques',
+      specsLede: 'Les valeurs correspondent aux plages de production courantes. Les tolérances propres au projet sont confirmées au devis.',
+      galleryTitle: 'Détail produit',
+      galleryLede: 'Structure, surface et détails de pose issus de la production et d\'installations de référence.',
+      relatedTitle: 'Produits associés',
+      relatedLede: 'Fréquemment prescrits avec ce produit.',
+      quoteTitle: 'Demander un devis pour ce produit',
+      quoteLede: 'Indiquez la quantité, l\'épaisseur et la destination. Notre équipe répond avec un prix, un délai et des notes techniques.',
+      variantsTitle: 'Coloris disponibles',
+      variantsNote: 'Coloris personnalisés disponibles pour les quantités projet.',
+    },
+
     mosaic: {
       title: 'Parcourir par application',
       lede: 'Cinq familles d\'applications. Chacune est conçue avec un profil de performance différent et testée pour son propre cas d\'usage.',
@@ -261,7 +355,8 @@ const fr = {
     listTitle: 'Le catalogue complet',
     listLede: 'Chaque produit FEIYU, prêt pour la spécification de votre projet. Filtrez par catégorie ou disponibilité pour restreindre la liste.',
     cta: {
-      title: 'Besoin d\'un produit qui non n\'est pas listé ici ?',
+      eyebrow: 'Parler à l\'ingénierie',
+      title: 'Besoin d\'un produit qui n\'est pas listé ici ?',
       body: 'Nous développons des compounds, dimensions et finitions sur mesure pour les projets B2B. Envoyez-nous votre spécification et notre équipe ingénierie vous répondra.',
     },
     empty: 'Aucun produit ne correspond aux filtres actuels.',
@@ -594,7 +689,17 @@ const fr = {
 
   applications: {
     pageTitle: 'Applications',
-    pageLede: 'Les revêtements et produits caoutchouc FEIYU sont installés dans une large gamme d\'applications commerciales, sportives, aires de jeux et industrielles.',
+    pageLede: 'Où les revêtements FEIYU sont installés — et quel produit convient à chaque environnement.',
+    envLabel: 'Environnement',
+    needLabel: 'Ce que l\'environnement exige',
+    productsLabel: 'Produits adaptés',
+    viewProduct: 'Voir le produit',
+    exploreAll: 'Voir tous les produits',
+    cta: {
+      eyebrow: 'Étape suivante',
+      title: 'Vous hésitez sur le produit adapté à votre environnement ?',
+      body: 'Décrivez l\'espace, le trafic et la performance attendue. Notre équipe ingénierie recommandera une spécification et enverra des échantillons.',
+    },
     items: {
       gym: {
         title: 'Salles de sport & fitness',
@@ -631,7 +736,58 @@ const fr = {
 
   service: {
     pageTitle: 'Service & Support',
-    pageLede: 'Notre service va au-delà de la livraison d\'un produit. Nous accompagnons les partenaires B2B de la spécification à la livraison.',
+    pageLede: 'Comment se déroule réellement une commande FEIYU — de la première question technique au support après-vente.',
+
+    /* Parcours opérationnel en huit étapes (§40).
+       La page lisait auparavant `service.journey.stepN.label`, clé
+       inexistante : chaque étape s'affichait donc comme le libellé de repli
+       « Label » / « Text ». Voici le contenu réel. */
+    journey: {
+      eyebrow: 'Parcours projet',
+      title: 'Huit étapes, une équipe responsable',
+      lede: 'Chaque étape a un responsable identifié et une trace documentaire. Vous savez toujours où en est votre commande.',
+      steps: [
+        {
+          label: 'Spécification',
+          text: 'Nous partons de l\'application, pas du catalogue. État de surface, trafic, charges d\'impact et objectifs acoustiques déterminent épaisseur, densité et formulation avant tout chiffrage.',
+        },
+        {
+          label: 'Personnalisation & OEM',
+          text: 'Couleur, dimensions, densité, épaisseur, motif de surface, emballage et marquage sont alignés sur votre projet ou votre programme OEM.',
+        },
+        {
+          label: 'Échantillons',
+          text: 'Des échantillons physiques sont préparés pour valider matière, couleur et finition sur site avant tout engagement de production.',
+        },
+        {
+          label: 'Planification de production',
+          text: 'La spécification validée est planifiée selon la capacité des lignes. Vous recevez la fenêtre de production et la date de chargement ensemble.',
+        },
+        {
+          label: 'Contrôle qualité',
+          text: 'Les contrôles matières premières, en cours et produits finis sont enregistrés par lot. Les données laboratoire sont disponibles sur demande.',
+        },
+        {
+          label: 'Conditionnement',
+          text: 'L\'emballage est choisi selon la destination et la chaîne de manutention — palettisé, filmé et marqué pour l\'entrepôt destinataire.',
+        },
+        {
+          label: 'Export & documentation',
+          text: 'Chargement conteneur, documents d\'export et Incoterms sont gérés par l\'équipe projet. Conditions standard FOB ; autres sur demande.',
+        },
+        {
+          label: 'Support après-vente',
+          text: 'Questions techniques, garantie et commandes suivantes restent traitées par l\'équipe qui a suivi le projet initial.',
+        },
+      ],
+    },
+
+    cta: {
+      eyebrow: 'Étape suivante',
+      title: 'Apportez-nous un projet, pas seulement une référence',
+      body: 'Envoyez l\'application et les quantités. Nous revenons avec une spécification, des échantillons et un délai réaliste.',
+    },
+
     sections: [
       { title: 'Personnalisation & OEM', body: 'Couleur, dimensions, densité, épaisseur, emballage et branding peuvent être alignés sur les exigences projet et OEM. Notre équipe ingénierie accompagne la validation des échantillons et l\'alignement des spécifications.' },
       { title: 'Échantillons', body: 'Les acheteurs projets et distributeurs peuvent demander des échantillons physiques pour évaluer matériau, couleur et finition avant commande.' },
@@ -653,7 +809,13 @@ const fr = {
 
   quality: {
     pageTitle: 'Contrôle qualité',
-    pageLede: 'La qualité est traitée comme un process chez FEIYU, pas comme une étape finale. Chaque production passe par des contrôles documentés avant de quitter l\'usine.',
+    pageLede: 'Ici la qualité est un process, pas une inspection finale. Chaque production porte une traçabilité documentaire avant de quitter le site.',
+    sections: {
+      process: 'Process',
+      stages: 'Étapes de contrôle',
+      lab: 'Capacité laboratoire',
+      facility: 'Environnement de production',
+    },
     process: {
       title: 'Process qualité multi-étapes',
       body: 'Chaque production est contrôlée à chaque étape — des matières premières jusqu\'à la revue finale avant expédition.',
@@ -677,8 +839,17 @@ const fr = {
   },
 
   contact: {
-    pageTitle: 'Contact & devis',
-    pageLede: 'Parlez-nous de votre projet. Notre équipe reviendra vers vous avec prix, délais et notes d\'ingénierie.',
+    pageTitle: 'Lancer une discussion projet',
+    pageLede: 'Envoyez l\'application, les quantités et la destination. Notre équipe répond avec prix, délai et notes d\'ingénierie.',
+    eyebrow: 'Demander un devis',
+    infoEyebrow: 'Joindre l\'équipe',
+    formEyebrow: 'Demande projet',
+    responseTitle: 'La suite',
+    responseSteps: [
+      'Un ingénieur examine votre application et votre spécification.',
+      'Vous recevez prix, délai et les notes techniques éventuelles.',
+      'Des échantillons sont préparés si la spécification doit être validée.',
+    ],
     info: {
       title: 'Joindre l\'équipe FEIYU',
       address: 'Adresse',
@@ -845,6 +1016,8 @@ const fr = {
     app: 'Environnements',
     service: 'Parcours projet',
     contact: 'Discussion projet',
+    quality: 'Ingénierie qualité',
+    company: 'Profil d\'entreprise',
   },
 };
 

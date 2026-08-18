@@ -1,19 +1,74 @@
 /* ============================================================================
-   RTL-specific overrides
-   Most layout uses CSS logical properties so this file is small by design.
-   Anything that must visually flip (icons, arrows) goes here.
+   RTL LAYER
+   ============================================================================
+   Layout itself is written with CSS logical properties (inline-start/end,
+   margin-inline, padding-block …) so it flips automatically. This file only
+   handles the things logical properties cannot: physical transforms, and
+   glyphs whose meaning is directional.
+
+   IMPORTANT — the icon rule below is OPT-IN.
+   A previous version flipped `.icon-chevron` globally, which mirrored BOTH
+   the "previous" and "next" gallery arrows, so both pointed the same way.
+   Direction-carrying glyphs must therefore be marked explicitly at the call
+   site with `.icon-dir`, and only those flip.
    ============================================================================ */
 
-html[dir="rtl"] {
-  /* Opt-in class for inline-SVG icons that represent a direction */
+/* Opt-in mirroring. Add `icon-dir` to an arrow/chevron whose direction is
+   meaningful (a "forward" affordance). Do NOT add it to an icon that is
+   already positioned as a left/right pair — the pair flips as a unit via the
+   logical layout, and mirroring each glyph would cancel that out. */
+html[dir="rtl"] .icon-dir { transform: scaleX(-1); }
+
+/* Legacy alias kept so any straggler markup still behaves. */
+html[dir="rtl"] .icon-flip { transform: scaleX(-1); }
+
+/* ----------------------------------------------------------------------------
+   Numerals
+   Latin digits are correct for technical/spec content in Arabic B2B contexts
+   (thicknesses, densities, product codes). Force them so mixed strings do not
+   render with inconsistent numeral systems.
+   ---------------------------------------------------------------------------- */
+
+html[dir="rtl"] .tabular,
+html[dir="rtl"] .edn,
+html[dir="rtl"] [class*="__num"] {
+  font-feature-settings: 'tnum';
+  /* Keep the numeric run itself LTR inside RTL text. */
+  direction: ltr;
+  unicode-bidi: isolate;
 }
 
-html[dir="rtl"] .icon-flip {
-  transform: scaleX(-1);
+/* ----------------------------------------------------------------------------
+   Contact details, product codes and URLs stay LTR inside RTL paragraphs.
+   Without isolation, a leading "+" on a phone number jumps to the wrong end.
+   ---------------------------------------------------------------------------- */
+
+html[dir="rtl"] .ltr-inline {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
 }
 
-/* The few inline arrow icons that should mirror in RTL */
-html[dir="rtl"] .icon-arrow,
-html[dir="rtl"] .icon-chevron {
-  transform: scaleX(-1);
+/* ----------------------------------------------------------------------------
+   Arabic typographic adjustments
+   IBM Plex Sans Arabic sits differently on the line than the Latin face:
+   letterforms are taller and tracking must relax, especially for the
+   uppercase-styled eyebrows which have no case distinction in Arabic.
+   ---------------------------------------------------------------------------- */
+
+html[dir="rtl"] .edn,
+html[dir="rtl"] .eyebrow {
+  letter-spacing: 0.02em;
+  text-transform: none;
+  font-size: var(--fs-xs);
 }
+
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] h3,
+html[dir="rtl"] .display-text {
+  letter-spacing: 0;
+  line-height: 1.28;
+}
+
+html[dir="rtl"] p { line-height: 1.85; }

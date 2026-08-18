@@ -7,22 +7,21 @@ import './Button.css';
 
 /**
  * <Button>
- * Polymorphic. Renders as:
- *   - <Link to>     if `to` is provided (react-router)
- *   - <a href>      if `href` is provided
- *   - <button>      otherwise
+ * Polymorphic action element.
  *
- * Variants:
- *   'primary'       — restrained orange action
- *   'outline'       — hairline-bordered secondary on light surfaces
- *   'outline-light' — hairline-bordered secondary on dark surfaces
- *   'secondary'     — solid navy
- *   'ghost'         — text only (light)
- *   'ghost-light'   — text only (dark)
- *   'link'          — inline editorial link with underline
+ *   to="/route"   → react-router <Link>
+ *   to="#anchor"  → plain <a href> (see note below)
+ *   href=…        → plain <a>
+ *   otherwise     → <button>
  *
- * Sizes:
- *   'sm' | 'md' | 'lg'
+ * WHY THE HASH CASE IS SPECIAL
+ * A bare `to="#request"` handed to <Link> is resolved as a *relative route*,
+ * so on /products/gym-rubber-floor-mat it navigated instead of scrolling to
+ * the in-page target. Anchors within the current document are therefore
+ * rendered as real <a href> elements.
+ *
+ * Variants: primary (orange, conversion only) · secondary (navy) · outline ·
+ * outline-light · ghost · ghost-light · link.
  */
 const Button = forwardRef(function Button(
   {
@@ -40,34 +39,64 @@ const Button = forwardRef(function Button(
   },
   ref,
 ) {
-  const size_for_link = variant === 'link' ? '' : `btn--${size}`;
   const classes = [
     'btn',
     `btn--${variant}`,
-    size_for_link,
+    variant === 'link' ? '' : `btn--${size}`,
     fullWidth ? 'btn--block' : '',
     className,
-  ].filter(Boolean).join(' ');
+  ]
+    .filter(Boolean)
+    .join(' ');
+
+  const iconSize = size === 'lg' ? 20 : 17;
+
+  /* Directional glyphs carry `icon-dir` so they mirror in RTL — a "forward"
+     arrow must point toward the reading direction, not away from it. */
+  const isDirectional = (name) => name === 'arrow' || name === 'chevron';
+  const iconClass = (name) => `btn__icon${isDirectional(name) ? ' icon-dir' : ''}`;
 
   const content = (
     <>
-      {iconLeft && <Icon name={iconLeft} className="btn__icon" size={size === 'lg' ? 20 : 16} />}
+      {iconLeft && <Icon name={iconLeft} className={iconClass(iconLeft)} size={iconSize} />}
       <span className="btn__label">{children}</span>
-      {iconRight && <Icon name={iconRight} className="btn__icon" size={size === 'lg' ? 20 : 16} />}
+      {iconRight && <Icon name={iconRight} className={iconClass(iconRight)} size={iconSize} />}
     </>
   );
 
-  if (to) {
-    return <Link ref={ref} to={to} className={classes} {...rest}>{content}</Link>;
+  const isHash = typeof to === 'string' && to.startsWith('#');
+
+  if (to && !isHash) {
+    return (
+      <Link ref={ref} to={to} className={classes} {...rest}>
+        {content}
+      </Link>
+    );
   }
-  if (href) {
-    return <a ref={ref} href={href} className={classes} {...rest}>{content}</a>;
+  if (href || isHash) {
+    return (
+      <a ref={ref} href={href || to} className={classes} {...rest}>
+        {content}
+      </a>
+    );
   }
-  return <button ref={ref} type={type} className={classes} {...rest}>{content}</button>;
+  return (
+    <button ref={ref} type={type} className={classes} {...rest}>
+      {content}
+    </button>
+  );
 });
 
 Button.propTypes = {
-  variant: PropTypes.oneOf(['primary', 'secondary', 'outline', 'outline-light', 'ghost', 'ghost-light', 'link']),
+  variant: PropTypes.oneOf([
+    'primary',
+    'secondary',
+    'outline',
+    'outline-light',
+    'ghost',
+    'ghost-light',
+    'link',
+  ]),
   size: PropTypes.oneOf(['sm', 'md', 'lg']),
   to: PropTypes.string,
   href: PropTypes.string,

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 import { useLanguage } from '../../i18n/LanguageContext.jsx';
 import Button from '../ui/Button.jsx';
@@ -12,75 +12,81 @@ const SCROLL_LOCK_CLASS = 'is-scroll-locked';
 
 /**
  * <MobileMenu>
- * Editorial numbered drawer — used on screens < 1024px.
- * Focus trap, ESC close, scroll-lock with proper cleanup. Numbered nav
- * (01 / 02 …) reinforces the editorial direction.
+ * Slide-in navigation drawer for < 1024px.
  *
- * Closes on:
- *   - close button click
- *   - scrim click
- *   - Escape key
- *   - route change (navigate)
- *   - language change (RTL↔LTR switches must also reset the drawer)
- *   - resize to desktop
+ * STATE OWNERSHIP (this is what was broken before)
+ * ------------------------------------------------
+ * `open` is owned entirely by <Header>. This component never calls onClose()
+ * from a route/language effect of its own — it used to, and the duplicated
+ * ownership made the close path non-deterministic. Here every close is an
+ * explicit user action (X, backdrop, Escape, nav pick, language pick) or a
+ * Header-level reset (route change, language change, resize to desktop).
+ *
+ * Closes reliably on: X · backdrop · Escape · nav selection · language
+ * selection · route change · resize to desktop.
+ *
+ * The scroll lock is released in the effect cleanup, so it cannot survive the
+ * drawer under any close path — including unmount.
  */
 export default function MobileMenu({ open, onClose, currentPath }) {
-  const { t, lang, setLang } = useLanguage();
+  const { t, lang, languages, setLang } = useLanguage();
   const navigate = useNavigate();
-  const location = useLocation();
-  const ref = useRef(null);
-  const firstRef = useRef(null);
+  const panelRef = useRef(null);
+  const firstItemRef = useRef(null);
+  const lastFocusedRef = useRef(null);
 
-  // Close on route change so the user lands on the new page with a clean viewport.
-  useEffect(() => {
-    if (open) onClose();
-    // We intentionally key off pathname only — closing is idempotent.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [location.pathname]);
-
-  // Close whenever the active language changes mid-session; a live dir change
-  // while the drawer is open would otherwise leave the panel misaligned.
-  useEffect(() => {
-    if (open) onClose();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [lang]);
-
-  // Scroll-lock + initial focus. Uses a body class so any concurrent code
-  // that also locks (none today, but defensive) can compose without trampling
-  // the inline overflow style.
+  /* Scroll lock + focus management. Cleanup is unconditional, which is what
+     guarantees the page is never left unscrollable behind a stale backdrop. */
   useEffect(() => {
     if (!open) return undefined;
+
+    lastFocusedRef.current = document.activeElement;
     document.documentElement.classList.add(SCROLL_LOCK_CLASS);
-    document.body.classList.add(SCROLL_LOCK_CLASS);
-    const id = window.setTimeout(() => firstRef.current?.focus(), 80);
+
+    const focusTimer = window.setTimeout(() => firstItemRef.current?.focus(), 90);
+
     return () => {
       document.documentElement.classList.remove(SCROLL_LOCK_CLASS);
-      document.body.classList.remove(SCROLL_LOCK_CLASS);
-      window.clearTimeout(id);
+      window.clearTimeout(focusTimer);
+      // Return focus to whatever opened the drawer (the menu button).
+      const previous = lastFocusedRef.current;
+      if (previous && typeof previous.focus === 'function' && document.contains(previous)) {
+        previous.focus();
+      }
     };
   }, [open]);
 
-  // ESC + focus trap while open.
+  /* Escape to close, Tab to cycle inside the panel. */
   useEffect(() => {
     if (!open) return undefined;
-    function onKey(e) {
-      if (e.key === 'Escape') { e.stopPropagation(); onClose(); }
-      if (e.key === 'Tab' && ref.current) {
-        const focusables = ref.current.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])');
-        if (!focusables.length) return;
-        const first = focusables[0];
-        const last = focusables[focusables.length - 1];
-        if (e.shiftKey && document.activeElement === first) {
-          e.preventDefault();
-          last.focus();
-        } else if (!e.shiftKey && document.activeElement === last) {
-          e.preventDefault();
-          first.focus();
-        }
+
+    function onKeyDown(e) {
+      if (e.key === 'Escape') {
+        e.stopPropagation();
+        onClose();
+        return;
+      }
+      if (e.key !== 'Tab' || !panelRef.current) return;
+
+      const focusables = panelRef.current.querySelectorAll(
+        'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      );
+      if (!focusables.length) return;
+
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
       }
     }
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
+
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
   }, [open, onClose]);
 
   function handleNav(to) {
@@ -88,39 +94,38 @@ export default function MobileMenu({ open, onClose, currentPath }) {
     navigate(to);
   }
 
+  /* Selecting a language closes the drawer explicitly. Relying on a
+     language-change effect to do it was the fragile path — a direction flip
+     while the panel is mounted is exactly when it must not be left open. */
   function handleLang(code) {
-    // Language switch is handled by the close-on-lang-change effect above.
-    // Setting first lets the context reset the body dir, then the effect
-    // closes the drawer on the next render with the new dir in place.
-    setLang(code);
+    if (code !== lang) setLang(code);
+    onClose();
   }
-
-  const langs = [
-    { code: 'en', label: 'EN' },
-    { code: 'fr', label: 'FR' },
-    { code: 'ar', label: 'AR' },
-  ];
 
   return (
     <>
       <div
-        className={`mobile-menu-scrim ${open ? 'is-open' : ''}`}
+        className={`drawer-scrim ${open ? 'is-open' : ''}`}
         onClick={onClose}
         aria-hidden="true"
       />
+
       <aside
-        ref={ref}
-        className={`mobile-menu ${open ? 'is-open' : ''}`}
+        id="mobile-drawer"
+        ref={panelRef}
+        className={`drawer ${open ? 'is-open' : ''}`}
         role="dialog"
         aria-modal="true"
         aria-label={t('common.menu')}
-        aria-hidden={!open}
+        /* inert removes the whole subtree from focus + a11y trees while
+           closed, so the hidden panel can never be tabbed into. */
+        inert={open ? undefined : ''}
       >
-        <div className="mobile-menu__top">
-          <span className="mobile-menu__title">{t('common.menu')}</span>
+        <div className="drawer__top">
+          <span className="drawer__title">{t('common.menu')}</span>
           <button
             type="button"
-            className="mobile-menu__close"
+            className="drawer__close"
             onClick={onClose}
             aria-label={t('common.closeMenu')}
           >
@@ -128,36 +133,41 @@ export default function MobileMenu({ open, onClose, currentPath }) {
           </button>
         </div>
 
-        <ul className="mobile-menu__list">
-          {nav.primary.map((item, i) => (
-            <li key={item.id} className="mobile-menu__item">
-              <button
-                ref={i === 0 ? firstRef : undefined}
-                type="button"
-                className={`mobile-menu__link ${currentPath === item.to ? 'is-active' : ''}`}
-                onClick={() => handleNav(item.to)}
-              >
-                <span className="mobile-menu__link-num">{String(i + 1).padStart(2, '0')}</span>
-                <span>{t(item.labelKey)}</span>
-                <Icon name="chevron" size={18} className="mobile-menu__link-arrow icon-chevron" />
-              </button>
-            </li>
-          ))}
-        </ul>
+        <nav className="drawer__nav" aria-label={t('a11y.primaryNav')}>
+          <ul className="drawer__list">
+            {nav.primary.map((item, i) => (
+              <li key={item.id}>
+                <button
+                  ref={i === 0 ? firstItemRef : undefined}
+                  type="button"
+                  className={`drawer__link ${currentPath === item.to ? 'is-active' : ''}`}
+                  onClick={() => handleNav(item.to)}
+                  aria-current={currentPath === item.to ? 'page' : undefined}
+                >
+                  <span className="drawer__link-num">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="drawer__link-label">{t(item.labelKey)}</span>
+                  <Icon name="arrow" size={18} className="drawer__link-arrow icon-dir" />
+                </button>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
-        <div className="mobile-menu__cta">
-          <Button to="/contact" variant="primary" size="lg" fullWidth iconRight="arrow" onClick={onClose}>
+        <div className="drawer__foot">
+          <Button to="/contact" variant="primary" size="lg" fullWidth onClick={onClose}>
             {t('nav.quote')}
           </Button>
-          <div className="mobile-menu__lang" role="group" aria-label={t('common.language')}>
-            {langs.map((l) => (
+
+          <div className="drawer__lang" role="group" aria-label={t('common.language')}>
+            {languages.map((l) => (
               <button
                 key={l.code}
                 type="button"
                 onClick={() => handleLang(l.code)}
-                className={l.code === lang ? 'is-active' : ''}
+                className={`drawer__lang-btn ${l.code === lang ? 'is-active' : ''}`}
+                aria-pressed={l.code === lang}
               >
-                {l.label}
+                {l.code.toUpperCase()}
               </button>
             ))}
           </div>

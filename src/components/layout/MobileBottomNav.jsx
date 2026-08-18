@@ -6,29 +6,30 @@ import nav from '../../data/nav.js';
 import './MobileBottomNav.css';
 
 /**
- * Premium app-style bottom navigation. Five fixed items with strong
- * iconography (24px refined SVG), generous touch targets, brand-blue
- * active state, subtle top tick. RTL-aware.
+ * <MobileBottomNav>
+ * App-grade bottom navigation for < 1024px (§13).
+ *
+ * Every item is a real route, icon + label, with a ≥48px touch target and a
+ * brand-blue active state carried by BOTH colour and a top rule — colour is
+ * never the only state signal (§50).
  */
 export default function MobileBottomNav() {
   const { t } = useLanguage();
+
   return (
-    <nav className="mobile-bottom-nav" aria-label="Primary mobile">
-      <ul className="mobile-bottom-nav__list">
+    <nav className="bottom-nav" aria-label={t('a11y.mobileNav')}>
+      <ul className="bottom-nav__list">
         {nav.bottom.map((item) => (
-          <li key={item.id} className="mobile-bottom-nav__item">
+          <li key={item.id} className="bottom-nav__item">
             <NavLink
               to={item.to}
               end={item.to === '/'}
-              className={({ isActive }) =>
-                `mobile-bottom-nav__link ${isActive ? 'is-active' : ''}`
-              }
-              aria-label={t(item.labelKey)}
+              className={({ isActive }) => `bottom-nav__link ${isActive ? 'is-active' : ''}`}
             >
-              <span className="mobile-bottom-nav__icon" aria-hidden="true">
-                <Icon name={`nav-${item.id}`} size={22} />
+              <span className="bottom-nav__icon">
+                <Icon name={`nav-${item.id}`} size={23} />
               </span>
-              <span className="mobile-bottom-nav__label">{t(item.labelKey)}</span>
+              <span className="bottom-nav__label">{t(item.labelKey)}</span>
             </NavLink>
           </li>
         ))}

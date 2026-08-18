@@ -1,68 +1,127 @@
-.trust-stats {
+/* ============================================================================
+   TRUST BAND
+   Demonstration credibility signals (§5). Presented as a ruled band of
+   typographic figures rather than four boxed cards — the site already uses
+   card grids twice on this page and a third would flatten the rhythm (§9).
+   ============================================================================ */
+
+.trust-band {
   background: var(--c-navy);
   color: #fff;
-  padding-block: var(--section-y);
-  border-block-start: 1px solid var(--c-navy-3);
-  border-block-end: 1px solid var(--c-navy-3);
+  padding-block: clamp(44px, 4.4vw, 72px);
 }
 
-.trust-stats__head {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-3);
-  margin-bottom: var(--sp-9);
-  max-inline-size: 72ch;
+.trust-band__head {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: end;
+  gap: var(--sp-5) var(--sp-8);
+  padding-block-end: clamp(28px, 3vw, 44px);
 }
 
-.trust-stats__head .edn {
-  color: var(--c-brand-200);
+.trust-band__title {
+  color: #fff;
+  font-size: var(--fs-h3);
+  max-inline-size: 20ch;
 }
 
-.trust-stats__lede {
-  color: rgba(255, 255, 255, 0.72);
-  font-size: var(--fs-body-lg);
+.trust-band__lede {
+  color: rgba(255, 255, 255, 0.66);
+  font-size: var(--fs-sm);
   line-height: var(--lh-loose);
-  margin: 0;
-  max-inline-size: 56ch;
+  max-inline-size: 62ch;
 }
 
-.trust-stats__grid {
+.trust-band__grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-block: 1px solid rgba(255, 255, 255, 0.10);
+  border-block-start: 1px solid var(--c-on-dark-line);
 }
 
-@media (max-width: 1023.98px) { .trust-stats__grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 599.98px)  { .trust-stats__grid { grid-template-columns: 1fr; } }
-
-.trust-stat {
+.trust-band__item {
   display: flex;
   flex-direction: column;
   gap: var(--sp-3);
-  padding: var(--sp-7) var(--sp-5);
-  border-inline-start: 1px solid rgba(255, 255, 255, 0.10);
+  padding: var(--sp-7) var(--sp-6);
+  min-inline-size: 0;
 }
 
-@media (max-width: 599.98px) {
-  .trust-stat { border-inline-start: 0; border-block-start: 1px solid rgba(255, 255, 255, 0.10); padding: var(--sp-6) 0; }
-  .trust-stat:first-child { border-block-start: 0; padding-block-start: 0; }
+.trust-band__item + .trust-band__item {
+  border-inline-start: 1px solid var(--c-on-dark-line);
 }
 
-.trust-stat:first-child { border-inline-start: 0; padding-inline-start: 0; }
+.trust-band__item:first-child { padding-inline-start: 0; }
+.trust-band__item:last-child { padding-inline-end: 0; }
 
-.trust-stat__num {
-  font-size: clamp(2.4rem, 1.6rem + 2.6vw, 3.8rem);
+.trust-band__value {
+  font-size: clamp(1.375rem, 1.05rem + 1.1vw, 1.875rem);
   font-weight: 700;
-  letter-spacing: -0.03em;
+  line-height: 1.1;
+  letter-spacing: var(--tr-tight);
   color: #fff;
-  font-variant-numeric: tabular-nums;
-  line-height: 1;
+  /* Values are Latin technical tokens (ISO 9001, OEM / ODM) in every language,
+     so keep them LTR even inside an RTL document. */
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: start;
 }
 
-.trust-stat__label {
-  font-size: var(--fs-sm);
-  font-weight: 500;
+.trust-band__label {
+  font-size: var(--fs-xs);
+  line-height: var(--lh-loose);
   color: rgba(255, 255, 255, 0.62);
-  line-height: var(--lh-snug);
-  max-inline-size: 22ch;
+}
+
+/* ---------------------------------------------------------------------------
+   Brand-blue rule above each figure — a quiet structural tell.
+   --------------------------------------------------------------------------- */
+
+.trust-band__item {
+  position: relative;
+}
+
+.trust-band__item::before {
+  content: '';
+  position: absolute;
+  inset-block-start: -1px;
+  inset-inline-start: 0;
+  inline-size: 34px;
+  block-size: 2px;
+  background: var(--c-brand);
+}
+
+.trust-band__item:not(:first-child)::before { inset-inline-start: var(--sp-6); }
+
+/* ============================================================================
+   RESPONSIVE
+   ============================================================================ */
+
+@media (max-width: 900px) {
+  .trust-band__head {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+  .trust-band__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .trust-band__item { padding-inline: var(--sp-5); }
+  .trust-band__item:nth-child(odd) { padding-inline-start: 0; }
+  .trust-band__item:nth-child(even) { padding-inline-end: 0; }
+  .trust-band__item:nth-child(odd) { border-inline-start: 0; }
+  .trust-band__item:nth-child(odd)::before { inset-inline-start: 0; }
+  .trust-band__item:nth-child(n + 3) {
+    border-block-start: 1px solid var(--c-on-dark-line);
+  }
+}
+
+@media (max-width: 520px) {
+  .trust-band__grid { grid-template-columns: minmax(0, 1fr); }
+  .trust-band__item {
+    padding-inline: 0;
+    padding-block: var(--sp-6);
+    border-inline-start: 0;
+  }
+  .trust-band__item + .trust-band__item {
+    border-block-start: 1px solid var(--c-on-dark-line);
+  }
+  .trust-band__item::before,
+  .trust-band__item:not(:first-child)::before { inset-inline-start: 0; }
 }

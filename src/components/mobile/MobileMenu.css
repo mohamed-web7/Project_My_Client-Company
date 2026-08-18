@@ -1,199 +1,257 @@
 /* ============================================================================
-   MobileMenu — slide-in drawer with proper RTL support
-   - Open/close on every close path (X, scrim, ESC, route, lang, resize)
-   - Body scroll lock with html + body class
-   - Animates from inline-end (visually right in LTR, left in RTL)
+   MOBILE DRAWER
+   ============================================================================
+   THE RTL BUG THIS FILE FIXES
+   ---------------------------
+   The previous rules were:
+
+     .mobile-menu                    { transform: translateX(100%); }
+     html[dir="rtl"] .mobile-menu    { transform: translateX(-100%); }   (0,2,1)
+     .mobile-menu.is-open            { transform: translateX(0); }       (0,2,0)
+
+   In Arabic the direction rule OUT-SPECIFIES the open state, so the panel
+   stayed parked off-screen while `.is-open` still made the backdrop visible
+   and took the scroll lock. Result: a dark overlay, no reachable close button,
+   and a page that could not be scrolled or clicked.
+
+   The fix has two parts:
+
+   1. The closed offset lives in a custom property, and the direction rule is
+      wrapped in `:where()` so it contributes ZERO specificity. `.is-open`
+      therefore always wins, in both directions.
+   2. The panel is anchored with `inset-inline-end` only. In LTR that is the
+      right edge (slide out to +X); in RTL it is the left edge (slide out to
+      −X). One anchor, one variable, no physical overrides.
    ============================================================================ */
 
-.mobile-menu-scrim {
+.drawer-scrim {
   position: fixed;
   inset: 0;
-  background: rgba(7, 21, 34, 0.5);
-  opacity: 0;
-  pointer-events: none;
-  visibility: hidden;
-  transition: opacity var(--dur-base) var(--ease-out),
-              visibility var(--dur-base) var(--ease-out);
   z-index: var(--z-overlay);
+  background: rgba(7, 21, 34, 0.55);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity var(--dur-base) var(--ease-out),
+    visibility var(--dur-base) var(--ease-out);
 }
 
-.mobile-menu-scrim.is-open {
+.drawer-scrim.is-open {
   opacity: 1;
-  pointer-events: auto;
   visibility: visible;
+  pointer-events: auto;
 }
 
-.mobile-menu {
+.drawer {
+  --drawer-offset: 101%;
+
   position: fixed;
-  top: 0;
-  bottom: 0;
+  inset-block: 0;
   inset-inline-end: 0;
-  width: min(92vw, 460px);
-  background: var(--c-navy);
-  color: #fff;
   z-index: var(--z-drawer);
-  /* Start fully off-screen in the inline-end direction. LTR → +X, RTL → -X. */
-  transform: translateX(100%);
-  transition: transform var(--dur-base) var(--ease-out);
+  inline-size: min(88vw, 420px);
   display: flex;
   flex-direction: column;
-  padding-top: env(safe-area-inset-top, 0);
-  padding-bottom: env(safe-area-inset-bottom, 0);
+  background: var(--c-navy);
+  color: #fff;
+  transform: translateX(var(--drawer-offset));
   visibility: hidden;
-  will-change: transform;
+  transition:
+    transform var(--dur-base) var(--ease-out),
+    visibility var(--dur-base) var(--ease-out);
+  padding-block-start: env(safe-area-inset-top, 0px);
+  box-shadow: -24px 0 48px rgba(7, 21, 34, 0.28);
 }
 
-html[dir="rtl"] .mobile-menu {
-  inset-inline-end: auto;
-  inset-inline-start: 0;
-  transform: translateX(-100%);
+/* Zero-specificity direction rule — see the header comment. */
+:where(html[dir="rtl"]) .drawer {
+  --drawer-offset: -101%;
+  box-shadow: 24px 0 48px rgba(7, 21, 34, 0.28);
 }
 
-/* Open state: explicit reset in BOTH directions. translateX(0) is the only
-   safe value; "transform: none" on rtl was wiping the inset override path. */
-.mobile-menu.is-open {
-  transform: translateX(0);
+/* Wins in both directions, because the rule above adds no specificity. */
+.drawer.is-open {
+  --drawer-offset: 0%;
   visibility: visible;
 }
 
-/* ---------- Top bar ---------- */
+/* ---------------------------------------------------------------------------
+   Top bar
+   --------------------------------------------------------------------------- */
 
-.mobile-menu__top {
+.drawer__top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: var(--sp-5) var(--sp-7) var(--sp-4);
+  gap: var(--sp-4);
+  padding: var(--sp-4) var(--sp-5) var(--sp-4) var(--sp-6);
+  border-block-end: 1px solid var(--c-on-dark-line);
 }
 
-.mobile-menu__title {
+.drawer__title {
   font-size: var(--fs-micro);
   font-weight: 700;
   letter-spacing: var(--tr-mono);
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.6);
-  font-variant-numeric: tabular-nums;
+  color: var(--c-on-dark-faint);
 }
 
-.mobile-menu__close {
+html[dir="rtl"] .drawer__title {
+  text-transform: none;
+  letter-spacing: 0.02em;
+  font-size: var(--fs-xs);
+}
+
+.drawer__close {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  inline-size: var(--touch);
+  block-size: var(--touch);
+  flex: none;
   border-radius: var(--radius-btn);
-  background: transparent;
   color: #fff;
-  transition: background var(--dur-fast) var(--ease-out),
-              color var(--dur-fast) var(--ease-out);
+  transition: background var(--dur-fast) var(--ease-out);
 }
 
-.mobile-menu__close:hover {
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--c-orange);
-}
+.drawer__close:hover { background: rgba(255, 255, 255, 0.10); }
 
-.mobile-menu__close:focus-visible {
+.drawer__close:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.18);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.35);
 }
 
-/* ---------- Nav list ---------- */
+/* ---------------------------------------------------------------------------
+   Navigation list
+   --------------------------------------------------------------------------- */
 
-.mobile-menu__list {
+.drawer__nav {
   flex: 1;
   overflow-y: auto;
-  padding: var(--sp-3) var(--sp-7);
-  display: flex;
-  flex-direction: column;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: var(--sp-2) var(--sp-6);
 }
 
-.mobile-menu__item { display: block; }
-
-.mobile-menu__link {
+.drawer__link {
   display: grid;
-  grid-template-columns: 56px 1fr auto;
+  grid-template-columns: 30px 1fr auto;
   align-items: center;
-  gap: var(--sp-3);
-  width: 100%;
-  padding: var(--sp-4) 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  color: rgba(255, 255, 255, 0.62);
-  background: transparent;
-  font-family: inherit;
+  gap: var(--sp-4);
+  inline-size: 100%;
+  min-block-size: var(--touch);
+  padding-block: var(--sp-4);
+  border-block-end: 1px solid rgba(255, 255, 255, 0.09);
+  color: var(--c-on-dark-mute);
   font-size: var(--fs-body-lg);
   font-weight: 500;
   text-align: start;
-  cursor: pointer;
   transition: color var(--dur-fast) var(--ease-out);
 }
 
-.mobile-menu__link:hover { color: #fff; }
+.drawer__link:hover { color: #fff; }
 
-.mobile-menu__link.is-active { color: #fff; font-weight: 600; }
-.mobile-menu__link.is-active .mobile-menu__link-num { color: var(--c-orange); }
-
-.mobile-menu__link:focus-visible {
-  outline: none;
-  background: rgba(255, 255, 255, 0.04);
+.drawer__link.is-active {
+  color: #fff;
+  font-weight: 600;
 }
 
-.mobile-menu__link-num {
+/* Active state is brand blue — structural, not orange. (§7) */
+.drawer__link.is-active .drawer__link-num { color: var(--c-brand-200); }
+.drawer__link.is-active .drawer__link-arrow { color: var(--c-brand-200); }
+
+.drawer__link:focus-visible {
+  outline: none;
+  color: #fff;
+  box-shadow: inset 0 0 0 2px var(--c-brand-300);
+  border-radius: 3px;
+}
+
+.drawer__link-num {
   font-size: var(--fs-micro);
   font-weight: 700;
   letter-spacing: var(--tr-mono);
   font-variant-numeric: tabular-nums;
-  color: rgba(255, 255, 255, 0.4);
+  color: rgba(255, 255, 255, 0.38);
 }
 
-.mobile-menu__link-arrow {
-  color: rgba(255, 255, 255, 0.4);
+.drawer__link-label { min-inline-size: 0; }
+
+.drawer__link-arrow {
+  color: rgba(255, 255, 255, 0.32);
+  flex: none;
   transition: transform var(--dur-fast) var(--ease-out),
               color var(--dur-fast) var(--ease-out);
 }
 
-.mobile-menu__link:hover .mobile-menu__link-arrow {
-  color: var(--c-orange);
-  transform: translateX(4px);
+.drawer__link:hover .drawer__link-arrow {
+  color: #fff;
+  transform: translateX(3px);
 }
 
-html[dir="rtl"] .mobile-menu__link:hover .mobile-menu__link-arrow {
-  transform: translateX(-4px);
+/* The arrow already carries `.icon-dir`, so it is mirrored in RTL. Nudge it
+   toward the reading direction rather than against it. */
+html[dir="rtl"] .drawer__link:hover .drawer__link-arrow {
+  transform: scaleX(-1) translateX(3px);
 }
 
-/* ---------- CTA + lang ---------- */
+/* ---------------------------------------------------------------------------
+   Foot — conversion CTA + language
+   --------------------------------------------------------------------------- */
 
-.mobile-menu__cta {
-  padding: var(--sp-5) var(--sp-7);
-  border-top: 1px solid rgba(255, 255, 255, 0.10);
+.drawer__foot {
   display: flex;
   flex-direction: column;
   gap: var(--sp-4);
+  padding: var(--sp-5) var(--sp-6);
+  padding-block-end: calc(var(--sp-5) + env(safe-area-inset-bottom, 0px));
+  border-block-start: 1px solid var(--c-on-dark-line);
 }
 
-.mobile-menu__lang {
+.drawer__lang {
   display: flex;
-  gap: var(--sp-4);
+  gap: var(--sp-2);
+}
+
+.drawer__lang-btn {
+  min-inline-size: 46px;
+  min-block-size: 40px;
+  padding-inline: var(--sp-3);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius-btn);
+  color: var(--c-on-dark-mute);
   font-size: var(--fs-xs);
-  text-transform: uppercase;
-  letter-spacing: var(--tr-mono);
-  color: rgba(255, 255, 255, 0.5);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  transition:
+    background var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
 }
 
-.mobile-menu__lang button {
-  background: transparent;
-  color: inherit;
-  font-weight: 600;
-  padding: 4px 0;
-  border: 0;
-  cursor: pointer;
-  transition: color var(--dur-fast) var(--ease-out);
+.drawer__lang-btn:hover {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.34);
 }
 
-.mobile-menu__lang button:hover { color: #fff; }
-.mobile-menu__lang button.is-active { color: var(--c-orange); }
+.drawer__lang-btn.is-active {
+  background: var(--c-brand);
+  border-color: var(--c-brand);
+  color: #fff;
+}
 
-/* Hide the drawer entirely on desktop, even if state was left open. */
+/* ---------------------------------------------------------------------------
+   Desktop — the drawer must not exist, even if state was left open.
+   --------------------------------------------------------------------------- */
+
 @media (min-width: 1024px) {
-  .mobile-menu,
-  .mobile-menu-scrim { display: none !important; }
+  .drawer,
+  .drawer-scrim { display: none !important; }
+}
+
+@media (max-width: 360px) {
+  .drawer { inline-size: 100vw; }
+  .drawer__nav { padding-inline: var(--sp-5); }
+  .drawer__foot { padding-inline: var(--sp-5); }
 }

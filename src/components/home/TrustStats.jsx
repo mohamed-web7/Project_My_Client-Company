@@ -6,33 +6,36 @@ import './TrustStats.css';
 
 /**
  * <TrustStats>
- * Editorial stat strip — large display figures paired with concise labels.
- * Sits between major sections to give the page measured credibility.
+ * Horizontal credibility band — large figures against concise labels.
  *
- * NOTE: The numbers below are intentionally demo content per the brief —
- * they communicate *scale* and *credibility* without fabricating verified
- * company facts. They will be replaced by the owner with confirmed values
- * before launch. Translation keys live in en.js/fr.js/ar.js.
+ * CONTENT POLICY (§5): the values rendered here are the demonstration trust
+ * signals already supplied with the project (ISO 9001, OEM / ODM, Export-ready,
+ * B2B-only). They are kept deliberately — they show the owner how the finished
+ * site presents credibility once real figures are provided. Nothing is invented
+ * here, and nothing is removed for being placeholder content. The lede says
+ * plainly that concrete figures are available on request.
  */
-export default function TrustStats({ items = [] }) {
-  const { t } = useLanguage();
-  const data = items.length ? items : (t('home.stats.items') || []);
-  const list = Array.isArray(data) ? data : [];
+export default function TrustStats({ items }) {
+  const { t, tn } = useLanguage();
+  const list = items?.length ? items : tn('home.stats.items') || [];
 
-  if (!list.length) return null;
+  if (!Array.isArray(list) || list.length === 0) return null;
 
   return (
-    <section className="trust-stats" aria-label={t('home.stats.eyebrow')}>
+    <section className="trust-band" aria-labelledby="trust-band-title">
       <Container>
-        <div className="trust-stats__head">
-          <span className="edn">{t('home.stats.eyebrow')}</span>
-          <p className="trust-stats__lede">{t('home.stats.lede')}</p>
+        <div className="trust-band__head">
+          <h2 className="trust-band__title" id="trust-band-title">
+            {t('home.stats.title')}
+          </h2>
+          <p className="trust-band__lede">{t('home.stats.lede')}</p>
         </div>
-        <ul className="trust-stats__grid">
-          {list.map((item, i) => (
-            <li key={i} className="trust-stat">
-              <span className="trust-stat__num">{item.value}</span>
-              <span className="trust-stat__label">{item.label}</span>
+
+        <ul className="trust-band__grid">
+          {list.map((item) => (
+            <li key={item.value} className="trust-band__item">
+              <span className="trust-band__value">{item.value}</span>
+              <span className="trust-band__label">{item.label}</span>
             </li>
           ))}
         </ul>
@@ -42,5 +45,10 @@ export default function TrustStats({ items = [] }) {
 }
 
 TrustStats.propTypes = {
-  items: PropTypes.array,
+  items: PropTypes.arrayOf(
+    PropTypes.shape({
+      value: PropTypes.string.isRequired,
+      label: PropTypes.string.isRequired,
+    }),
+  ),
 };

@@ -7,7 +7,6 @@ import useScrollPosition from '../../hooks/useScrollPosition.js';
 import useMediaQuery from '../../hooks/useMediaQuery.js';
 import Button from '../ui/Button.jsx';
 import Icon from '../ui/Icon.jsx';
-import VisuallyHidden from '../ui/VisuallyHidden.jsx';
 import MobileMenu from '../mobile/MobileMenu.jsx';
 import nav from '../../data/nav.js';
 import site from '../../data/site.js';
@@ -15,11 +14,17 @@ import './Header.css';
 
 /**
  * <Header>
- * Premium corporate header. Generous spacing, refined proportions, subtle
- * scroll behavior. Logo-led with strong typographic brand block.
+ * Quiet, premium corporate header.
  *
- * Desktop >= 1024px: full nav, language switcher, CTA, hairline border.
- * Mobile < 1024px:   compact logo + menu trigger + language switcher.
+ * Layout contract — the header must NEVER exceed the viewport (§11):
+ *   [ brand ] [ ······ nav (shrinkable, centred) ······ ] [ lang | CTA ]
+ *
+ * The middle column is the only flexible track and is allowed to shrink; the
+ * brand and the action cluster are `flex: none`. The CTA can therefore never be
+ * pushed out of frame, which was the previous failure at 1024–1366px.
+ *
+ * Below 1024px the nav collapses into <MobileMenu>. The real FEIYU brand mark
+ * is used at every size — never a substituted or generated logo.
  */
 export default function Header() {
   const { t, lang } = useLanguage();
@@ -27,38 +32,44 @@ export default function Header() {
   const isDesktop = useMediaQuery('(min-width: 1024px)');
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
-  const scrolled = y > 12;
+  const scrolled = y > 8;
 
-  // Close the mobile drawer on route change OR live language switch.
-  useEffect(() => { setMenuOpen(false); }, [location.pathname, lang]);
+  // Single owner of the "drawer is closed" invariant: any route change or
+  // language switch resets it. MobileMenu does not duplicate this.
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [location.pathname, lang]);
+
+  // A resize past the desktop breakpoint must not leave an orphaned drawer
+  // holding the scroll lock.
+  useEffect(() => {
+    if (isDesktop) setMenuOpen(false);
+  }, [isDesktop]);
 
   return (
     <>
-      <header
-        className={`site-header ${scrolled ? 'is-scrolled' : ''}`}
-        role="banner"
-      >
+      <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`} role="banner">
         <div className="container site-header__row">
-          {/* Brand block — typographic presence with logo mark */}
-          <Link to="/" className="site-header__brand" aria-label={site.name}>
-            <span className="site-header__logo" aria-hidden="true">
-              <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
-                <rect width="32" height="32" rx="6" fill="#071522" />
-                <path d="M9 9 L23 9 L23 13 L13 13 L13 17 L21 17 L21 21 L13 21 L13 23 L23 23" stroke="#1677B8" strokeWidth="2.4" strokeLinecap="square" fill="none"/>
-              </svg>
-            </span>
-            <span className="site-header__brand-name">
-              <span className="site-header__brand-name-1">FEIYU</span>
-              <span className="site-header__brand-name-2">INDUSTRIE</span>
+          <Link to="/" className="site-header__brand" aria-label={`${site.name} — ${t('nav.home')}`}>
+            <img
+              src={site.logo}
+              alt=""
+              className="site-header__logo"
+              width="40"
+              height="40"
+              decoding="async"
+            />
+            <span className="site-header__wordmark">
+              <span className="site-header__wordmark-1">FEIYU</span>
+              <span className="site-header__wordmark-2">INDUSTRIE</span>
             </span>
           </Link>
 
-          {/* Desktop nav */}
           {isDesktop && (
-            <nav className="site-header__nav" aria-label="Primary">
+            <nav className="site-header__nav" aria-label={t('a11y.primaryNav')}>
               <ul className="site-header__nav-list">
                 {nav.primary.map((item) => (
-                  <li key={item.id} className="site-header__nav-item">
+                  <li key={item.id}>
                     <NavLink
                       to={item.to}
                       end={item.to === '/'}
@@ -66,7 +77,7 @@ export default function Header() {
                         `site-header__nav-link ${isActive ? 'is-active' : ''}`
                       }
                     >
-                      <span>{t(item.labelKey)}</span>
+                      {t(item.labelKey)}
                     </NavLink>
                   </li>
                 ))}
@@ -75,26 +86,23 @@ export default function Header() {
           )}
 
           <div className="site-header__actions">
-            {isDesktop && <LanguageSwitcher variant="full" />}
-            {isDesktop && (
-              <Button to="/contact" variant="primary" size="md">
+            <LanguageSwitcher variant={isDesktop ? 'full' : 'compact'} />
+
+            {isDesktop ? (
+              <Button to="/contact" variant="primary" size="md" className="site-header__cta">
                 {t('nav.quote')}
               </Button>
-            )}
-            {!isDesktop && (
-              <>
-                <LanguageSwitcher variant="compact" />
-                <button
-                  type="button"
-                  className="site-header__menu-btn"
-                  aria-label={t('common.openMenu')}
-                  aria-expanded={menuOpen}
-                  onClick={() => setMenuOpen(true)}
-                >
-                  <Icon name="menu" size={22} />
-                  <VisuallyHidden>{t('common.openMenu')}</VisuallyHidden>
-                </button>
-              </>
+            ) : (
+              <button
+                type="button"
+                className="site-header__menu-btn"
+                aria-label={t('common.openMenu')}
+                aria-expanded={menuOpen}
+                aria-controls="mobile-drawer"
+                onClick={() => setMenuOpen(true)}
+              >
+                <Icon name="menu" size={22} />
+              </button>
             )}
           </div>
         </div>

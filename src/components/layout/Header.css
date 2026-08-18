@@ -1,150 +1,166 @@
 /* ============================================================================
-   Site Header — premium corporate, spacious
-   - Generous horizontal padding so links breathe
-   - Logo-led brand block with strong typographic presence
-   - Subtle scroll-shrink behavior
-   - Strategic color: brand-blue for active state, no orange here
-   - All breakpoints: 1440/1366/1280/1243/1024/768/480/390/320
+   SITE HEADER
+   ============================================================================
+   The overflow contract (§11): three tracks, and only the middle one flexes.
+
+     grid-template-columns: auto minmax(0, 1fr) auto
+
+   `minmax(0, 1fr)` is the load-bearing part — without the 0 minimum, the nav
+   track refuses to shrink below its content width and pushes the CTA out of
+   the viewport. That was the previous bug between 1024px and 1366px.
+
+   Tested at 1024 / 1280 / 1366 / 1440 / 1600 / 1920.
    ============================================================================ */
 
 .site-header {
   position: sticky;
-  top: 0;
+  inset-block-start: 0;
   z-index: var(--z-header);
-  background: rgba(255, 255, 255, 0.92);
-  -webkit-backdrop-filter: saturate(180%) blur(14px);
-          backdrop-filter: saturate(180%) blur(14px);
+  background: rgba(255, 255, 255, 0.88);
+  -webkit-backdrop-filter: saturate(170%) blur(16px);
+          backdrop-filter: saturate(170%) blur(16px);
   border-block-end: 1px solid var(--c-hairline);
-  transition: background var(--dur-base) var(--ease-out),
-              border-color var(--dur-base) var(--ease-out),
-              box-shadow var(--dur-base) var(--ease-out);
+  transition:
+    background var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out);
 }
 
 .site-header.is-scrolled {
-  background: rgba(255, 255, 255, 0.97);
+  background: rgba(255, 255, 255, 0.96);
   border-block-end-color: var(--c-border);
-  box-shadow: 0 1px 0 rgba(7, 21, 34, 0.02), 0 8px 24px rgba(7, 21, 34, 0.03);
+  box-shadow: 0 1px 0 rgba(7, 21, 34, 0.03), 0 6px 20px rgba(7, 21, 34, 0.04);
 }
 
 .site-header__row {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: var(--sp-6);
-  min-height: var(--header-h);
-  padding-block: 14px;
+  gap: var(--sp-5);
+  min-block-size: var(--header-h);
+  transition: min-block-size var(--dur-base) var(--ease-out);
 }
 
 .site-header.is-scrolled .site-header__row {
-  min-height: var(--header-h-shrink);
-  padding-block: 10px;
+  min-block-size: var(--header-h-shrink);
 }
 
-/* ---------- Brand block (logo + wordmark) ---------- */
+/* ---------------------------------------------------------------------------
+   Brand — the company's own mark plus a restrained wordmark lockup.
+   --------------------------------------------------------------------------- */
 
 .site-header__brand {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  text-decoration: none;
+  gap: 11px;
+  min-inline-size: 0;
   color: var(--c-text);
-  flex-shrink: 0;
-  margin-inline-end: auto; /* pushes nav+actions to inline-end */
 }
 
 .site-header__logo {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  inline-size: 40px;
+  block-size: 40px;
+  object-fit: contain;
+  flex: none;
+  transition: inline-size var(--dur-base) var(--ease-out),
+              block-size var(--dur-base) var(--ease-out);
 }
 
-.site-header__logo svg { display: block; }
+.site-header.is-scrolled .site-header__logo {
+  inline-size: 34px;
+  block-size: 34px;
+}
 
-.site-header__brand-name {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 8px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+.site-header__wordmark {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
   line-height: 1;
+  min-inline-size: 0;
 }
 
-.site-header__brand-name-1 {
-  color: var(--c-text);
-  font-size: 1.125rem;
-  letter-spacing: 0.07em;
+.site-header__wordmark-1 {
+  font-size: 1.0625rem;
   font-weight: 700;
+  letter-spacing: 0.055em;
+  color: var(--c-text);
 }
 
-.site-header__brand-name-2 {
-  color: var(--c-text-3);
-  font-size: 0.75rem;
-  letter-spacing: 0.22em;
+.site-header__wordmark-2 {
+  font-size: 0.5625rem;
   font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--c-text-3);
 }
 
-[dir="rtl"] .site-header__brand-name-2 {
-  letter-spacing: 0.06em;
-  font-size: 0.875rem;
-}
+/* Arabic tracking would otherwise break the letterforms apart. */
+html[dir="rtl"] .site-header__wordmark-1 { letter-spacing: 0.02em; }
+html[dir="rtl"] .site-header__wordmark-2 { letter-spacing: 0.08em; font-size: 0.625rem; }
 
-/* ---------- Desktop nav ---------- */
+/* ---------------------------------------------------------------------------
+   Desktop navigation — the only shrinkable track.
+   --------------------------------------------------------------------------- */
 
 .site-header__nav {
+  min-inline-size: 0;
   display: flex;
-  align-items: center;
+  justify-content: center;
 }
 
 .site-header__nav-list {
   display: flex;
   align-items: center;
-  gap: 0;
+  min-inline-size: 0;
 }
 
-.site-header__nav-item { display: flex; }
-
 .site-header__nav-link {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  padding: 12px 18px;
-  font-size: 0.9375rem;
+  padding: 10px clamp(8px, 0.85vw, 17px);
+  font-size: clamp(0.8125rem, 0.72rem + 0.16vw, 0.9375rem);
   font-weight: 500;
   color: var(--c-text-2);
-  text-decoration: none;
-  position: relative;
-  letter-spacing: 0.01em;
   white-space: nowrap;
   transition: color var(--dur-fast) var(--ease-out);
 }
 
 .site-header__nav-link:hover { color: var(--c-text); }
 
-.site-header__nav-link.is-active { color: var(--c-text); font-weight: 600; }
+.site-header__nav-link.is-active {
+  color: var(--c-text);
+  font-weight: 600;
+}
 
+/* Active marker is a quiet brand-blue rule, never a pill. (§11) */
 .site-header__nav-link.is-active::after {
   content: '';
   position: absolute;
-  inset-inline: 18px;
-  bottom: -1px;
-  height: 2px;
+  inset-inline: clamp(8px, 0.85vw, 17px);
+  inset-block-end: -1px;
+  block-size: 2px;
   background: var(--c-brand);
-  border-radius: 1px;
 }
 
-/* ---------- Actions ---------- */
+/* ---------------------------------------------------------------------------
+   Actions — never shrinks, so the CTA is always fully visible.
+   --------------------------------------------------------------------------- */
 
 .site-header__actions {
   display: flex;
   align-items: center;
   gap: var(--sp-3);
-  flex-shrink: 0;
+  flex: none;
 }
+
+.site-header__cta { white-space: nowrap; }
 
 .site-header__menu-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  inline-size: var(--touch);
+  block-size: var(--touch);
   border-radius: var(--radius-sm);
   color: var(--c-text);
   transition: background var(--dur-fast) var(--ease-out),
@@ -157,56 +173,63 @@
 }
 
 /* ============================================================================
-   Responsive — generous desktop, collapse to mobile drawer at <1024px
+   RESPONSIVE
    ============================================================================ */
 
-@media (min-width: 1440px) {
+/* Wide desktops can afford more air between nav items. */
+@media (min-width: 1600px) {
   .site-header__row { gap: var(--sp-7); }
-  .site-header__nav-link { padding: 14px 22px; font-size: 0.975rem; }
-  .site-header__nav-link.is-active::after { inset-inline: 22px; }
 }
 
-@media (min-width: 1366px) {
-  .site-header__nav-link { padding: 12px 22px; }
-}
-
-@media (max-width: 1366px) {
-  .site-header__nav-link { padding: 10px 16px; font-size: 0.9rem; }
-  .site-header__nav-link.is-active::after { inset-inline: 16px; }
-}
-
-@media (max-width: 1280px) {
-  .site-header__row { gap: var(--sp-5); }
-  .site-header__nav-link { padding: 10px 14px; }
-}
-
-@media (max-width: 1243px) {
+/* The tightest desktop band. Trim the nav's internal padding first, and only
+   then the wordmark — the CTA is never touched. */
+@media (max-width: 1180px) {
   .site-header__row { gap: var(--sp-4); }
-  .site-header__nav-link { padding: 10px 12px; font-size: 0.875rem; }
-  .site-header__nav-link.is-active::after { inset-inline: 12px; }
-  .site-header__actions { gap: var(--sp-2); }
+  .site-header__nav-list { gap: 0; }
 }
+
+@media (max-width: 1080px) {
+  .site-header__wordmark-2 { display: none; }
+  .site-header__wordmark-1 { font-size: 1rem; }
+}
+
+/* ---------------------------------------------------------------------------
+   Mobile header (§12) — designed, not shrunk. Compact bar, real touch targets,
+   minimal vertical footprint so content starts high on the screen.
+   --------------------------------------------------------------------------- */
 
 @media (max-width: 1023.98px) {
   .site-header__row {
-    min-height: 68px;
-    padding-block: 10px;
+    grid-template-columns: 1fr auto;
+    min-block-size: 62px;
     gap: var(--sp-3);
   }
+
+  .site-header.is-scrolled .site-header__row { min-block-size: 58px; }
+
   .site-header__nav { display: none; }
-  .site-header__actions { gap: 6px; margin-inline-start: auto; }
+
+  .site-header__actions { gap: var(--sp-1); }
+
+  .site-header__logo,
+  .site-header.is-scrolled .site-header__logo {
+    inline-size: 34px;
+    block-size: 34px;
+  }
+
+  .site-header__wordmark-2 { display: block; }
 }
 
-@media (max-width: 480px) {
-  .site-header__brand { gap: 10px; }
-  .site-header__brand-name { gap: 6px; }
+@media (max-width: 400px) {
+  .site-header__wordmark-2 { display: none; }
+  .site-header__brand { gap: 9px; }
 }
 
-@media (max-width: 390px) {
-  .site-header__brand-name-2 { display: none; }
-}
-
-@media (max-width: 320px) {
-  .site-header__row { gap: var(--sp-2); padding-inline: var(--sp-3); }
-  .site-header__brand-name-1 { font-size: 1rem; }
+@media (max-width: 340px) {
+  .site-header__wordmark-1 { font-size: 0.9375rem; }
+  .site-header__logo,
+  .site-header.is-scrolled .site-header__logo {
+    inline-size: 30px;
+    block-size: 30px;
+  }
 }

@@ -1,131 +1,252 @@
+/* ============================================================================
+   BUTTONS
+   ============================================================================
+   COLOUR CONTRACT (§7) — this is the rule that keeps the site from looking
+   like an orange template:
+
+     primary        ORANGE.  Request a Quote, form submit. Conversion only.
+     secondary      NAVY.    Strong non-conversion action.
+     outline        HAIRLINE on light. The default secondary everywhere.
+     outline-light  HAIRLINE on dark.
+     ghost / -light TEXT only.
+     link           INLINE editorial link.
+
+   If a screen shows more than one `primary`, one of them is wrong.
+   ============================================================================ */
+
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--sp-3);
+  gap: var(--sp-2);
   border: 1px solid transparent;
   border-radius: var(--radius-btn);
-  font-weight: 600;
   font-family: inherit;
-  cursor: pointer;
-  text-decoration: none;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  text-align: center;
   white-space: nowrap;
-  user-select: none;
-  letter-spacing: 0.015em;
-  line-height: 1;
+  cursor: pointer;
   transition:
-    background var(--dur-fast) var(--ease-out),
-    color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
     border-color var(--dur-fast) var(--ease-out),
-    padding var(--dur-fast) var(--ease-out);
+    color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
 }
+
+.btn__label { min-inline-size: 0; }
+
+.btn__icon {
+  flex: none;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.btn:hover .btn__icon { transform: translateX(3px); }
+html[dir="rtl"] .btn:hover .btn__icon { transform: translateX(-3px); }
 
 .btn:active { transform: translateY(1px); }
-.btn:disabled, .btn[aria-disabled="true"] {
+
+.btn:disabled,
+.btn[aria-disabled='true'] {
   opacity: 0.55;
   cursor: not-allowed;
-  pointer-events: none;
+  transform: none;
 }
 
-.btn--sm { padding: 10px 18px; font-size: var(--fs-sm); }
-.btn--md { padding: 14px 24px; font-size: var(--fs-body); }
-.btn--lg { padding: 18px 32px; font-size: var(--fs-body-lg); }
+/* ---------------------------------------------------------------------------
+   Sizes — every size clears the 48px comfortable target on touch (§49).
+   --------------------------------------------------------------------------- */
 
-.btn--block { width: 100%; }
+.btn--sm {
+  min-block-size: 38px;
+  padding: 0 var(--sp-4);
+  font-size: var(--fs-xs);
+}
 
-.btn__icon { flex-shrink: 0; color: currentColor; }
-.btn__label { display: inline-flex; align-items: center; }
+.btn--md {
+  min-block-size: 44px;
+  padding: 0 var(--sp-5);
+  font-size: var(--fs-sm);
+}
 
-/* Primary — restrained orange action. */
+.btn--lg {
+  min-block-size: 52px;
+  padding: 0 var(--sp-7);
+  font-size: var(--fs-body);
+}
+
+.btn--block {
+  inline-size: 100%;
+  display: flex;
+}
+
+@media (pointer: coarse) {
+  .btn--sm { min-block-size: 44px; }
+  .btn--md { min-block-size: var(--touch); }
+}
+
+/* ---------------------------------------------------------------------------
+   PRIMARY — the conversion button. The only orange surface in the system.
+   --------------------------------------------------------------------------- */
+
 .btn--primary {
   background: var(--c-orange);
-  color: #fff;
   border-color: var(--c-orange);
+  color: #fff;
 }
+
 .btn--primary:hover {
   background: var(--c-orange-600);
   border-color: var(--c-orange-600);
 }
 
-/* Outline — used for the most common secondary action. Hairline border. */
-.btn--outline {
-  background: transparent;
-  color: var(--c-text);
-  border-color: var(--c-hairline-strong);
-}
-.btn--outline:hover {
-  background: var(--c-text);
-  color: #fff;
-  border-color: var(--c-text);
+.btn--primary:active {
+  background: var(--c-orange-700);
+  border-color: var(--c-orange-700);
 }
 
-/* Outline-light — for ghost outlines over dark surfaces. */
-.btn--outline-light {
-  background: transparent;
-  color: #fff;
-  border-color: rgba(255, 255, 255, 0.32);
-}
-.btn--outline-light:hover {
-  background: #fff;
-  color: var(--c-text);
-  border-color: #fff;
+.btn--primary:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus-orange);
 }
 
-/* Secondary — solid navy, used sparingly (form CTA in dark surfaces). */
+/* ---------------------------------------------------------------------------
+   SECONDARY — navy. Authority without spending the action colour.
+   --------------------------------------------------------------------------- */
+
 .btn--secondary {
   background: var(--c-navy);
-  color: #fff;
   border-color: var(--c-navy);
+  color: #fff;
 }
+
 .btn--secondary:hover {
   background: var(--c-navy-2);
   border-color: var(--c-navy-2);
 }
 
-/* Ghost — text only. */
+.btn--secondary:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(7, 21, 34, 0.22);
+}
+
+/* ---------------------------------------------------------------------------
+   OUTLINE — the workhorse secondary on light surfaces.
+   --------------------------------------------------------------------------- */
+
+.btn--outline {
+  background: transparent;
+  border-color: var(--c-border-2);
+  color: var(--c-text);
+}
+
+.btn--outline:hover {
+  border-color: var(--c-brand);
+  color: var(--c-brand-700);
+  background: var(--c-brand-50);
+}
+
+.btn--outline:focus-visible {
+  outline: none;
+  border-color: var(--c-brand);
+  box-shadow: var(--shadow-focus);
+}
+
+/* ---------------------------------------------------------------------------
+   OUTLINE-LIGHT — the same role on navy / image surfaces.
+   --------------------------------------------------------------------------- */
+
+.btn--outline-light {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.34);
+  color: #fff;
+}
+
+.btn--outline-light:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+.btn--outline-light:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.35);
+}
+
+/* ---------------------------------------------------------------------------
+   GHOST — text-weight actions.
+   --------------------------------------------------------------------------- */
+
 .btn--ghost {
   background: transparent;
-  color: var(--c-text);
-  border-color: transparent;
-  padding-inline: 6px;
+  color: var(--c-brand-700);
+  padding-inline: var(--sp-3);
 }
-.btn--ghost:hover { color: var(--c-brand); }
 
-/* Ghost-light — text only over dark surfaces. */
+.btn--ghost:hover {
+  background: var(--c-brand-50);
+  color: var(--c-brand-600);
+}
+
 .btn--ghost-light {
   background: transparent;
   color: #fff;
-  border-color: transparent;
+  padding-inline: var(--sp-3);
 }
-.btn--ghost-light:hover { color: var(--c-orange); }
 
-/* Link — inline editorial link style with trailing arrow. */
+.btn--ghost-light:hover { background: rgba(255, 255, 255, 0.10); }
+
+.btn--ghost-light:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.35);
+}
+
+/* ---------------------------------------------------------------------------
+   LINK — inline editorial.
+   --------------------------------------------------------------------------- */
+
 .btn--link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 0;
-  background: transparent;
+  background: none;
   border: 0;
-  border-radius: 0;
-  color: var(--c-brand);
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  border-bottom: 1px solid var(--c-border);
-  padding-bottom: 4px;
+  padding: 4px 0;
+  color: var(--c-brand-700);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  min-block-size: 0;
 }
 
 .btn--link:hover {
-  color: var(--c-text);
-  border-bottom-color: var(--c-text);
-  padding-bottom: 4px;
+  color: var(--c-brand-600);
+  text-decoration-thickness: 2px;
 }
 
-.btn--link.btn--brand {
-  color: var(--c-text);
-  border-color: var(--c-hairline-strong);
+.btn--link:active { transform: none; }
+
+/* ---------------------------------------------------------------------------
+   Button pairs. On small screens a row of CTAs must stack and fill, never
+   overflow the viewport (§18, §46).
+   --------------------------------------------------------------------------- */
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  align-items: center;
 }
-.btn--link.btn--brand:hover {
-  color: var(--c-brand);
-  border-color: var(--c-brand);
+
+@media (max-width: 600px) {
+  .btn-row {
+    flex-direction: column;
+    align-items: stretch;
+    inline-size: 100%;
+  }
+  .btn-row > .btn { inline-size: 100%; }
+}
+
+/* Centred variant used by mobile hero compositions. */
+@media (max-width: 600px) {
+  .btn-row--center { align-items: stretch; }
 }

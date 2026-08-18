@@ -1,20 +1,31 @@
 /* ============================================================================
-   Hero — cinematic, premium, editorial
-   Strong industrial image, restrained overlay, brand-blue accents,
-   structured layout: section tag top, headline + lede + CTAs bottom,
-   trust strip at very bottom.
+   HOMEPAGE HERO
+   ============================================================================
+   Height is measured from the header, not from the viewport, so the hero never
+   overflows the first screen on a short laptop:
+
+     min-block-size: calc(<viewport> - var(--header-h))
+
+   The scrim is deliberately restrained. The factory image is the credibility
+   signal; darkening it to 90% would throw that away. Two gradients do the work:
+   a soft vertical wash for the strip, and a direction-aware inline wash that
+   sits behind the copy only (§15).
    ============================================================================ */
 
 .hero {
   position: relative;
   isolation: isolate;
-  overflow: hidden;
-  background: #04101a;
-  color: #fff;
-  min-block-size: clamp(680px, 92vh, 880px);
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: 1fr auto;
+  min-block-size: clamp(560px, calc(88vh - var(--header-h)), 760px);
+  background: #05121d;
+  color: #fff;
+  overflow: hidden;
 }
+
+/* ---------------------------------------------------------------------------
+   Media + scrim
+   --------------------------------------------------------------------------- */
 
 .hero__media {
   position: absolute;
@@ -22,196 +33,237 @@
   z-index: -2;
 }
 
+.hero__image {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  /* Keeps the production floor — the subject — in frame as the box reflows. */
+  object-position: center 40%;
+}
+
 .hero__media::after {
   content: '';
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(7, 21, 34, 0.55) 0%, rgba(7, 21, 34, 0.30) 38%, rgba(7, 21, 34, 0.92) 100%),
-    linear-gradient(90deg, rgba(7, 21, 34, 0.85) 0%, rgba(7, 21, 34, 0.10) 60%, rgba(7, 21, 34, 0) 100%);
+    linear-gradient(to bottom,
+      rgba(5, 18, 29, 0.42) 0%,
+      rgba(5, 18, 29, 0.22) 34%,
+      rgba(5, 18, 29, 0.78) 100%),
+    linear-gradient(to inline-end,
+      rgba(5, 18, 29, 0.80) 0%,
+      rgba(5, 18, 29, 0.34) 52%,
+      rgba(5, 18, 29, 0) 88%);
 }
 
-.hero__image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 38%;
+/* Direction-correct fallback where `to inline-end` is unsupported. */
+@supports not (background: linear-gradient(to inline-end, #000, #fff)) {
+  .hero__media::after {
+    background:
+      linear-gradient(to bottom, rgba(5, 18, 29, 0.42) 0%, rgba(5, 18, 29, 0.22) 34%, rgba(5, 18, 29, 0.78) 100%),
+      linear-gradient(to right, rgba(5, 18, 29, 0.80) 0%, rgba(5, 18, 29, 0.34) 52%, rgba(5, 18, 29, 0) 88%);
+  }
+  html[dir="rtl"] .hero__media::after {
+    background:
+      linear-gradient(to bottom, rgba(5, 18, 29, 0.42) 0%, rgba(5, 18, 29, 0.22) 34%, rgba(5, 18, 29, 0.78) 100%),
+      linear-gradient(to left, rgba(5, 18, 29, 0.80) 0%, rgba(5, 18, 29, 0.34) 52%, rgba(5, 18, 29, 0) 88%);
+  }
 }
 
-/* Top strip — brand section tag (00 — Brand) */
-.hero__top {
+/* ---------------------------------------------------------------------------
+   Copy block
+   --------------------------------------------------------------------------- */
+
+.hero__inner {
   display: flex;
   align-items: center;
-  gap: var(--sp-4);
-  padding-block: var(--sp-7) var(--sp-3);
-  border-block-end: 1px solid rgba(255, 255, 255, 0.10);
+  inline-size: 100%;
+  padding-block: clamp(40px, 5vw, 80px);
 }
 
-.hero__num {
-  font-size: var(--fs-micro);
-  font-weight: 700;
-  letter-spacing: var(--tr-mono);
-  color: var(--c-brand);
-  font-variant-numeric: tabular-nums;
+.hero__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-5);
+  /* Measured so the headline breaks across two or three lines, never one long
+     ribbon on a 1920 monitor. */
+  max-inline-size: 46rem;
+}
+
+.hero__eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-}
-
-.hero__num::after {
-  content: '';
-  width: 28px;
-  height: 1px;
-  background: var(--c-brand);
-}
-
-.hero__num-label {
+  padding-inline-start: 14px;
+  position: relative;
   font-size: var(--fs-micro);
   font-weight: 600;
   letter-spacing: var(--tr-mono);
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.62);
+  color: rgba(255, 255, 255, 0.82);
 }
 
-.hero__inner {
-  display: flex;
-  align-items: end;
-  padding-block: clamp(40px, 6vw, 88px);
-  width: 100%;
+/* Brand-blue tick instead of an orange chip — blue carries structure (§7). */
+.hero__eyebrow::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block: 2px;
+  inline-size: 3px;
+  background: var(--c-brand);
 }
 
-.hero__content {
-  max-width: 880px;
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-5);
+html[dir="rtl"] .hero__eyebrow {
+  text-transform: none;
+  letter-spacing: 0.02em;
+  font-size: var(--fs-xs);
 }
 
 .hero__title {
-  font-size: var(--fs-display);
-  font-weight: 700;
-  line-height: var(--lh-display);
-  letter-spacing: -0.028em;
-  color: #fff;
   margin: 0;
+  color: #fff;
+  font-size: clamp(2.125rem, 1.2rem + 3.5vw, 4.25rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: var(--tr-display);
   text-wrap: balance;
 }
 
-/* Defensive: if any <em> ever leaks through, render it as a brand-blue
-   accent — but the translation sources have been cleaned of raw HTML. */
-.hero__title em {
-  font-style: normal;
-  color: var(--c-brand-200);
-  font-weight: 700;
-}
+html[dir="rtl"] .hero__title { line-height: 1.24; letter-spacing: 0; }
 
 .hero__lede {
-  color: rgba(255, 255, 255, 0.80);
-  font-size: clamp(1.0625rem, 0.95rem + 0.4vw, 1.25rem);
-  line-height: var(--lh-loose);
-  max-width: 58ch;
   margin: 0;
+  color: rgba(255, 255, 255, 0.84);
+  font-size: var(--fs-lead);
+  line-height: 1.65;
+  /* Short by design — the hero makes one claim, not five (§16). */
+  max-inline-size: 52ch;
 }
 
-.hero__ctas {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-3);
-  margin-top: var(--sp-3);
+.hero__ctas { margin-block-start: var(--sp-2); }
+
+/* ---------------------------------------------------------------------------
+   Capability strip
+   Sits on its own ruled band rather than floating against the image edge, so
+   it reads as part of the composition instead of an afterthought (§17).
+   --------------------------------------------------------------------------- */
+
+.hero__strip {
+  position: relative;
+  border-block-start: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(5, 18, 29, 0.42);
+  -webkit-backdrop-filter: blur(6px);
+          backdrop-filter: blur(6px);
 }
 
-/* Trust strip — brand-blue dots */
-.hero__trust {
-  list-style: none;
-  margin: 0;
-  padding: var(--sp-5) 0 0;
+.hero__strip-list {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--sp-5);
-  border-block-start: 1px solid rgba(255, 255, 255, 0.10);
+  padding-block: var(--sp-5);
 }
 
-.hero__trust-item {
-  display: inline-flex;
+.hero__strip-item {
+  display: flex;
   align-items: center;
-  gap: 10px;
-  color: rgba(255, 255, 255, 0.78);
+  gap: 11px;
+  min-inline-size: 0;
+  color: rgba(255, 255, 255, 0.88);
   font-size: var(--fs-sm);
   font-weight: 500;
-  letter-spacing: 0.01em;
 }
 
-.hero__trust-item svg {
-  color: var(--c-brand-200);
-  flex-shrink: 0;
+.hero__strip-icon { color: var(--c-brand-200); flex: none; }
+
+/* Hairline dividers between strip columns, direction-neutral. */
+.hero__strip-item + .hero__strip-item {
+  padding-inline-start: var(--sp-5);
+  border-inline-start: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 /* ============================================================================
-   Responsive — 11 breakpoints (1920/1440/1366/1280/1243/1024/900/768/600/480/390/375/320)
+   RESPONSIVE
    ============================================================================ */
 
-@media (max-width: 1440px) {
-  .hero__inner { padding-block: var(--sp-12) var(--sp-9); }
-}
-
-@media (max-width: 1366px) {
-  .hero__display { font-size: clamp(2.5rem, 1.4rem + 4vw, 4.2rem); }
-}
-
 @media (max-width: 1280px) {
-  .hero__display { letter-spacing: -0.02em; }
-}
-
-@media (max-width: 1243px) {
-  .hero__inner { padding-inline: var(--sp-5); }
-  .hero__lede { font-size: var(--fs-lead); }
+  .hero__content { max-inline-size: 40rem; }
 }
 
 @media (max-width: 1023.98px) {
-  .hero {
-    min-block-size: 720px;
-    grid-template-rows: auto 1fr auto;
-  }
-  .hero__image { object-position: center 32%; }
-  .hero__content { max-width: 100%; }
+  .hero { min-block-size: clamp(520px, calc(84vh - var(--header-h)), 660px); }
+  .hero__image { object-position: center 36%; }
+  .hero__content { max-inline-size: 34rem; }
+  .hero__strip-list { gap: var(--sp-4); }
+  .hero__strip-item { font-size: var(--fs-xs); }
 }
 
-@media (max-width: 900px) {
-  .hero { min-block-size: 680px; }
-  .hero__top { padding-block: var(--sp-5) var(--sp-3); }
-}
+/* ---------------------------------------------------------------------------
+   MOBILE (§18, §46)
+   A deliberately different composition, not a squeezed desktop:
+     · centred copy — at this width a centred stack scans faster
+     · smaller headline with a controlled measure so it cannot eat the screen
+     · full-width stacked CTAs, always inside the viewport
+     · capability strip is not rendered (see Hero.jsx / HomePage.jsx)
+     · scrim rebalanced to vertical only, because there is no side inset
+   --------------------------------------------------------------------------- */
 
 @media (max-width: 767.98px) {
   .hero {
-    min-block-size: 640px;
+    min-block-size: clamp(500px, calc(82vh - var(--header-h)), 620px);
+    grid-template-rows: 1fr;
   }
-  .hero__trust {
-    grid-template-columns: 1fr;
-    gap: var(--sp-3);
-    padding-block-start: var(--sp-4);
+
+  .hero__media::after {
+    background: linear-gradient(to bottom,
+      rgba(5, 18, 29, 0.52) 0%,
+      rgba(5, 18, 29, 0.42) 40%,
+      rgba(5, 18, 29, 0.84) 100%);
   }
+
+  .hero__image { object-position: center 34%; }
+
   .hero__inner {
-    padding-block: var(--sp-9) var(--sp-7);
+    align-items: center;
+    padding-block: var(--sp-9);
   }
-  .hero__ctas { width: 100%; }
-  .hero__ctas .button { flex: 1; justify-content: center; }
+
+  .hero__content {
+    align-items: center;
+    text-align: center;
+    max-inline-size: 30rem;
+    margin-inline: auto;
+    gap: var(--sp-4);
+  }
+
+  .hero__title {
+    font-size: clamp(1.875rem, 1.35rem + 2.6vw, 2.5rem);
+    line-height: 1.14;
+  }
+
+  .hero__lede {
+    font-size: var(--fs-body);
+    max-inline-size: 38ch;
+  }
+
+  .hero__ctas { inline-size: 100%; }
 }
 
-@media (max-width: 600px) {
-  .hero__ctas { flex-direction: column; }
-  .hero__ctas .button { width: 100%; }
+@media (max-width: 430px) {
+  .hero { min-block-size: clamp(470px, calc(80vh - var(--header-h)), 560px); }
+  .hero__title { font-size: clamp(1.75rem, 1.3rem + 2.4vw, 2.125rem); }
+  .hero__lede { max-inline-size: 34ch; }
 }
 
-@media (max-width: 480px) {
-  .hero__top { padding-block: var(--sp-6) var(--sp-3); }
+@media (max-width: 360px) {
+  .hero { min-block-size: 440px; }
   .hero__inner { padding-block: var(--sp-8); }
+  .hero__title { font-size: 1.625rem; }
+  .hero__lede { font-size: var(--fs-sm); }
 }
 
-@media (max-width: 390px) {
-  .hero { min-block-size: 580px; }
-  .hero__trust-item { padding-inline: var(--sp-3); }
-}
-
-@media (max-width: 375px) {
-  .hero__display { font-size: clamp(2rem, 1.3rem + 4vw, 3rem); }
+/* Short landscape phones: drop the vertical padding rather than clip the CTAs. */
+@media (max-height: 520px) and (orientation: landscape) {
+  .hero { min-block-size: 420px; }
+  .hero__inner { padding-block: var(--sp-6); }
 }

@@ -99,39 +99,84 @@ const ICONS = {
       <path d="M3 13l9 5 9-5M3 18l9 5 9-5" />
     </g>
   ),
-  /* Bottom-nav navigation glyphs — refined 1.6-stroke, single source */
+  /* --------------------------------------------------------------------
+     Bottom-nav glyphs.
+     Drawn on a shared 24px grid at 1.7 stroke so the row reads as one
+     family. Each shape says something about its destination rather than
+     falling back to a generic pictogram (§13).
+     -------------------------------------------------------------------- */
+
+  /* House with a solid door — reads instantly at 22px. */
   'nav-home': (
-    <g fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M3 11l9-7 9 7" />
-      <path d="M5 10v10h14V10" />
-      <path d="M10 20v-6h4v6" />
+    <g fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M3.5 10.6 12 4l8.5 6.6" />
+      <path d="M5.6 9.6V20h12.8V9.6" />
+      <path d="M9.9 20v-5.4h4.2V20" />
     </g>
   ),
+  /* Stacked flooring tiles in perspective — the actual product. */
   'nav-products': (
-    <g fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="3" y="6" width="18" height="14" rx="1.5" />
-      <path d="M3 10h18" />
-      <path d="M8 3v4M16 3v4" />
+    <g fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M12 3.4 20.6 8 12 12.6 3.4 8z" />
+      <path d="M3.4 12.2 12 16.8l8.6-4.6" />
+      <path d="M3.4 16.4 12 21l8.6-4.6" />
     </g>
   ),
+  /* Floor plan / zoned environment — where the product is installed. */
   'nav-applications': (
-    <g fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M12 3l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" />
+    <g fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="3.4" y="3.4" width="17.2" height="17.2" rx="1.6" />
+      <path d="M3.4 10.2h17.2M10.2 10.2v10.4" />
     </g>
   ),
+  /* Factory silhouette — the company. */
+  'nav-about': (
+    <g fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M3.2 20.6V10.4l5 3.1v-3.1l5 3.1v-3.1l5 3.1V4.6h2.6v16z" />
+      <path d="M7 17.4h1.8M11.4 17.4h1.8M15.8 17.4h1.8" />
+    </g>
+  ),
+  /* Envelope — start the conversation. */
   'nav-contact': (
-    <g fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M4 5h16v11H12l-4 4v-4H4z" />
+    <g fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="3" y="5.4" width="18" height="13.2" rx="1.7" />
+      <path d="M3.6 7 12 13l8.4-6" />
     </g>
   ),
-  'nav-more': (
-    <g fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
-      <circle cx="6" cy="12" r="1.4" fill="currentColor" />
-      <circle cx="12" cy="12" r="1.4" fill="currentColor" />
-      <circle cx="18" cy="12" r="1.4" fill="currentColor" />
+
+  /* Sliders — the mobile filter trigger. */
+  filter: (
+    <g fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M4 7h10M18 7h2M4 12h4M12 12h8M4 17h9M17 17h3" />
+      <circle cx="16" cy="7" r="2" />
+      <circle cx="10" cy="12" r="2" />
+      <circle cx="15" cy="17" r="2" />
+    </g>
+  ),
+  /* Corner brackets — "expand this image". */
+  expand: (
+    <g fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M4 9V4h5M20 15v5h-5M15 4h5v5M9 20H4v-5" />
+    </g>
+  ),
+  /* Certificate / documented process. */
+  certificate: (
+    <g fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M6 3h12v13H6z" />
+      <path d="M9 7h6M9 10.5h6" />
+      <path d="M9.5 16v5l2.5-1.6L14.5 21v-5" />
+    </g>
+  ),
+  /* Calipers / measurement — technical specification. */
+  gauge: (
+    <g fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M3.5 20.5a9 9 0 1117 0z" />
+      <path d="M12 16l4.5-5.5" />
+      <circle cx="12" cy="16" r="1.5" fill="currentColor" stroke="none" />
     </g>
   ),
 };
+
 
 export default function Icon({ name, size = 20, className = '', title, ...rest }) {
   const content = ICONS[name];

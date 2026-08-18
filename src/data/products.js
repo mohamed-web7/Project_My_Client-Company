@@ -1,465 +1,245 @@
 /**
- * Structured product data.
+ * ============================================================================
+ * PRODUCT DATA
+ * ============================================================================
  *
- * Every translatable string (name, description, alt, feature, spec value)
- * is referenced by translation key. The keys follow the documented
- * namespaces: products.<slug>.* and the global specs.* labels.
+ * Two hard rules:
  *
- * Image paths are LITERAL — they preserve the actual on-disk folder names,
- * including the existing inconsistencies (`varient`, `varients`, `deatails`).
- * The build does not rename or move assets.
+ * 1. Every user-visible string is a translation key. No literal copy here.
+ * 2. No image paths here. Imagery is resolved from `assets.js`, which globs
+ *    the real folders on disk. A product's images are therefore always the
+ *    images that exist — a folder rename or a new variant photo needs no edit
+ *    in this file, and a typo can't produce a blank slot in the UI.
+ *
+ * Image roles per product (see assets.js):
+ *   main      → `main.*` at the product folder root  (card + gallery lead)
+ *   variants  → `varient/` | `varients/`             (gallery)
+ *   details   → `details/` | `deatails/`             (technical figure grid)
  */
 
-const A = (p) => `assets/images/${p}`; // small helper for readability
+import { productAssets, detailTitleKey } from './assets.js';
 
-const products = [
+/**
+ * Declarative product definitions. Imagery is attached by `hydrate()` below.
+ */
+const definitions = [
   {
     slug: 'gym-rubber-floor-mat',
+    code: 'FY-GRM',
     category: 'gym-fitness',
     status: 'available',
-    nameKey: 'products_gymFloorMat.name',
-    shortDescriptionKey: 'products_gymFloorMat.shortDescription',
-    longDescriptionKey: 'products_gymFloorMat.longDescription',
-    metaDescriptionKey: 'products_gymFloorMat.metaDescription',
-    mainImage: A('Products/gym-rubber-floor-mat/main.jpg'),
-    mainImageAltKey: 'products_gymFloorMat.alt.main',
-    gallery: [
-      { src: A('Products/gym-rubber-floor-mat/varient/tfg_02.jpg'), altKey: 'products_gymFloorMat.alt.variant1' },
-      { src: A('Products/gym-rubber-floor-mat/varient/tfg_03.jpg'), altKey: 'products_gymFloorMat.alt.variant2' },
-      { src: A('Products/gym-rubber-floor-mat/varient/tfg_04.jpg'), altKey: 'products_gymFloorMat.alt.variant3' },
-      { src: A('Products/gym-rubber-floor-mat/varient/tfg_05.jpg'), altKey: 'products_gymFloorMat.alt.variant4' },
-      { src: A('Products/gym-rubber-floor-mat/varient/tfg_06.jpg'), altKey: 'products_gymFloorMat.alt.variant5' },
-    ],
-    details: [
-      { image: A('Products/gym-rubber-floor-mat/details/gym_structure.jpg'),    titleKey: 'products.details.structure' },
-      { image: A('Products/gym-rubber-floor-mat/details/gym_fire_test.jpg'),    titleKey: 'products.details.fireTest' },
-      { image: A('Products/gym-rubber-floor-mat/details/gym_waterproof.jpg'),   titleKey: 'products.details.waterproof' },
-      { image: A('Products/gym-rubber-floor-mat/details/gym_shock_bottom.jpg'), titleKey: 'products.details.shockAbsorption' },
-      { image: A('Products/gym-rubber-floor-mat/details/gym_scene.jpg'),        titleKey: 'products.details.application' },
-      { image: A('Products/gym-rubber-floor-mat/details/gym_parameters.jpg'),   titleKey: 'products.details.parameters' },
-    ],
+    i18n: 'products_gymFloorMat',
     variants: [
-      { id: 'black',  nameKey: 'variants.colorBlack', swatch: '#1A1A1A' },
-      { id: 'blue',   nameKey: 'variants.colorBlue',  swatch: '#1677B8' },
-      { id: 'grey',   nameKey: 'variants.colorGrey',  swatch: '#7B8A9A' },
-      { id: 'red',    nameKey: 'variants.colorRed',   swatch: '#D64545' },
-    ],
-    specifications: [
-      { labelKey: 'specs.material',     valueKey: 'products_gymFloorMat.specs.material' },
-      { labelKey: 'specs.thickness',    valueKey: 'products_gymFloorMat.specs.thickness' },
-      { labelKey: 'specs.dimensions',   valueKey: 'products_gymFloorMat.specs.dimensions' },
-      { labelKey: 'specs.density',      valueKey: 'products_gymFloorMat.specs.density' },
-      { labelKey: 'specs.hardness',     valueKey: 'products_gymFloorMat.specs.hardness' },
-      { labelKey: 'specs.tensile',      valueKey: 'products_gymFloorMat.specs.tensile' },
-      { labelKey: 'specs.fireRating',   valueKey: 'products_gymFloorMat.specs.fireRating' },
-      { labelKey: 'specs.application',  valueKey: 'products_gymFloorMat.specs.application' },
+      { id: 'black', nameKey: 'variants.colorBlack', swatch: '#1A1A1A' },
+      { id: 'blue', nameKey: 'variants.colorBlue', swatch: '#1677B8' },
+      { id: 'grey', nameKey: 'variants.colorGrey', swatch: '#7B8A9A' },
+      { id: 'red', nameKey: 'variants.colorRed', swatch: '#D64545' },
     ],
     applicationIds: ['gym', 'sports'],
-    features: [
-      'products_gymFloorMat.features.0',
-      'products_gymFloorMat.features.1',
-      'products_gymFloorMat.features.2',
-      'products_gymFloorMat.features.3',
-      'products_gymFloorMat.features.4',
-    ],
     relatedSlugs: ['gym-foam-rubber-floor-mat', 'puzzle-rubber-mat', 'imitation-wood-grain-floor-tile'],
-    pdfUrl: null,
   },
-
   {
     slug: 'gym-foam-rubber-floor-mat',
+    code: 'FY-GFM',
     category: 'gym-fitness',
     status: 'available',
-    nameKey: 'products_gymFoamMat.name',
-    shortDescriptionKey: 'products_gymFoamMat.shortDescription',
-    longDescriptionKey: 'products_gymFoamMat.longDescription',
-    metaDescriptionKey: 'products_gymFoamMat.metaDescription',
-    mainImage: A('Products/gym-foam-rubber-floor-mat/main.jpg'),
-    mainImageAltKey: 'products_gymFoamMat.alt.main',
-    gallery: [
-      { src: A('Products/gym-foam-rubber-floor-mat/varients/eg_corner_02.jpg'), altKey: 'products_gymFoamMat.alt.variant1' },
-      { src: A('Products/gym-foam-rubber-floor-mat/varients/eg_corner_03.jpg'), altKey: 'products_gymFoamMat.alt.variant2' },
-      { src: A('Products/gym-foam-rubber-floor-mat/varients/eg_corner_04.jpg'), altKey: 'products_gymFoamMat.alt.variant3' },
-      { src: A('Products/gym-foam-rubber-floor-mat/varients/eg_corner_05.jpg'), altKey: 'products_gymFoamMat.alt.variant4' },
-      { src: A('Products/gym-foam-rubber-floor-mat/varients/eg_corner_06.jpg'), altKey: 'products_gymFoamMat.alt.variant5' },
-    ],
-    details: [],
+    i18n: 'products_gymFoamMat',
     variants: [
-      { id: 'black',  nameKey: 'variants.colorBlack', swatch: '#1A1A1A' },
-      { id: 'blue',   nameKey: 'variants.colorBlue',  swatch: '#1677B8' },
-      { id: 'grey',   nameKey: 'variants.colorGrey',  swatch: '#7B8A9A' },
-      { id: 'red',    nameKey: 'variants.colorRed',   swatch: '#D64545' },
-    ],
-    specifications: [
-      { labelKey: 'specs.material',     valueKey: 'products_gymFoamMat.specs.material' },
-      { labelKey: 'specs.thickness',    valueKey: 'products_gymFoamMat.specs.thickness' },
-      { labelKey: 'specs.dimensions',   valueKey: 'products_gymFoamMat.specs.dimensions' },
-      { labelKey: 'specs.density',      valueKey: 'products_gymFoamMat.specs.density' },
-      { labelKey: 'specs.hardness',     valueKey: 'products_gymFoamMat.specs.hardness' },
-      { labelKey: 'specs.tensile',      valueKey: 'products_gymFoamMat.specs.tensile' },
-      { labelKey: 'specs.fireRating',   valueKey: 'products_gymFoamMat.specs.fireRating' },
-      { labelKey: 'specs.application',  valueKey: 'products_gymFoamMat.specs.application' },
+      { id: 'black', nameKey: 'variants.colorBlack', swatch: '#1A1A1A' },
+      { id: 'blue', nameKey: 'variants.colorBlue', swatch: '#1677B8' },
+      { id: 'grey', nameKey: 'variants.colorGrey', swatch: '#7B8A9A' },
+      { id: 'red', nameKey: 'variants.colorRed', swatch: '#D64545' },
     ],
     applicationIds: ['gym'],
-    features: [
-      'products_gymFoamMat.features.0',
-      'products_gymFoamMat.features.1',
-      'products_gymFoamMat.features.2',
-      'products_gymFoamMat.features.3',
-      'products_gymFoamMat.features.4',
-    ],
     relatedSlugs: ['gym-rubber-floor-mat', 'puzzle-rubber-mat'],
-    pdfUrl: null,
   },
-
   {
     slug: 'imitation-wood-grain-floor-tile',
+    code: 'FY-IWG',
     category: 'gym-fitness',
     status: 'available',
-    nameKey: 'products_imitationWood.name',
-    shortDescriptionKey: 'products_imitationWood.shortDescription',
-    longDescriptionKey: 'products_imitationWood.longDescription',
-    metaDescriptionKey: 'products_imitationWood.metaDescription',
-    mainImage: A('Products/imitation-wood-grain-floor-tile/main.jpg'),
-    mainImageAltKey: 'products_imitationWood.alt.main',
-    gallery: [
-      { src: A('Products/imitation-wood-grain-floor-tile/varients/wood_grain_02.jpg'), altKey: 'products_imitationWood.alt.variant1' },
-      { src: A('Products/imitation-wood-grain-floor-tile/varients/wood_grain_03.jpg'), altKey: 'products_imitationWood.alt.variant2' },
-    ],
-    details: [
-      { image: A('Products/imitation-wood-grain-floor-tile/details/wood_assembly.jpg'),  titleKey: 'products.details.assembly' },
-      { image: A('Products/imitation-wood-grain-floor-tile/details/wood_elastic.jpg'),   titleKey: 'products.details.elasticity' },
-      { image: A('Products/imitation-wood-grain-floor-tile/details/wood_flexibility.jpg'),titleKey: 'products.details.flexibility' },
-      { image: A('Products/imitation-wood-grain-floor-tile/details/wood_gym_scene.jpg'), titleKey: 'products.details.gymScene' },
-      { image: A('Products/imitation-wood-grain-floor-tile/details/wood_structure.jpg'), titleKey: 'products.details.structure' },
-    ],
+    i18n: 'products_imitationWood',
     variants: [
-      { id: 'oak',     nameKey: 'variants.colorYellow', swatch: '#C8A45D' },
-      { id: 'walnut',  nameKey: 'variants.colorRed',    swatch: '#6B3A1B' },
-      { id: 'grey',    nameKey: 'variants.colorGrey',   swatch: '#8B8478' },
-    ],
-    specifications: [
-      { labelKey: 'specs.material',     valueKey: 'products_imitationWood.specs.material' },
-      { labelKey: 'specs.thickness',    valueKey: 'products_imitationWood.specs.thickness' },
-      { labelKey: 'specs.dimensions',   valueKey: 'products_imitationWood.specs.dimensions' },
-      { labelKey: 'specs.density',      valueKey: 'products_imitationWood.specs.density' },
-      { labelKey: 'specs.hardness',     valueKey: 'products_imitationWood.specs.hardness' },
-      { labelKey: 'specs.tensile',      valueKey: 'products_imitationWood.specs.tensile' },
-      { labelKey: 'specs.fireRating',   valueKey: 'products_imitationWood.specs.fireRating' },
-      { labelKey: 'specs.application',  valueKey: 'products_imitationWood.specs.application' },
+      { id: 'oak', nameKey: 'variants.colorYellow', swatch: '#C8A45D' },
+      { id: 'walnut', nameKey: 'variants.colorRed', swatch: '#6B3A1B' },
+      { id: 'grey', nameKey: 'variants.colorGrey', swatch: '#8B8478' },
     ],
     applicationIds: ['gym', 'industrial'],
-    features: [
-      'products_imitationWood.features.0',
-      'products_imitationWood.features.1',
-      'products_imitationWood.features.2',
-      'products_imitationWood.features.3',
-      'products_imitationWood.features.4',
-    ],
     relatedSlugs: ['gym-rubber-floor-mat', 'starry-sky-rubber-floor-mat'],
-    pdfUrl: null,
   },
-
-  {
-    slug: 'playground-rubber-floor-mat',
-    category: 'playground',
-    status: 'available',
-    nameKey: 'products_playground.name',
-    shortDescriptionKey: 'products_playground.shortDescription',
-    longDescriptionKey: 'products_playground.longDescription',
-    metaDescriptionKey: 'products_playground.metaDescription',
-    mainImage: A('Products/playground-rubber-floor-mat/main.png'),
-    mainImageAltKey: 'products_playground.alt.main',
-    gallery: [],
-    details: [],
-    variants: [
-      { id: 'red',    nameKey: 'variants.colorRed',   swatch: '#D64545' },
-      { id: 'green',  nameKey: 'variants.colorGreen', swatch: '#1F8A3B' },
-      { id: 'blue',   nameKey: 'variants.colorBlue',  swatch: '#1677B8' },
-      { id: 'yellow', nameKey: 'variants.colorYellow',swatch: '#E8B500' },
-      { id: 'black',  nameKey: 'variants.colorBlack', swatch: '#1A1A1A' },
-    ],
-    specifications: [
-      { labelKey: 'specs.material',     valueKey: 'products_playground.specs.material' },
-      { labelKey: 'specs.thickness',    valueKey: 'products_playground.specs.thickness' },
-      { labelKey: 'specs.dimensions',   valueKey: 'products_playground.specs.dimensions' },
-      { labelKey: 'specs.density',      valueKey: 'products_playground.specs.density' },
-      { labelKey: 'specs.hardness',     valueKey: 'products_playground.specs.hardness' },
-      { labelKey: 'specs.tensile',      valueKey: 'products_playground.specs.tensile' },
-      { labelKey: 'specs.fireRating',   valueKey: 'products_playground.specs.fireRating' },
-      { labelKey: 'specs.application',  valueKey: 'products_playground.specs.application' },
-    ],
-    applicationIds: ['playground'],
-    features: [
-      'products_playground.features.0',
-      'products_playground.features.1',
-      'products_playground.features.2',
-      'products_playground.features.3',
-      'products_playground.features.4',
-    ],
-    relatedSlugs: ['epdm-rubber-granules', 'puzzle-rubber-mat'],
-    pdfUrl: null,
-  },
-
-  {
-    slug: 'puzzle-rubber-mat',
-    category: 'gym-fitness',
-    status: 'available',
-    nameKey: 'products_puzzleMat.name',
-    shortDescriptionKey: 'products_puzzleMat.shortDescription',
-    longDescriptionKey: 'products_puzzleMat.longDescription',
-    metaDescriptionKey: 'products_puzzleMat.metaDescription',
-    mainImage: A('Products/puzzle-rubber-mat/main.png'),
-    mainImageAltKey: 'products_puzzleMat.alt.main',
-    gallery: [],
-    details: [
-      { image: A('Products/puzzle-rubber-mat/details/puzzle_buckles.jpg'), titleKey: 'products.details.buckles' },
-      { image: A('Products/puzzle-rubber-mat/details/puzzle_colors.jpg'),  titleKey: 'products.details.colors' },
-      { image: A('Products/puzzle-rubber-mat/details/puzzle_install.jpg'), titleKey: 'products.details.install' },
-    ],
-    variants: [
-      { id: 'black',  nameKey: 'variants.colorBlack', swatch: '#1A1A1A' },
-      { id: 'blue',   nameKey: 'variants.colorBlue',  swatch: '#1677B8' },
-      { id: 'red',    nameKey: 'variants.colorRed',   swatch: '#D64545' },
-      { id: 'grey',   nameKey: 'variants.colorGrey',  swatch: '#7B8A9A' },
-    ],
-    specifications: [
-      { labelKey: 'specs.material',     valueKey: 'products_puzzleMat.specs.material' },
-      { labelKey: 'specs.thickness',    valueKey: 'products_puzzleMat.specs.thickness' },
-      { labelKey: 'specs.dimensions',   valueKey: 'products_puzzleMat.specs.dimensions' },
-      { labelKey: 'specs.density',      valueKey: 'products_puzzleMat.specs.density' },
-      { labelKey: 'specs.hardness',     valueKey: 'products_puzzleMat.specs.hardness' },
-      { labelKey: 'specs.tensile',      valueKey: 'products_puzzleMat.specs.tensile' },
-      { labelKey: 'specs.fireRating',   valueKey: 'products_puzzleMat.specs.fireRating' },
-      { labelKey: 'specs.application',  valueKey: 'products_puzzleMat.specs.application' },
-    ],
-    applicationIds: ['gym'],
-    features: [
-      'products_puzzleMat.features.0',
-      'products_puzzleMat.features.1',
-      'products_puzzleMat.features.2',
-      'products_puzzleMat.features.3',
-      'products_puzzleMat.features.4',
-    ],
-    relatedSlugs: ['gym-foam-rubber-floor-mat', 'gym-rubber-floor-mat'],
-    pdfUrl: null,
-  },
-
-  {
-    slug: 'shooting-range-rubber-mat',
-    category: 'sports',
-    status: 'available',
-    nameKey: 'products_shootingRange.name',
-    shortDescriptionKey: 'products_shootingRange.shortDescription',
-    longDescriptionKey: 'products_shootingRange.longDescription',
-    metaDescriptionKey: 'products_shootingRange.metaDescription',
-    mainImage: A('Products/shooting-range-rubber-mat/main.jpg'),
-    mainImageAltKey: 'products_shootingRange.alt.main',
-    gallery: [
-      { src: A('Products/shooting-range-rubber-mat/varients/eg_ramp_02.jpg'), altKey: 'products_shootingRange.alt.variant1' },
-      { src: A('Products/shooting-range-rubber-mat/varients/eg_ramp_03.jpg'), altKey: 'products_shootingRange.alt.variant2' },
-    ],
-    details: [],
-    variants: [
-      { id: 'black', nameKey: 'variants.colorBlack', swatch: '#1A1A1A' },
-    ],
-    specifications: [
-      { labelKey: 'specs.material',     valueKey: 'products_shootingRange.specs.material' },
-      { labelKey: 'specs.thickness',    valueKey: 'products_shootingRange.specs.thickness' },
-      { labelKey: 'specs.dimensions',   valueKey: 'products_shootingRange.specs.dimensions' },
-      { labelKey: 'specs.density',      valueKey: 'products_shootingRange.specs.density' },
-      { labelKey: 'specs.hardness',     valueKey: 'products_shootingRange.specs.hardness' },
-      { labelKey: 'specs.tensile',      valueKey: 'products_shootingRange.specs.tensile' },
-      { labelKey: 'specs.fireRating',   valueKey: 'products_shootingRange.specs.fireRating' },
-      { labelKey: 'specs.application',  valueKey: 'products_shootingRange.specs.application' },
-    ],
-    applicationIds: ['sports', 'industrial'],
-    features: [
-      'products_shootingRange.features.0',
-      'products_shootingRange.features.1',
-      'products_shootingRange.features.2',
-      'products_shootingRange.features.3',
-      'products_shootingRange.features.4',
-    ],
-    relatedSlugs: ['gym-rubber-floor-mat', 'artificial-turf-rubber-mat'],
-    pdfUrl: null,
-  },
-
-  {
-    slug: 'sound-proof-rubber-rolls',
-    category: 'flooring-systems',
-    status: 'available',
-    nameKey: 'products_soundProofRolls.name',
-    shortDescriptionKey: 'products_soundProofRolls.shortDescription',
-    longDescriptionKey: 'products_soundProofRolls.longDescription',
-    metaDescriptionKey: 'products_soundProofRolls.metaDescription',
-    mainImage: A('Products/sound-proof-rubber-rolls/main.jpg'),
-    mainImageAltKey: 'products_soundProofRolls.alt.main',
-    gallery: [
-      { src: A('Products/sound-proof-rubber-rolls/varient/rr_02.jpg'), altKey: 'products_soundProofRolls.alt.variant1' },
-      { src: A('Products/sound-proof-rubber-rolls/varient/rr_03.jpg'), altKey: 'products_soundProofRolls.alt.variant2' },
-      { src: A('Products/sound-proof-rubber-rolls/varient/rr_04.jpg'), altKey: 'products_soundProofRolls.alt.variant3' },
-    ],
-    details: [
-      // Note: this product's on-disk folder is "deatails" (typo). Preserved literally.
-      { image: A('Products/sound-proof-rubber-rolls/deatails/rolls_colors.jpg'),  titleKey: 'products.details.colors' },
-      { image: A('Products/sound-proof-rubber-rolls/deatails/rolls_blue.jpg'),   titleKey: 'products.details.waterproof' },
-      { image: A('Products/sound-proof-rubber-rolls/deatails/rolls_display.jpg'),titleKey: 'products.details.application' },
-      { image: A('Products/sound-proof-rubber-rolls/deatails/rolls_details.jpg'), titleKey: 'products.details.structure' },
-      { image: A('Products/sound-proof-rubber-rolls/deatails/rolls_install.jpg'), titleKey: 'products.details.install' },
-    ],
-    variants: [
-      { id: 'black',  nameKey: 'variants.colorBlack', swatch: '#1A1A1A' },
-      { id: 'blue',   nameKey: 'variants.colorBlue',  swatch: '#1677B8' },
-      { id: 'grey',   nameKey: 'variants.colorGrey',  swatch: '#7B8A9A' },
-    ],
-    specifications: [
-      { labelKey: 'specs.material',     valueKey: 'products_soundProofRolls.specs.material' },
-      { labelKey: 'specs.thickness',    valueKey: 'products_soundProofRolls.specs.thickness' },
-      { labelKey: 'specs.dimensions',   valueKey: 'products_soundProofRolls.specs.dimensions' },
-      { labelKey: 'specs.density',      valueKey: 'products_soundProofRolls.specs.density' },
-      { labelKey: 'specs.hardness',     valueKey: 'products_soundProofRolls.specs.hardness' },
-      { labelKey: 'specs.tensile',      valueKey: 'products_soundProofRolls.specs.tensile' },
-      { labelKey: 'specs.fireRating',   valueKey: 'products_soundProofRolls.specs.fireRating' },
-      { labelKey: 'specs.application',  valueKey: 'products_soundProofRolls.specs.application' },
-    ],
-    applicationIds: ['acoustic', 'gym', 'industrial'],
-    features: [
-      'products_soundProofRolls.features.0',
-      'products_soundProofRolls.features.1',
-      'products_soundProofRolls.features.2',
-      'products_soundProofRolls.features.3',
-      'products_soundProofRolls.features.4',
-    ],
-    relatedSlugs: ['gym-rubber-floor-mat', 'imitation-wood-grain-floor-tile'],
-    pdfUrl: null,
-  },
-
   {
     slug: 'starry-sky-rubber-floor-mat',
+    code: 'FY-SSM',
     category: 'gym-fitness',
     status: 'available',
-    nameKey: 'products_starrySky.name',
-    shortDescriptionKey: 'products_starrySky.shortDescription',
-    longDescriptionKey: 'products_starrySky.longDescription',
-    metaDescriptionKey: 'products_starrySky.metaDescription',
-    mainImage: A('Products/starry-sky-rubber-floor-mat/main.jpg'),
-    mainImageAltKey: 'products_starrySky.alt.main',
-    gallery: [
-      { src: A('Products/starry-sky-rubber-floor-mat/varients/crm_02.jpg'), altKey: 'products_starrySky.alt.variant1' },
-      { src: A('Products/starry-sky-rubber-floor-mat/varients/crm_03.jpg'), altKey: 'products_starrySky.alt.variant2' },
-      { src: A('Products/starry-sky-rubber-floor-mat/varients/crm_04.jpg'), altKey: 'products_starrySky.alt.variant3' },
-      { src: A('Products/starry-sky-rubber-floor-mat/varients/crm_05.jpg'), altKey: 'products_starrySky.alt.variant4' },
-      { src: A('Products/starry-sky-rubber-floor-mat/varients/crm_06.jpg'), altKey: 'products_starrySky.alt.variant5' },
-    ],
-    details: [],
+    i18n: 'products_starrySky',
     variants: [
-      { id: 'blue',   nameKey: 'variants.colorBlue',   swatch: '#1677B8' },
-      { id: 'grey',   nameKey: 'variants.colorGrey',   swatch: '#7B8A9A' },
-      { id: 'black',  nameKey: 'variants.colorBlack',  swatch: '#1A1A1A' },
-      { id: 'green',  nameKey: 'variants.colorGreen',  swatch: '#1F8A3B' },
-      { id: 'red',    nameKey: 'variants.colorRed',    swatch: '#D64545' },
-    ],
-    specifications: [
-      { labelKey: 'specs.material',     valueKey: 'products_starrySky.specs.material' },
-      { labelKey: 'specs.thickness',    valueKey: 'products_starrySky.specs.thickness' },
-      { labelKey: 'specs.dimensions',   valueKey: 'products_starrySky.specs.dimensions' },
-      { labelKey: 'specs.density',      valueKey: 'products_starrySky.specs.density' },
-      { labelKey: 'specs.hardness',     valueKey: 'products_starrySky.specs.hardness' },
-      { labelKey: 'specs.tensile',      valueKey: 'products_starrySky.specs.tensile' },
-      { labelKey: 'specs.fireRating',   valueKey: 'products_starrySky.specs.fireRating' },
-      { labelKey: 'specs.application',  valueKey: 'products_starrySky.specs.application' },
+      { id: 'blue', nameKey: 'variants.colorBlue', swatch: '#1677B8' },
+      { id: 'grey', nameKey: 'variants.colorGrey', swatch: '#7B8A9A' },
+      { id: 'black', nameKey: 'variants.colorBlack', swatch: '#1A1A1A' },
+      { id: 'green', nameKey: 'variants.colorGreen', swatch: '#1F8A3B' },
+      { id: 'red', nameKey: 'variants.colorRed', swatch: '#D64545' },
     ],
     applicationIds: ['gym'],
-    features: [
-      'products_starrySky.features.0',
-      'products_starrySky.features.1',
-      'products_starrySky.features.2',
-      'products_starrySky.features.3',
-      'products_starrySky.features.4',
-    ],
     relatedSlugs: ['gym-rubber-floor-mat', 'imitation-wood-grain-floor-tile'],
-    pdfUrl: null,
   },
-
   {
-    slug: 'artificial-turf-rubber-mat',
-    category: 'flooring-systems',
+    slug: 'puzzle-rubber-mat',
+    code: 'FY-PZM',
+    category: 'gym-fitness',
     status: 'available',
-    nameKey: 'products_artificialTurf.name',
-    shortDescriptionKey: 'products_artificialTurf.shortDescription',
-    longDescriptionKey: 'products_artificialTurf.longDescription',
-    metaDescriptionKey: 'products_artificialTurf.metaDescription',
-    mainImage: A('Products/artificial-turf-rubber-mat/main.png'),
-    mainImageAltKey: 'products_artificialTurf.alt.main',
-    gallery: [],
-    details: [],
+    i18n: 'products_puzzleMat',
     variants: [
       { id: 'black', nameKey: 'variants.colorBlack', swatch: '#1A1A1A' },
+      { id: 'blue', nameKey: 'variants.colorBlue', swatch: '#1677B8' },
+      { id: 'red', nameKey: 'variants.colorRed', swatch: '#D64545' },
+      { id: 'grey', nameKey: 'variants.colorGrey', swatch: '#7B8A9A' },
     ],
-    specifications: [
-      { labelKey: 'specs.material',     valueKey: 'products_artificialTurf.specs.material' },
-      { labelKey: 'specs.thickness',    valueKey: 'products_artificialTurf.specs.thickness' },
-      { labelKey: 'specs.dimensions',   valueKey: 'products_artificialTurf.specs.dimensions' },
-      { labelKey: 'specs.density',      valueKey: 'products_artificialTurf.specs.density' },
-      { labelKey: 'specs.hardness',     valueKey: 'products_artificialTurf.specs.hardness' },
-      { labelKey: 'specs.tensile',      valueKey: 'products_artificialTurf.specs.tensile' },
-      { labelKey: 'specs.fireRating',   valueKey: 'products_artificialTurf.specs.fireRating' },
-      { labelKey: 'specs.application',  valueKey: 'products_artificialTurf.specs.application' },
-    ],
-    applicationIds: ['landscaping', 'sports'],
-    features: [
-      'products_artificialTurf.features.0',
-      'products_artificialTurf.features.1',
-      'products_artificialTurf.features.2',
-      'products_artificialTurf.features.3',
-      'products_artificialTurf.features.4',
-    ],
-    relatedSlugs: ['epdm-rubber-granules', 'shooting-range-rubber-mat'],
-    pdfUrl: null,
+    applicationIds: ['gym'],
+    relatedSlugs: ['gym-foam-rubber-floor-mat', 'gym-rubber-floor-mat'],
   },
-
   {
-    slug: 'epdm-rubber-granules',
+    slug: 'sound-proof-rubber-rolls',
+    code: 'FY-SPR',
     category: 'flooring-systems',
     status: 'available',
-    nameKey: 'products_epdmGranules.name',
-    shortDescriptionKey: 'products_epdmGranules.shortDescription',
-    longDescriptionKey: 'products_epdmGranules.longDescription',
-    metaDescriptionKey: 'products_epdmGranules.metaDescription',
-    mainImage: A('Products/epdm-rubber-granules/main.png'),
-    mainImageAltKey: 'products_epdmGranules.alt.main',
-    gallery: [],
-    details: [],
+    i18n: 'products_soundProofRolls',
     variants: [
-      { id: 'red',    nameKey: 'variants.colorRed',    swatch: '#D64545' },
-      { id: 'green',  nameKey: 'variants.colorGreen',  swatch: '#1F8A3B' },
-      { id: 'blue',   nameKey: 'variants.colorBlue',   swatch: '#1677B8' },
-      { id: 'yellow', nameKey: 'variants.colorYellow', swatch: '#E8B500' },
-      { id: 'grey',   nameKey: 'variants.colorGrey',   swatch: '#7B8A9A' },
+      { id: 'black', nameKey: 'variants.colorBlack', swatch: '#1A1A1A' },
+      { id: 'blue', nameKey: 'variants.colorBlue', swatch: '#1677B8' },
+      { id: 'grey', nameKey: 'variants.colorGrey', swatch: '#7B8A9A' },
     ],
-    specifications: [
-      { labelKey: 'specs.material',     valueKey: 'products_epdmGranules.specs.material' },
-      { labelKey: 'specs.thickness',    valueKey: 'products_epdmGranules.specs.thickness' },
-      { labelKey: 'specs.dimensions',   valueKey: 'products_epdmGranules.specs.dimensions' },
-      { labelKey: 'specs.density',      valueKey: 'products_epdmGranules.specs.density' },
-      { labelKey: 'specs.hardness',     valueKey: 'products_epdmGranules.specs.hardness' },
-      { labelKey: 'specs.tensile',      valueKey: 'products_epdmGranules.specs.tensile' },
-      { labelKey: 'specs.fireRating',   valueKey: 'products_epdmGranules.specs.fireRating' },
-      { labelKey: 'specs.application',  valueKey: 'products_epdmGranules.specs.application' },
+    applicationIds: ['acoustic', 'gym', 'industrial'],
+    relatedSlugs: ['gym-rubber-floor-mat', 'imitation-wood-grain-floor-tile'],
+  },
+  {
+    slug: 'playground-rubber-floor-mat',
+    code: 'FY-PGM',
+    category: 'playground',
+    status: 'available',
+    i18n: 'products_playground',
+    variants: [
+      { id: 'red', nameKey: 'variants.colorRed', swatch: '#D64545' },
+      { id: 'green', nameKey: 'variants.colorGreen', swatch: '#1F8A3B' },
+      { id: 'blue', nameKey: 'variants.colorBlue', swatch: '#1677B8' },
+      { id: 'yellow', nameKey: 'variants.colorYellow', swatch: '#E8B500' },
+      { id: 'black', nameKey: 'variants.colorBlack', swatch: '#1A1A1A' },
+    ],
+    applicationIds: ['playground'],
+    relatedSlugs: ['epdm-rubber-granules', 'puzzle-rubber-mat'],
+  },
+  {
+    slug: 'shooting-range-rubber-mat',
+    code: 'FY-SRM',
+    category: 'sports',
+    status: 'available',
+    i18n: 'products_shootingRange',
+    variants: [{ id: 'black', nameKey: 'variants.colorBlack', swatch: '#1A1A1A' }],
+    applicationIds: ['sports', 'industrial'],
+    relatedSlugs: ['gym-rubber-floor-mat', 'artificial-turf-rubber-mat'],
+  },
+  {
+    slug: 'artificial-turf-rubber-mat',
+    code: 'FY-ATM',
+    category: 'flooring-systems',
+    status: 'available',
+    i18n: 'products_artificialTurf',
+    variants: [{ id: 'black', nameKey: 'variants.colorBlack', swatch: '#1A1A1A' }],
+    applicationIds: ['landscaping', 'sports'],
+    relatedSlugs: ['epdm-rubber-granules', 'shooting-range-rubber-mat'],
+  },
+  {
+    slug: 'epdm-rubber-granules',
+    code: 'FY-EPG',
+    category: 'flooring-systems',
+    status: 'available',
+    i18n: 'products_epdmGranules',
+    variants: [
+      { id: 'red', nameKey: 'variants.colorRed', swatch: '#D64545' },
+      { id: 'green', nameKey: 'variants.colorGreen', swatch: '#1F8A3B' },
+      { id: 'blue', nameKey: 'variants.colorBlue', swatch: '#1677B8' },
+      { id: 'yellow', nameKey: 'variants.colorYellow', swatch: '#E8B500' },
+      { id: 'grey', nameKey: 'variants.colorGrey', swatch: '#7B8A9A' },
     ],
     applicationIds: ['sports', 'playground', 'landscaping'],
-    features: [
-      'products_epdmGranules.features.0',
-      'products_epdmGranules.features.1',
-      'products_epdmGranules.features.2',
-      'products_epdmGranules.features.3',
-      'products_epdmGranules.features.4',
-    ],
     relatedSlugs: ['artificial-turf-rubber-mat', 'playground-rubber-floor-mat'],
-    pdfUrl: null,
   },
 ];
+
+/** The eight global spec rows every product declares, in display order. */
+const SPEC_ROWS = [
+  'material',
+  'thickness',
+  'dimensions',
+  'density',
+  'hardness',
+  'tensile',
+  'fireRating',
+  'application',
+];
+
+/** How many `features.N` keys each product block provides. */
+const FEATURE_COUNT = 5;
+
+/**
+ * Expand a definition into the shape components consume: translation keys
+ * derived from the `i18n` namespace, imagery resolved from disk.
+ */
+function hydrate(def) {
+  const ns = def.i18n;
+  const assets = productAssets(def.slug);
+
+  // Gallery = main image first, then every variant shot. When a product has no
+  // variant folder we fall back to its detail shots so the gallery still offers
+  // more than one view instead of rendering a lone image with dead thumbnails.
+  const galleryUrls = assets.variants.length ? assets.variants : assets.details;
+  const galleryFiles = assets.variants.length ? assets.variantFiles : assets.detailFiles;
+
+  const gallery = galleryUrls.map((src, i) => ({
+    src,
+    // Existing translation blocks define alt.variant1 … alt.variant5. Beyond
+    // that (or when a product has no variant alts) fall back to the main alt,
+    // which is always present — never to an empty string.
+    altKey: i < 5 ? `${ns}.alt.variant${i + 1}` : `${ns}.alt.main`,
+    file: galleryFiles[i],
+  }));
+
+  const details = assets.details.map((image, i) => ({
+    image,
+    titleKey: detailTitleKey(assets.detailFiles[i]) || `${ns}.name`,
+    file: assets.detailFiles[i],
+  }));
+
+  return {
+    slug: def.slug,
+    code: def.code,
+    category: def.category,
+    status: def.status,
+
+    nameKey: `${ns}.name`,
+    shortDescriptionKey: `${ns}.shortDescription`,
+    longDescriptionKey: `${ns}.longDescription`,
+    metaDescriptionKey: `${ns}.metaDescription`,
+
+    mainImage: assets.main,
+    mainImageAltKey: `${ns}.alt.main`,
+    gallery,
+    details,
+
+    variants: def.variants,
+    specifications: SPEC_ROWS.map((row) => ({
+      labelKey: `specs.${row}`,
+      valueKey: `${ns}.specs.${row}`,
+    })),
+    features: Array.from({ length: FEATURE_COUNT }, (_, i) => `${ns}.features.${i}`),
+
+    applicationIds: def.applicationIds,
+    relatedSlugs: def.relatedSlugs,
+    pdfUrl: null,
+  };
+}
+
+const products = definitions.map(hydrate);
 
 export default products;
 
@@ -476,15 +256,59 @@ export function getProductsByCategory(categoryId) {
   return products.filter((p) => p.category === categoryId);
 }
 
+/**
+ * Related products for a detail page. Falls back to same-category siblings and
+ * then to any other product, so the rail is never rendered with fewer items
+ * than the layout expects.
+ */
 export function getRelatedProducts(slug, max = 3) {
   const p = getProductBySlug(slug);
   if (!p) return [];
-  const related = (p.relatedSlugs || [])
-    .map((s) => getProductBySlug(s))
-    .filter(Boolean);
-  return related.slice(0, max);
+
+  const picked = [];
+  const seen = new Set([slug]);
+
+  const push = (candidate) => {
+    if (!candidate || seen.has(candidate.slug) || picked.length >= max) return;
+    seen.add(candidate.slug);
+    picked.push(candidate);
+  };
+
+  (p.relatedSlugs || []).forEach((s) => push(getProductBySlug(s)));
+  products.filter((c) => c.category === p.category).forEach(push);
+  products.forEach(push);
+
+  return picked.slice(0, max);
 }
 
 export function getProductSlugs() {
   return products.map((p) => p.slug);
+}
+
+/** Products with imagery, newest-relevant first. Used by home + related rails. */
+export function getFeaturedProducts(max = 6) {
+  return products.filter((p) => p.status === 'available' && p.mainImage).slice(0, max);
+}
+
+/**
+ * Full-text-ish search across localised name + description. The caller passes
+ * its own `t` so this stays language-agnostic and testable.
+ *
+ * @param {string} query
+ * @param {(key: string) => string} t
+ */
+export function searchProducts(query, t) {
+  const q = String(query || '').trim().toLowerCase();
+  if (!q) return products;
+  return products.filter((p) => {
+    const haystack = [
+      t(p.nameKey),
+      t(p.shortDescriptionKey),
+      p.code,
+      p.slug.replace(/-/g, ' '),
+    ]
+      .join(' ')
+      .toLowerCase();
+    return haystack.includes(q);
+  });
 }

@@ -46,6 +46,34 @@ const ar = {
     applications: 'التطبيقات',
     relatedProducts: 'منتجات ذات صلة',
     gallery: 'المعرض',
+    overview: 'نظرة عامة',
+    filters: 'التصفية',
+    apply: 'تطبيق',
+    clearAll: 'إزالة الكل',
+    results: 'النتائج',
+    sortBy: 'ترتيب حسب',
+    productCode: 'رمز المنتج',
+    keyFacts: 'معلومات أساسية',
+    technicalData: 'البيانات التقنية',
+    availability: 'التوفر',
+    viewAll: 'عرض كل المنتجات',
+    next: 'التالي',
+    previous: 'السابق',
+  },
+
+  /* نصوص مخصّصة لقارئات الشاشة. غير مرئية، لكنها المعلومة الوحيدة التي
+     يتلقاها بعض الزوار. */
+  a11y: {
+    primaryNav: 'التنقل الرئيسي',
+    mobileNav: 'الأقسام الرئيسية',
+    breadcrumb: 'مسار التنقل',
+    gallery: 'صور المنتج',
+    previousImage: 'الصورة السابقة',
+    nextImage: 'الصورة التالية',
+    imageCounter: 'الصورة {{current}} من {{total}}',
+    selectImage: 'إظهار الصورة {{index}}',
+    filterPanel: 'تصفية المنتجات',
+    capabilityStrip: 'قدرات التصنيع في لمحة',
   },
 
   nav: {

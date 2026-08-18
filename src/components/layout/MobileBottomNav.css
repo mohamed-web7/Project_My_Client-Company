@@ -1,134 +1,118 @@
 /* ============================================================================
-   Mobile Bottom Navigation — premium app-like
-   Strong iconography, hairline top border, brand-blue active state,
-   subtle top tick, generous touch targets, dark backplate.
+   MOBILE BOTTOM NAVIGATION
+   ============================================================================
+   App-grade, not a shrunken desktop menu.
+
+   - ≥48px touch targets (§49): 56px row + safe-area padding
+   - Active state = brand blue AND a top rule, never colour alone (§50)
+   - Direction-neutral: the grid and the centred rule are identical in RTL, so
+     no mirroring rules are needed at all
    ============================================================================ */
 
-.mobile-bottom-nav {
+.bottom-nav {
   display: none;
   position: fixed;
   inset-inline: 0;
-  bottom: 0;
+  inset-block-end: 0;
   z-index: var(--z-header);
-  background: rgba(255, 255, 255, 0.96);
+  background: rgba(255, 255, 255, 0.94);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
           backdrop-filter: saturate(180%) blur(20px);
-  border-block-start: 1px solid var(--c-hairline);
-  padding-bottom: env(safe-area-inset-bottom, 0);
+  border-block-start: 1px solid var(--c-border);
+  padding-block-end: env(safe-area-inset-bottom, 0px);
 }
 
 @media (max-width: 1023.98px) {
-  .mobile-bottom-nav { display: block; }
+  .bottom-nav { display: block; }
 }
 
-.mobile-bottom-nav__list {
+.bottom-nav__list {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  align-items: stretch;
-  height: var(--bottom-nav-h);
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 
-.mobile-bottom-nav__item {
-  display: flex;
-  min-width: 0;
-}
+.bottom-nav__item { display: flex; min-inline-size: 0; }
 
-.mobile-bottom-nav__link {
+.bottom-nav__link {
   position: relative;
   flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
-  padding: 8px 4px 6px;
+  gap: 5px;
+  min-inline-size: 0;
+  min-block-size: var(--bottom-nav-h);
+  padding: 9px 2px 8px;
   color: var(--c-text-3);
-  text-decoration: none;
-  min-height: var(--bottom-nav-h);
   transition: color var(--dur-fast) var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
 }
 
-.mobile-bottom-nav__link:active {
-  background: var(--c-brand-50);
-}
-
-.mobile-bottom-nav__icon {
+.bottom-nav__icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
-  color: currentColor;
-  transition: transform var(--dur-fast) var(--ease-out),
-              color var(--dur-fast) var(--ease-out);
+  block-size: 24px;
+  transition: transform var(--dur-fast) var(--ease-out);
 }
 
-.mobile-bottom-nav__link:active .mobile-bottom-nav__icon {
-  transform: scale(0.94);
-}
+.bottom-nav__link:active .bottom-nav__icon { transform: scale(0.92); }
 
-.mobile-bottom-nav__label {
+.bottom-nav__label {
+  max-inline-size: 100%;
   font-size: 10.5px;
   font-weight: 500;
-  letter-spacing: 0.02em;
-  line-height: 1;
-  white-space: nowrap;
-  max-width: 100%;
-  text-overflow: ellipsis;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  text-align: center;
   overflow: hidden;
-  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-/* Active state — brand-blue top tick + tinted label */
-.mobile-bottom-nav__link::before {
+/* Active: brand blue + a centred rule along the top edge. */
+.bottom-nav__link::before {
   content: '';
   position: absolute;
   inset-block-start: -1px;
   inset-inline-start: 50%;
-  width: 0;
-  height: 2px;
+  translate: -50% 0;
+  inline-size: 0;
+  block-size: 2px;
   background: var(--c-brand);
-  transform: translateX(-50%);
-  transition: width var(--dur-base) var(--ease-out);
+  transition: inline-size var(--dur-base) var(--ease-out);
 }
 
-.mobile-bottom-nav__link.is-active::before {
-  width: 26px;
+.bottom-nav__link.is-active { color: var(--c-brand); }
+.bottom-nav__link.is-active::before { inline-size: 26px; }
+.bottom-nav__link.is-active .bottom-nav__label { font-weight: 600; }
+
+.bottom-nav__link:focus-visible {
+  outline: none;
+  background: var(--c-brand-50);
+  color: var(--c-brand-700);
 }
 
-.mobile-bottom-nav__link.is-active {
-  color: var(--c-brand);
+/* ---------------------------------------------------------------------------
+   Arabic labels need a touch more room than the Latin ones.
+   --------------------------------------------------------------------------- */
+
+html[dir="rtl"] .bottom-nav__label {
+  font-size: 11px;
+  letter-spacing: 0;
 }
 
-.mobile-bottom-nav__link.is-active .mobile-bottom-nav__label {
-  color: var(--c-brand);
-  font-weight: 600;
-}
-
-.mobile-bottom-nav__link.is-active .mobile-bottom-nav__icon {
-  color: var(--c-brand);
-}
-
-/* RTL mirror — the active tick anchors to inline-end which is correct
-   for both LTR (visually right) and RTL (visually left). */
-[dir="rtl"] .mobile-bottom-nav__link::before {
-  inset-inline-start: 50%;
-  transform: translateX(-50%);
-}
-
-@media (max-width: 480px) {
-  .mobile-bottom-nav__link { padding-block: 6px; }
-}
+/* ---------------------------------------------------------------------------
+   Narrow phones. The label is allowed to shrink, the touch target is not.
+   --------------------------------------------------------------------------- */
 
 @media (max-width: 390px) {
-  .mobile-bottom-nav__label { font-size: 10px; }
-  .mobile-bottom-nav__icon { width: 26px; height: 26px; }
+  .bottom-nav__label { font-size: 10px; }
+  .bottom-nav__link { gap: 4px; }
 }
 
-@media (max-width: 320px) {
-  .mobile-bottom-nav__label { font-size: 9px; letter-spacing: -0.01em; }
-  .mobile-bottom-nav__link { padding-inline: 2px; }
+@media (max-width: 340px) {
+  .bottom-nav__label { font-size: 9.5px; letter-spacing: -0.01em; }
+  .bottom-nav__icon { block-size: 22px; }
 }
