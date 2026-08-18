@@ -1,34 +1,28 @@
+/**
+ * <ServiceSupportPage>
+ * Operational service journey:
+ *   1. Compact intro band.
+ *   2. Eight-stage journey — 4×2 grid on desktop, vertical on mobile, with
+ *      numbered chips and short, operational copy.
+ *   3. Three supporting capability tiles — sample support, lead-time
+ *      discipline, after-sales engineering.
+ *   4. Conversion band — same shape as the QC ribbon.
+ */
 import { useLanguage } from '../i18n/LanguageContext.jsx';
 import PageHero from '../components/layout/PageHero.jsx';
 import Container from '../components/layout/Container.jsx';
 import Section from '../components/layout/Section.jsx';
 import Button from '../components/ui/Button.jsx';
 import Reveal from '../components/ui/Reveal.jsx';
+import Icon from '../components/ui/Icon.jsx';
 import './ServiceSupportPage.css';
 
-/**
- * <ServiceSupportPage>
- * Editorial numbered journey — 8 vertical steps. The data file contains
- * 5 service sections; this page composes them with 3 inbound-project
- * phases (sample, lead-time, after-sales) drawn from translations.
- */
-const TRANSLATION_STEPS = [
-  'step1', 'step2', 'step3', 'step4', 'step5', 'step6', 'step7', 'step8',
-];
+const SUPPORT_ICONS = ['compass', 'sliders', 'package', 'clipboard', 'shield', 'box', 'truck', 'wrench'];
 
 export default function ServiceSupportPage() {
   const { t, tn } = useLanguage();
+  const steps = tn('service.journey.steps') || [];
   const sections = tn('service.sections') || [];
-
-  const composed = TRANSLATION_STEPS.map((key, i) => {
-    const item = sections[i];
-    const labelKey = `service.journey.${key}.label`;
-    const textKey = `service.journey.${key}.text`;
-    return {
-      label: t(labelKey) || (item && item.title) || '',
-      text: t(textKey) || (item && item.body) || '',
-    };
-  });
 
   return (
     <>
@@ -41,26 +35,38 @@ export default function ServiceSupportPage() {
         size="compact"
       />
 
-      <Section tone="light">
+      {/* Eight-stage operational journey */}
+      <Section tone="light" aria-labelledby="svc-journey-title">
         <Container>
-          <div className="svc">
-            <div className="svc__intro">
-              <span className="edn">04 — Project journey</span>
-              <h2 className="svc__title">{t('service.pageTitle')}</h2>
-              <p className="svc__lede">{t('service.pageLede')}</p>
-            </div>
+          <div className="svc-journey">
+            <header className="svc-journey__intro">
+              <Reveal>
+                <span className="edn">04 — {t('service.journey.eyebrow')}</span>
+                <h2 className="svc-journey__title" id="svc-journey-title">
+                  {t('service.journey.title')}
+                </h2>
+                <p className="svc-journey__lede">{t('service.journey.lede')}</p>
+              </Reveal>
+            </header>
 
-            <ol className="svc-journey">
-              {composed.map((step, i) => (
-                <Reveal key={i} as="li" className="svc-step">
-                  <div className="svc-step__num">
-                    <span className="svc-step__num-value">{String(i + 1).padStart(2, '0')}</span>
-                    <span className="svc-step__num-bar" aria-hidden="true" />
-                  </div>
-                  <div className="svc-step__body">
-                    <h3 className="svc-step__title">{step.label}</h3>
-                    <p className="svc-step__text">{step.text}</p>
-                  </div>
+            <ol className="svc-grid">
+              {steps.map((step, i) => (
+                <Reveal
+                  key={i}
+                  as="li"
+                  className="svc-step"
+                  delay={i * 40}
+                >
+                  <span className="svc-step__head">
+                    <Icon
+                      name={SUPPORT_ICONS[i % SUPPORT_ICONS.length]}
+                      size={18}
+                      className="svc-step__icon"
+                    />
+                    <span className="svc-step__num">{String(i + 1).padStart(2, '0')}</span>
+                  </span>
+                  <h3 className="svc-step__title">{step.label}</h3>
+                  <p className="svc-step__text">{step.text}</p>
                 </Reveal>
               ))}
             </ol>
@@ -68,10 +74,35 @@ export default function ServiceSupportPage() {
         </Container>
       </Section>
 
+      {/* Three supporting capability tiles — pulled from sections */}
+      <Section tone="surface" aria-labelledby="svc-support-title">
+        <Container>
+          <header className="svc-support__intro">
+            <Reveal>
+              <span className="edn">— {t('sections.service')}</span>
+              <h2 className="svc-support__title" id="svc-support-title">
+                {t('service.pageTitle')}
+              </h2>
+            </Reveal>
+          </header>
+
+          <ul className="svc-support__grid">
+            {sections.map((s, i) => (
+              <Reveal key={i} as="li" className="svc-tile" delay={i * 50}>
+                <span className="svc-tile__num">{String(i + 1).padStart(2, '0')}</span>
+                <h3 className="svc-tile__title">{s.title}</h3>
+                <p className="svc-tile__body">{s.body}</p>
+              </Reveal>
+            ))}
+          </ul>
+        </Container>
+      </Section>
+
+      {/* Conversion band */}
       <Section tone="default" className="svc-conversion">
         <Container>
           <div className="svc-conversion__inner">
-            <span className="edn">— End / Next</span>
+            <span className="edn">— {t('sections.service')}</span>
             <h2>{t('home.cta.title')}</h2>
             <p>{t('home.cta.body')}</p>
             <div className="svc-conversion__actions">

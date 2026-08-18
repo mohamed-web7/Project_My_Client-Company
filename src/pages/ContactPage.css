@@ -1,3 +1,9 @@
+/* ============================================================================
+   ContactPage — premium procurement surface
+   Layout: 0.85fr sticky sidebar (info + steps) / 1.15fr form on desktop.
+   Single column on tablet. Form sits in a soft card on light surface.
+   ============================================================================ */
+
 .contact-page__layout {
   padding-block: var(--sp-7) var(--sp-9);
 }
@@ -13,23 +19,33 @@
   .contact-layout { grid-template-columns: 1fr; gap: var(--sp-6); }
 }
 
+/* ----------------------------------------------------------- Sidebar ----- */
+
 .contact-info {
   display: flex;
   flex-direction: column;
-  gap: var(--sp-4);
-  padding-block: var(--sp-3);
+  gap: var(--sp-5);
   position: sticky;
-  top: calc(var(--header-h-shrink, 64px) + var(--sp-3));
+  inset-block-start: calc(var(--header-h-shrink, 64px) + var(--sp-3));
 }
 
 @media (max-width: 1023.98px) {
   .contact-info { position: static; }
 }
 
+.contact-info__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding-block-end: var(--sp-5);
+  border-block-end: 1px solid var(--c-hairline);
+}
+
 .contact-info__heading {
-  font-size: clamp(1.5rem, 1.25rem + 0.6vw, 1.875rem);
+  font-size: clamp(1.625rem, 1.35rem + 0.9vw, 2.125rem);
   font-weight: 700;
   letter-spacing: var(--tr-tight);
+  line-height: 1.08;
   margin: 0;
   color: var(--c-text);
   text-wrap: balance;
@@ -45,11 +61,10 @@
 
 .contact-info__list {
   list-style: none;
-  margin: var(--sp-3) 0 0;
+  margin: 0;
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--sp-4);
 }
 
 .contact-info__row {
@@ -57,7 +72,7 @@
   grid-template-columns: 24px 1fr;
   gap: var(--sp-3);
   align-items: flex-start;
-  padding-block: var(--sp-3);
+  padding-block: var(--sp-4);
   border-block-start: 1px solid var(--c-hairline);
 }
 
@@ -65,8 +80,10 @@
 
 .contact-info__icon {
   color: var(--c-brand);
-  margin-top: 2px;
+  margin-block-start: 2px;
 }
+
+.contact-info__cell { min-width: 0; }
 
 .contact-info__label {
   font-size: var(--fs-micro);
@@ -74,29 +91,105 @@
   letter-spacing: var(--tr-mono);
   text-transform: uppercase;
   color: var(--c-text-3);
-  margin-bottom: 4px;
+  margin-block-end: 6px;
 }
 
 .contact-info__value {
   font-size: var(--fs-body);
   color: var(--c-text);
   display: block;
-  text-decoration: none;
   line-height: var(--lh-snug);
 }
 
-a.contact-info__value:hover { color: var(--c-brand); border-bottom: 1px solid var(--c-brand); }
+.contact-info__value--link {
+  text-decoration: none;
+  border-block-end: 1px solid transparent;
+  transition: color var(--dur-fast) var(--ease-out),
+              border-color var(--dur-fast) var(--ease-out);
+}
+
+a.contact-info__value--link:hover {
+  color: var(--c-brand);
+  border-block-end-color: var(--c-brand);
+}
 
 .contact-info__line { display: block; }
+
+/* --------------------------------------------------- Response steps ----- */
+
+.contact-info__note {
+  display: flex;
+  gap: var(--sp-3);
+  align-items: flex-start;
+  padding: var(--sp-4);
+  border: 1px solid var(--c-hairline-strong);
+  border-radius: var(--radius-card);
+  background: var(--c-surface-2, #f7f9fb);
+}
+
+.contact-info__note-icon {
+  color: var(--c-brand);
+  margin-block-start: 2px;
+  flex: 0 0 auto;
+}
+
+.contact-info__note-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+
+.contact-info__note-title {
+  font-size: var(--fs-h5);
+  font-weight: 700;
+  letter-spacing: var(--tr-tight);
+  color: var(--c-text);
+  margin: 0;
+}
+
+.contact-info__steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.contact-info__step {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  gap: var(--sp-2);
+  align-items: baseline;
+}
+
+.contact-info__step-num {
+  font-size: var(--fs-micro);
+  font-weight: 700;
+  letter-spacing: var(--tr-mono);
+  color: var(--c-brand);
+  font-variant-numeric: tabular-nums;
+}
+
+.contact-info__step-text {
+  color: var(--c-text-2);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-loose);
+}
+
+/* ----------------------------------------------------------- Form ----- */
 
 .contact-form-wrap {
   display: flex;
   flex-direction: column;
-  gap: var(--sp-3);
-  padding: var(--sp-6);
+  gap: var(--sp-4);
+  padding: clamp(24px, 3vw, 40px);
   background: var(--c-surface);
   border: 1px solid var(--c-hairline);
   border-radius: var(--radius-img);
+  box-shadow: var(--shadow-2, 0 1px 2px rgba(7, 21, 34, 0.04),
+                            0 4px 14px rgba(7, 21, 34, 0.04));
 }
 
 @media (max-width: 599.98px) {

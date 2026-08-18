@@ -159,6 +159,7 @@ export default function ProductDetailPage() {
               <span className="edn">05 — {t('common.requestQuote')}</span>
               <h2 className="pd-block__title">{t('products.requestQuoteFor')}</h2>
             </div>
+            <p className="pd-quote__lede">{t('products.detail.quoteLede')}</p>
             <QuoteForm defaultProductSlug={product.slug} variant="standard" />
           </div>
 

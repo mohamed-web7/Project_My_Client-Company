@@ -27,7 +27,7 @@ export default function Footer() {
           <div className="site-footer__cols">
             <div className="site-footer__brand">
               <div className="site-footer__brand-row">
-                <img src={site.logoPath} alt="" width="36" height="36" loading="lazy" className="site-footer__logo" />
+                <img src={site.logo} alt="" width="36" height="36" loading="lazy" decoding="async" className="site-footer__logo" />
                 <span className="site-footer__brand-name">{site.name}</span>
               </div>
               <p className="site-footer__tagline">{t('footer.tagline')}</p>

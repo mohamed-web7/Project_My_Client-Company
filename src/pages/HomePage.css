@@ -138,12 +138,14 @@ html[dir="rtl"] .hm-manufacturing__caption-label {
   padding-block: var(--section-y);
 }
 
+/* Section breathing room — slightly tighter block padding so the lead card +
+   rest grid reads as one composition, not a hero of its own. */
 .hm-library__head {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   align-items: end;
   gap: var(--sp-6) var(--sp-8);
-  margin-block-end: clamp(32px, 3.5vw, 56px);
+  margin-block-end: clamp(28px, 3vw, 48px);
 }
 
 .hm-library__head h2 { margin-block-start: var(--sp-3); }
@@ -568,8 +570,16 @@ html[dir="rtl"] .hm-tile:hover .hm-tile__cta svg { transform: scaleX(-1) transla
 .hm-conversion__inner {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) auto;
-  align-items: end;
+  align-items: center;
   gap: clamp(28px, 4vw, 72px);
+}
+
+/* Conversion actions get a hairline frame so the pair reads as a coordinated
+   pair rather than two floating buttons. */
+.hm-conversion__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
 }
 
 .hm-conversion__copy {

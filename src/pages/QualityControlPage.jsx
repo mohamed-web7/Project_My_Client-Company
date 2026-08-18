@@ -41,7 +41,7 @@ export default function QualityControlPage() {
         </div>
         <Container className="qc-opening__inner">
           <div className="qc-opening__copy">
-            <span className="edn edn--orange">05 — Process</span>
+            <span className="edn">05 — Process</span>
             <h2 className="qc-opening__title">{t('quality.process.title')}</h2>
             <p className="qc-opening__lede">{t('quality.process.body')}</p>
           </div>

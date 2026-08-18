@@ -1,11 +1,12 @@
-/* Dark technical opening */
+/* Dark technical opening — kept compact to move the eye down to the
+   process stepper quickly (§39). */
 .qc-opening {
   position: relative;
   isolation: isolate;
   background: #04101a;
   color: #fff;
   overflow: hidden;
-  min-block-size: 520px;
+  min-block-size: 380px;
   display: flex;
   align-items: end;
 }
@@ -26,27 +27,27 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(7,21,34,0.65) 0%, rgba(7,21,34,0.92) 100%);
+  background: linear-gradient(180deg, rgba(7,21,34,0.55) 0%, rgba(7,21,34,0.90) 100%);
   z-index: -1;
 }
 
 .qc-opening__inner {
   display: grid;
-  padding-block: var(--sp-12) var(--sp-9);
+  padding-block: var(--sp-9) var(--sp-7);
   width: 100%;
 }
 
 .qc-opening__copy {
   display: flex;
   flex-direction: column;
-  gap: var(--sp-4);
+  gap: var(--sp-3);
   max-inline-size: 720px;
 }
 
 .qc-opening__title {
-  font-size: clamp(2.25rem, 1.5rem + 2vw, 3.5rem);
+  font-size: clamp(1.875rem, 1.4rem + 1.6vw, 2.875rem);
   font-weight: 700;
-  line-height: 1.04;
+  line-height: 1.06;
   letter-spacing: var(--tr-tight);
   color: #fff;
   margin: 0;

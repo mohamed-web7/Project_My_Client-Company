@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
 
 import { useLanguage } from '../../i18n/LanguageContext.jsx';
+import categoryLabels from '../../data/categoryLabels.js';
 import './ProductFilterSheet.css';
 
 /**
@@ -129,7 +130,7 @@ export default function ProductFilterSheet({
                     className={`filter-sheet__item ${activeCategory === c.id ? 'is-active' : ''}`}
                     onClick={() => setCategory(c.id)}
                   >
-                    {t(c.labelKey)}
+                    {t(categoryLabels[c.id] || c.labelKey)}
                   </button>
                 </li>
               ))}

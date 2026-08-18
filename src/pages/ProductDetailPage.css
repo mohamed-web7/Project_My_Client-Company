@@ -1,5 +1,5 @@
 .product-detail-page {
-  padding-block: var(--sp-7) var(--sp-9);
+  padding-block: var(--sp-6) var(--sp-9);
 }
 
 .pd-back {
@@ -10,7 +10,7 @@
   font-weight: 600;
   color: var(--c-text-2);
   text-decoration: none;
-  margin-bottom: var(--sp-5);
+  margin-bottom: var(--sp-4);
   border-bottom: 1px solid transparent;
   padding-block-end: 4px;
   transition: color var(--dur-fast) var(--ease-out),
@@ -23,9 +23,9 @@
   display: flex;
   flex-direction: column;
   gap: var(--sp-3);
-  padding-block: var(--sp-3) var(--sp-7);
+  padding-block: var(--sp-2) var(--sp-6);
   border-block-end: 1px solid var(--c-hairline);
-  margin-bottom: var(--sp-7);
+  margin-bottom: var(--sp-6);
 }
 
 .pd-summary__meta {
@@ -292,9 +292,50 @@
 }
 
 .pd-quote {
-  background: linear-gradient(180deg, #f3f7fb 0%, var(--c-bg) 100%);
-  border: 0;
-  border-radius: var(--radius-img);
-  padding: var(--sp-7);
-  margin-block-start: var(--sp-7);
+  /* Premium B2B procurement enquiry surface — softly layered so the
+     form reads as a procured service, not a generic HTML form (§28). */
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(160deg, var(--c-navy) 0%, var(--c-navy-2) 100%);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius-card);
+  padding: clamp(32px, 4vw, 56px);
+  margin-block-start: var(--sp-8);
+  box-shadow: var(--shadow-3);
+  overflow: hidden;
 }
+
+.pd-quote::before {
+  content: '';
+  position: absolute;
+  inset-block-start: -60%;
+  inset-inline-end: -10%;
+  inline-size: 60%;
+  block-size: 200%;
+  background: radial-gradient(circle, rgba(22, 119, 184, 0.22), transparent 65%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.pd-quote .pd-block__head .edn { color: rgba(255, 255, 255, 0.55); }
+.pd-quote .pd-block__title { color: #fff; }
+.pd-quote__lede {
+  color: rgba(255, 255, 255, 0.74);
+  font-size: var(--fs-body-lg);
+  line-height: var(--lh-loose);
+  margin: 0 0 var(--sp-5);
+  max-inline-size: 56ch;
+}
+
+.pd-quote .quote-form {
+  background: var(--c-surface);
+  color: var(--c-text);
+  padding: clamp(24px, 3vw, 40px);
+  border-radius: var(--radius-card);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: var(--shadow-3);
+}
+
+/* On dark navy, give the form a contrasting surface so inputs and
+   the consent block read clearly. The form surface itself stays light. */

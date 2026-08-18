@@ -12,6 +12,17 @@ const ICONS = {
   chevron: (
     <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
   ),
+  /* Genuine left- and right-pointing chevrons for paired nav arrows.
+     Per the rtl.css rule, direction-carrying glyphs are tagged .icon-dir
+     so a single arrow rendered in an RTL layout mirrors on its own. The
+     gallery's "previous" and "next" each use the glyph whose geometry
+     matches their semantic direction in LTR, and the dir flag handles RTL. */
+  'chevron-left': (
+    <path d="M14 6l-6 6 6 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+  ),
+  'chevron-right': (
+    <path d="M10 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+  ),
   'chevron-down': (
     <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
   ),
@@ -173,6 +184,51 @@ const ICONS = {
       <path d="M3.5 20.5a9 9 0 1117 0z" />
       <path d="M12 16l4.5-5.5" />
       <circle cx="12" cy="16" r="1.5" fill="currentColor" stroke="none" />
+    </g>
+  ),
+  /* Clock — response window / after-sales timing. */
+  clock: (
+    <g fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3.5 2" />
+    </g>
+  ),
+  /* Compass — specification direction. */
+  compass: (
+    <g fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M15.5 8.5l-1.6 5-5 1.6 1.6-5z" />
+    </g>
+  ),
+  /* Sliders — fine-tuning parameters (customization, lead time). */
+  sliders: (
+    <g fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h9M17 18h3" />
+      <circle cx="16" cy="6" r="2" />
+      <circle cx="10" cy="12" r="2" />
+      <circle cx="15" cy="18" r="2" />
+    </g>
+  ),
+  /* Package — sample / shipment. */
+  package: (
+    <g fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M3 7l9-4 9 4-9 4z" />
+      <path d="M3 7v10l9 4 9-4V7M12 11v10" />
+    </g>
+  ),
+  /* Clipboard — production planning. */
+  clipboard: (
+    <g fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M9 3h6v3H9z" />
+      <path d="M6 5h12v15H6z" />
+      <path d="M9 10h6M9 14h6M9 18h4" />
+    </g>
+  ),
+  /* Box — packing. */
+  box: (
+    <g fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M3 7l9-4 9 4v10l-9 4-9-4z" />
+      <path d="M3 7l9 4 9-4M12 11v10" />
     </g>
   ),
 };

@@ -60,17 +60,17 @@ export default function ProductGallery({ mainImage, mainImageAlt, gallery = [], 
               type="button"
               className="product-gallery__nav product-gallery__nav--prev"
               onClick={prev}
-              aria-label="Previous image"
+              aria-label={t('a11y.previousImage')}
             >
-              <Icon name="chevron" size={22} className="icon-chevron icon-flip-on-rtl" />
+              <Icon name="chevron-left" size={22} className="icon-dir" />
             </button>
             <button
               type="button"
               className="product-gallery__nav product-gallery__nav--next"
               onClick={next}
-              aria-label="Next image"
+              aria-label={t('a11y.nextImage')}
             >
-              <Icon name="chevron" size={22} className="icon-chevron" />
+              <Icon name="chevron-right" size={22} className="icon-dir" />
             </button>
           </>
         )}
