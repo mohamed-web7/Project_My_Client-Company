@@ -28,7 +28,7 @@ import './ManufacturingCredibility.css';
 
 export default function ManufacturingCredibility({ pillars }) {
   const { t } = useLanguage();
-  const image = t('home.credibility.imageSrc') || 'assets/images/ai/factory-floor-installation.png';
+  const image = t('home.credibility.imageSrc') || 'assets/images/ai/factory-floor-installation.webp';
   const captionTitle = t('home.credibility.captionTitle');
   const captionBody = t('home.credibility.captionBody');
 

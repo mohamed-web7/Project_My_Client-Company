@@ -38,20 +38,20 @@ import originEntrance from '../../assets/images/Origin/company-entrance.webp';
 import originInterior from '../../assets/images/Origin/company-interior.webp';
 import originGymShowroom from '../../assets/images/Origin/gym-showroom.webp';
 import originLab from '../../assets/images/Origin/origin-quality-control-lab.webp';
-import originPlayground from '../../assets/images/Origin/playground-rubber-mat.png';
+import originPlayground from '../../assets/images/Origin/playground-rubber-mat.webp';
 import originInstallation from '../../assets/images/Origin/rubber-mat-installation.webp';
 
-import aiFacility from '../../assets/images/ai/company-facility-exterior.png';
-import aiFactoryFloor from '../../assets/images/ai/factory-floor-installation.png';
-import aiHero from '../../assets/images/ai/hero-factory-production.png';
-import aiGymFloor from '../../assets/images/ai/industrial-gym-floor.png';
-import aiConsultation from '../../assets/images/ai/product-consultation.png';
-import aiTesting from '../../assets/images/ai/product-testing.png';
-import aiProductionLine from '../../assets/images/ai/production-line-mats.png';
+import aiFacility from '../../assets/images/ai/company-facility-exterior.webp';
+import aiFactoryFloor from '../../assets/images/ai/factory-floor-installation.webp';
+import aiHero from '../../assets/images/ai/hero-factory-production.webp';
+import aiGymFloor from '../../assets/images/ai/industrial-gym-floor.webp';
+import aiConsultation from '../../assets/images/ai/product-consultation.webp';
+import aiTesting from '../../assets/images/ai/product-testing.webp';
+import aiProductionLine from '../../assets/images/ai/production-line-mats.webp';
 import aiLab from '../../assets/images/ai/quality-control-lab.webp';
-import aiRubberCloseup from '../../assets/images/ai/rubber-mat-closeup.png';
-import aiRubberRolls from '../../assets/images/ai/rubber-rolls-production.png';
-import aiWarehouse from '../../assets/images/ai/warehouse-rubber-products.png';
+import aiRubberCloseup from '../../assets/images/ai/rubber-mat-closeup.webp';
+import aiRubberRolls from '../../assets/images/ai/rubber-rolls-production.webp';
+import aiWarehouse from '../../assets/images/ai/warehouse-rubber-products.webp';
 
 /** Brand mark, owned by the company. Never substitute a generated logo. */
 export const logo = companyLogo;

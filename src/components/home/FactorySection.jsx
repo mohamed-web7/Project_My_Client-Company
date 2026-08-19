@@ -17,9 +17,9 @@ import './FactorySection.css';
 
 export default function FactorySection({ imageSrc, imageAlt = '' }) {
   const { t } = useLanguage();
-  const cellA = t('home.factory.cellA') || 'assets/images/ai/rubber-rolls-production.png';
+  const cellA = t('home.factory.cellA') || 'assets/images/ai/rubber-rolls-production.webp';
   const _cellB = t('home.factory.cellB'); // reserved for future cell
-  const cellC = t('home.factory.cellC') || 'assets/images/ai/company-facility-exterior.png';
+  const cellC = t('home.factory.cellC') || 'assets/images/ai/company-facility-exterior.webp';
 
   return (
     <Section tone="surface" aria-labelledby="factory-heading">

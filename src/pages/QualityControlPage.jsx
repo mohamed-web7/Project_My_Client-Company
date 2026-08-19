@@ -14,8 +14,8 @@ import Reveal from '../components/ui/Reveal.jsx';
 import Button from '../components/ui/Button.jsx';
 import Icon from '../components/ui/Icon.jsx';
 import labImage from '../../assets/images/Origin/origin-quality-control-lab.webp';
-import productTesting from '../../assets/images/ai/product-testing.png';
-import production from '../../assets/images/ai/production-line-mats.png';
+import productTesting from '../../assets/images/ai/product-testing.webp';
+import production from '../../assets/images/ai/production-line-mats.webp';
 import './QualityControlPage.css';
 
 export default function QualityControlPage() {

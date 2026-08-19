@@ -16,11 +16,11 @@ import './ApplicationsStrip.css';
  */
 const APP_IMAGE = {
   gym: 'assets/images/Origin/gym-showroom.webp',
-  playground: 'assets/images/Origin/playground-rubber-mat.png',
-  sports: 'assets/images/ai/industrial-gym-floor.png',
-  industrial: 'assets/images/ai/warehouse-rubber-products.png',
-  acoustic: 'assets/images/ai/production-line-mats.png',
-  landscaping: 'assets/images/ai/rubber-rolls-production.png',
+  playground: 'assets/images/Origin/playground-rubber-mat.webp',
+  sports: 'assets/images/ai/industrial-gym-floor.webp',
+  industrial: 'assets/images/ai/warehouse-rubber-products.webp',
+  acoustic: 'assets/images/ai/production-line-mats.webp',
+  landscaping: 'assets/images/ai/rubber-rolls-production.webp',
 };
 
 export default function ApplicationsStrip({ applications }) {
