@@ -62,7 +62,7 @@ export default function ProductGallery({ mainImage, mainImageAlt, gallery = [], 
               onClick={prev}
               aria-label={t('a11y.previousImage')}
             >
-              <Icon name="chevron-left" size={22} className="icon-dir" />
+              <Icon name="chevron-left" size={22} />
             </button>
             <button
               type="button"
@@ -70,7 +70,7 @@ export default function ProductGallery({ mainImage, mainImageAlt, gallery = [], 
               onClick={next}
               aria-label={t('a11y.nextImage')}
             >
-              <Icon name="chevron-right" size={22} className="icon-dir" />
+              <Icon name="chevron-right" size={22} />
             </button>
           </>
         )}

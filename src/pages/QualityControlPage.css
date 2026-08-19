@@ -9,6 +9,7 @@
   min-block-size: 380px;
   display: flex;
   align-items: end;
+  inline-size: 100%;
 }
 
 .qc-opening__media {
@@ -18,8 +19,8 @@
 }
 
 .qc-opening__media img {
-  width: 100%;
-  height: 100%;
+  inline-size: 100%;
+  block-size: 100%;
   object-fit: cover;
 }
 
@@ -34,7 +35,7 @@
 .qc-opening__inner {
   display: grid;
   padding-block: var(--sp-9) var(--sp-7);
-  width: 100%;
+  inline-size: 100%;
 }
 
 .qc-opening__copy {
@@ -62,6 +63,16 @@
   max-inline-size: 60ch;
 }
 
+@media (max-width: 767.98px) {
+  .qc-opening__inner {
+    text-align: center;
+  }
+  .qc-opening__copy {
+    align-items: center;
+    margin-inline: auto;
+  }
+}
+
 /* Process stepper */
 .qc-stages {
   list-style: none;
@@ -70,6 +81,7 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   border-block: 1px solid var(--c-hairline);
+  inline-size: 100%;
 }
 
 @media (max-width: 1023.98px) {
@@ -96,7 +108,11 @@
 }
 
 @media (max-width: 599.98px) {
-  .qc-stage { border-inline-end: 0; }
+  .qc-stage {
+    border-inline-end: 0;
+    align-items: center;
+    text-align: center;
+  }
   .qc-stage:last-child { border-block-end: 0; }
 }
 
@@ -111,9 +127,13 @@
 }
 
 .qc-stage__bar {
-  width: 32px;
-  height: 2px;
+  inline-size: 32px;
+  block-size: 2px;
   background: var(--c-orange);
+}
+
+@media (max-width: 599.98px) {
+  .qc-stage__bar { margin-inline: auto; }
 }
 
 .qc-stage__title {
@@ -137,6 +157,7 @@
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
   gap: var(--sp-8);
   align-items: start;
+  inline-size: 100%;
 }
 
 @media (max-width: 1023.98px) {
@@ -150,11 +171,12 @@
   overflow: hidden;
   background: var(--c-navy-2);
   aspect-ratio: 4 / 5;
+  inline-size: 100%;
 }
 
 .qc-lab__media img {
-  width: 100%;
-  height: 100%;
+  inline-size: 100%;
+  block-size: 100%;
   object-fit: cover;
 }
 
@@ -208,6 +230,17 @@
   margin: 0 0 var(--sp-3);
 }
 
+@media (max-width: 767.98px) {
+  .qc-lab__body {
+    align-items: center;
+    text-align: center;
+  }
+  .qc-lab__lede,
+  .qc-lab__footnote {
+    margin-inline: auto;
+  }
+}
+
 /* Tests typology */
 .qc-tests {
   list-style: none;
@@ -216,6 +249,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   border-block: 1px solid var(--c-hairline);
+  inline-size: 100%;
 }
 
 @media (max-width: 599.98px) {
@@ -224,7 +258,7 @@
 
 .qc-test {
   display: grid;
-  grid-template-columns: 56px 1fr;
+  grid-template-columns: 48px 1fr;
   gap: var(--sp-3);
   align-items: baseline;
   padding: var(--sp-4) var(--sp-3);
@@ -272,6 +306,7 @@
   overflow: hidden;
   background: var(--c-surface);
   border: 1px solid var(--c-hairline);
+  inline-size: 100%;
 }
 
 @media (max-width: 1023.98px) {
@@ -279,8 +314,8 @@
 }
 
 .qc-ribbon img {
-  width: 100%;
-  height: 100%;
+  inline-size: 100%;
+  block-size: 100%;
   min-block-size: 280px;
   max-block-size: 420px;
   object-fit: cover;
@@ -307,4 +342,11 @@
   font-size: var(--fs-body);
   line-height: var(--lh-loose);
   margin: 0;
+}
+
+@media (max-width: 767.98px) {
+  .qc-ribbon__copy {
+    align-items: center;
+    text-align: center;
+  }
 }

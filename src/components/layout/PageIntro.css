@@ -258,12 +258,38 @@ html[dir="rtl"] .page-intro__meta dt {
 }
 
 @media (max-width: 767.98px) {
+  .page-intro__inner {
+    text-align: center;
+  }
+  .page-intro__copy {
+    align-items: center;
+    text-align: center;
+    margin-inline: auto;
+  }
+  .page-intro__lede {
+    margin-inline: auto;
+  }
+  .page-intro__actions {
+    justify-content: center;
+    inline-size: 100%;
+  }
+  .page-intro__actions > * {
+    inline-size: 100%;
+  }
+  .page-intro__meta {
+    justify-content: center;
+  }
   .page-intro--compact .page-intro__inner,
   .page-intro--technical .page-intro__inner {
     grid-template-columns: minmax(0, 1fr);
-    align-items: start;
+    align-items: center;
+    text-align: center;
   }
-  .page-intro__aside { inline-size: 100%; }
+  .page-intro__aside {
+    inline-size: 100%;
+    display: flex;
+    justify-content: center;
+  }
 }
 
 @media (max-width: 600px) {
@@ -279,3 +305,4 @@ html[dir="rtl"] .page-intro__meta dt {
 @media (max-width: 390px) {
   .page-intro__meta { grid-template-columns: minmax(0, 1fr); }
 }
+

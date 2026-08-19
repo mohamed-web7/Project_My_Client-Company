@@ -21,14 +21,6 @@ export default function AboutPage() {
 
   return (
     <>
-      <PageHero
-        eyebrow={t('about.hero.eyebrow')}
-        title={t('about.hero.title')}
-        lede={t('about.hero.lede')}
-        sequence="01"
-        tone="minimal"
-        size="compact"
-      />
 
       <Section className="about-introduction" tone="surface">
         <Container>

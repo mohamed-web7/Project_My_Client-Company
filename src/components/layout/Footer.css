@@ -161,6 +161,11 @@
 .site-footer__legal-list a:hover { color: #fff; }
 
 @media (max-width: 1023.98px) {
+  .site-footer {
+    padding-block-end: calc(
+      var(--bottom-nav-h, 62px) + env(safe-area-inset-bottom, 0px) + var(--sp-4)
+    );
+  }
   .site-footer__statement { grid-template-columns: 1fr; gap: var(--sp-5); align-items: start; }
   .site-footer__cols { grid-template-columns: 1fr 1fr; }
   .site-footer__brand { grid-column: 1 / -1; }
@@ -168,4 +173,7 @@
 
 @media (max-width: 599.98px) {
   .site-footer__cols { grid-template-columns: 1fr; }
+  .site-footer__statement-text { font-size: clamp(1.625rem, 1.2rem + 2vw, 2.25rem); }
+  .site-footer__top { padding-block: var(--sp-8); }
 }
+

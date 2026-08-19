@@ -1,5 +1,7 @@
 .product-detail-page {
-  padding-block: var(--sp-6) var(--sp-9);
+  padding-block: var(--sp-5) var(--sp-9);
+  inline-size: 100%;
+  min-inline-size: 0;
 }
 
 .pd-back {
@@ -23,9 +25,11 @@
   display: flex;
   flex-direction: column;
   gap: var(--sp-3);
-  padding-block: var(--sp-2) var(--sp-6);
+  padding-block: var(--sp-2) var(--sp-5);
   border-block-end: 1px solid var(--c-hairline);
   margin-bottom: var(--sp-6);
+  inline-size: 100%;
+  min-inline-size: 0;
 }
 
 .pd-summary__meta {
@@ -49,9 +53,9 @@
 }
 
 .pd-summary__title {
-  font-size: clamp(2rem, 1.5rem + 2vw, 3.25rem);
+  font-size: clamp(1.875rem, 1.4rem + 1.8vw, 3rem);
   font-weight: 700;
-  line-height: 1.06;
+  line-height: 1.1;
   letter-spacing: var(--tr-tight);
   color: var(--c-text);
   margin: 0;
@@ -66,6 +70,16 @@
   max-inline-size: 64ch;
 }
 
+@media (max-width: 767.98px) {
+  .pd-summary {
+    align-items: center;
+    text-align: center;
+    margin-inline: auto;
+  }
+  .pd-summary__meta { justify-content: center; }
+  .pd-summary__lede { max-inline-size: 100%; }
+}
+
 /* Layout: large media left, dossier right */
 .pd-layout {
   display: grid;
@@ -73,13 +87,15 @@
   gap: var(--sp-7);
   align-items: start;
   margin-bottom: var(--sp-9);
+  inline-size: 100%;
+  min-inline-size: 0;
 }
 
 @media (max-width: 1023.98px) {
-  .pd-layout { grid-template-columns: 1fr; }
+  .pd-layout { grid-template-columns: 1fr; gap: var(--sp-6); }
 }
 
-.pd-layout__media { min-width: 0; }
+.pd-layout__media { min-inline-size: 0; inline-size: 100%; }
 
 .pd-dossier {
   display: flex;
@@ -91,6 +107,8 @@
   border: 1px solid var(--c-hairline);
   border-radius: var(--radius-img);
   background: var(--c-surface);
+  min-inline-size: 0;
+  inline-size: 100%;
 }
 
 @media (max-width: 1023.98px) {
@@ -146,13 +164,15 @@
   gap: var(--sp-5);
   padding-block: var(--sp-7);
   border-block-start: 1px solid var(--c-hairline);
+  inline-size: 100%;
+  min-inline-size: 0;
 }
 
 .pd-block__head {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  max-inline-size: 32ch;
+  max-inline-size: 40ch;
 }
 
 .pd-block__title {
@@ -164,6 +184,15 @@
   text-wrap: balance;
 }
 
+@media (max-width: 767.98px) {
+  .pd-block__head {
+    align-items: center;
+    text-align: center;
+    margin-inline: auto;
+    max-inline-size: 100%;
+  }
+}
+
 /* Features list */
 .pd-features {
   display: grid;
@@ -173,6 +202,7 @@
   margin: 0;
   padding: 0;
   border-block: 1px solid var(--c-hairline);
+  inline-size: 100%;
 }
 
 @media (max-width: 767.98px) {
@@ -181,7 +211,7 @@
 
 .pd-features__item {
   display: grid;
-  grid-template-columns: 56px 1fr;
+  grid-template-columns: 48px 1fr;
   gap: var(--sp-3);
   align-items: baseline;
   padding: var(--sp-4) var(--sp-3);
@@ -217,6 +247,10 @@
   gap: var(--sp-2);
 }
 
+@media (max-width: 767.98px) {
+  .pd-apps { justify-content: center; }
+}
+
 .pd-app-chip {
   display: inline-flex;
   align-items: center;
@@ -243,6 +277,7 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--sp-3);
+  inline-size: 100%;
 }
 
 @media (max-width: 1023.98px) {
@@ -258,12 +293,13 @@
   border-radius: var(--radius-img);
   overflow: hidden;
   background: var(--c-navy-2);
+  inline-size: 100%;
 }
 
 .pd-detail img {
   display: block;
-  width: 100%;
-  height: 100%;
+  inline-size: 100%;
+  block-size: 100%;
   object-fit: cover;
   aspect-ratio: 4 / 3;
 }
@@ -281,6 +317,7 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--sp-5);
+  inline-size: 100%;
 }
 
 @media (max-width: 1023.98px) {
@@ -288,22 +325,21 @@
 }
 
 @media (max-width: 599.98px) {
-  .pd-related-grid { grid-template-columns: 1fr; }
+  .pd-related-grid { grid-template-columns: 1fr; gap: var(--sp-4); }
 }
 
 .pd-quote {
-  /* Premium B2B procurement enquiry surface — softly layered so the
-     form reads as a procured service, not a generic HTML form (§28). */
   position: relative;
   isolation: isolate;
   background: linear-gradient(160deg, var(--c-navy) 0%, var(--c-navy-2) 100%);
   color: #fff;
   border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: var(--radius-card);
-  padding: clamp(32px, 4vw, 56px);
+  padding: clamp(24px, 4vw, 56px);
   margin-block-start: var(--sp-8);
   box-shadow: var(--shadow-3);
   overflow: hidden;
+  inline-size: 100%;
 }
 
 .pd-quote::before {
@@ -328,7 +364,9 @@
   max-inline-size: 56ch;
 }
 
-/* QuoteForm now carries its own white surface internally. */
+@media (max-width: 767.98px) {
+  .pd-quote { text-align: center; }
+  .pd-quote .pd-block__head { align-items: center; text-align: center; margin-inline: auto; }
+  .pd-quote__lede { margin-inline: auto; }
+}
 
-/* On dark navy, give the form a contrasting surface so inputs and
-   the consent block read clearly. The form surface itself stays light. */

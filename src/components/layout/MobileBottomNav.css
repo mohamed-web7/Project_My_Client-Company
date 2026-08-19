@@ -1,12 +1,12 @@
 /* ============================================================================
    MOBILE BOTTOM NAVIGATION
    ============================================================================
-   App-grade, not a shrunken desktop menu.
+   App-grade, premium mobile navigation system.
 
-   - ≥48px touch targets (§49): 56px row + safe-area padding
-   - Active state = brand blue AND a top rule, never colour alone (§50)
-   - Direction-neutral: the grid and the centred rule are identical in RTL, so
-     no mirroring rules are needed at all
+   - >=48px touch targets with safe-area support
+   - Authentic tab-pill active state (tinted pill container + brand blue icon/label)
+   - Consistent icon sizing and legible typographic hierarchy
+   - High-contrast background with subtle top border and elevation
    ============================================================================ */
 
 .bottom-nav {
@@ -15,10 +15,11 @@
   inset-inline: 0;
   inset-block-end: 0;
   z-index: var(--z-header);
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(255, 255, 255, 0.96);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
           backdrop-filter: saturate(180%) blur(20px);
   border-block-start: 1px solid var(--c-border);
+  box-shadow: 0 -2px 14px rgba(7, 21, 34, 0.05);
   padding-block-end: env(safe-area-inset-bottom, 0px);
 }
 
@@ -29,9 +30,17 @@
 .bottom-nav__list {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
+  padding: 5px 6px;
+  gap: 2px;
+  margin: 0;
+  list-style: none;
 }
 
-.bottom-nav__item { display: flex; min-inline-size: 0; }
+.bottom-nav__item {
+  display: flex;
+  min-inline-size: 0;
+  justify-content: center;
+}
 
 .bottom-nav__link {
   position: relative;
@@ -40,12 +49,16 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 5px;
+  gap: 3px;
   min-inline-size: 0;
-  min-block-size: var(--bottom-nav-h);
-  padding: 9px 2px 8px;
-  color: var(--c-text-3);
-  transition: color var(--dur-fast) var(--ease-out);
+  min-block-size: 52px;
+  padding: 6px 3px;
+  border-radius: var(--radius-card, 8px);
+  color: var(--c-text-2);
+  text-decoration: none;
+  transition: background-color var(--dur-fast) var(--ease-out),
+              color var(--dur-fast) var(--ease-out),
+              transform var(--dur-fast) var(--ease-out);
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -53,66 +66,80 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  block-size: 24px;
-  transition: transform var(--dur-fast) var(--ease-out);
+  block-size: 22px;
+  inline-size: 22px;
+  color: var(--c-text-3);
+  transition: transform var(--dur-fast) var(--ease-out),
+              color var(--dur-fast) var(--ease-out);
 }
 
-.bottom-nav__link:active .bottom-nav__icon { transform: scale(0.92); }
+.bottom-nav__link:active { transform: scale(0.95); }
 
 .bottom-nav__label {
   max-inline-size: 100%;
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 500;
-  line-height: 1.1;
+  line-height: 1.15;
   letter-spacing: 0.01em;
   text-align: center;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  color: var(--c-text-2);
+  transition: color var(--dur-fast) var(--ease-out),
+              font-weight var(--dur-fast) var(--ease-out);
 }
 
-/* Active: brand blue + a centred rule along the top edge. */
-.bottom-nav__link::before {
-  content: '';
-  position: absolute;
-  inset-block-start: -1px;
-  inset-inline-start: 50%;
-  translate: -50% 0;
-  inline-size: 0;
-  block-size: 2px;
-  background: var(--c-brand);
-  transition: inline-size var(--dur-base) var(--ease-out);
+/* Active state: App-grade tab pill with brand tinted surface & brand blue weight */
+.bottom-nav__link.is-active {
+  color: var(--c-brand-700);
+  background: var(--c-brand-50, #EFF6FB);
 }
 
-.bottom-nav__link.is-active { color: var(--c-brand); }
-.bottom-nav__link.is-active::before { inline-size: 26px; }
-.bottom-nav__link.is-active .bottom-nav__label { font-weight: 600; }
+.bottom-nav__link.is-active .bottom-nav__icon {
+  color: var(--c-brand);
+  transform: translateY(-1px);
+}
+
+.bottom-nav__link.is-active .bottom-nav__label {
+  font-weight: 700;
+  color: var(--c-brand-700);
+}
 
 .bottom-nav__link:focus-visible {
   outline: none;
   background: var(--c-brand-50);
   color: var(--c-brand-700);
+  box-shadow: 0 0 0 2px var(--c-brand);
 }
 
 /* ---------------------------------------------------------------------------
-   Arabic labels need a touch more room than the Latin ones.
+   Arabic labels alignment and size.
    --------------------------------------------------------------------------- */
 
 html[dir="rtl"] .bottom-nav__label {
   font-size: 11px;
   letter-spacing: 0;
+  font-weight: 500;
+}
+
+html[dir="rtl"] .bottom-nav__link.is-active .bottom-nav__label {
+  font-weight: 700;
 }
 
 /* ---------------------------------------------------------------------------
-   Narrow phones. The label is allowed to shrink, the touch target is not.
+   Narrow phones (320px - 390px).
    --------------------------------------------------------------------------- */
 
 @media (max-width: 390px) {
+  .bottom-nav__list { padding: 4px 3px; gap: 1px; }
   .bottom-nav__label { font-size: 10px; }
-  .bottom-nav__link { gap: 4px; }
+  .bottom-nav__link { gap: 2px; padding: 5px 2px; min-block-size: 50px; }
 }
 
 @media (max-width: 340px) {
   .bottom-nav__label { font-size: 9.5px; letter-spacing: -0.01em; }
-  .bottom-nav__icon { block-size: 22px; }
+  .bottom-nav__icon { block-size: 20px; inline-size: 20px; }
 }
+
+

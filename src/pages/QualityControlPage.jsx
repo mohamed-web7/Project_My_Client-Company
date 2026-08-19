@@ -26,13 +26,6 @@ export default function QualityControlPage() {
 
   return (
     <>
-      <PageHero
-        eyebrow={t('nav.quality')}
-        title={t('quality.pageTitle')}
-        lede={t('quality.pageLede')}
-        sequence="05"
-        tone="minimal"
-      />
 
       {/* Dark technical opening */}
       <section className="qc-opening" aria-labelledby="qc-process">

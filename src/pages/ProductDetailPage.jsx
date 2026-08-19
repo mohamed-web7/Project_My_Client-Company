@@ -37,14 +37,6 @@ export default function ProductDetailPage() {
 
   return (
     <>
-      <PageHero
-        sequence="02"
-        tone="minimal"
-        size="compact"
-        eyebrow={t('sections.detail')}
-        title={t(product.nameKey)}
-        lede={t(product.shortDescriptionKey)}
-      />
 
       <div className="product-detail-page">
         <Container>

@@ -86,14 +86,6 @@ export default function ProductsPage() {
 
   return (
     <>
-      <PageHero
-        sequence="02"
-        tone="minimal"
-        size="compact"
-        eyebrow={t('sections.catalog')}
-        title={t('products.pageTitle')}
-        lede={t('products.pageLede')}
-      />
 
       {/* Catalog — compact intro, then filters, then grid */}
       <section className="catalog" aria-labelledby="catalog-title">

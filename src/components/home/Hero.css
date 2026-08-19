@@ -46,13 +46,14 @@
   position: absolute;
   inset: 0;
   background:
+    radial-gradient(ellipse at 35% 50%, rgba(5, 18, 29, 0.88) 0%, rgba(5, 18, 29, 0.45) 65%, transparent 100%),
     linear-gradient(to bottom,
-      rgba(5, 18, 29, 0.42) 0%,
-      rgba(5, 18, 29, 0.22) 34%,
-      rgba(5, 18, 29, 0.78) 100%),
+      rgba(5, 18, 29, 0.58) 0%,
+      rgba(5, 18, 29, 0.35) 34%,
+      rgba(5, 18, 29, 0.85) 100%),
     linear-gradient(to inline-end,
-      rgba(5, 18, 29, 0.80) 0%,
-      rgba(5, 18, 29, 0.34) 52%,
+      rgba(5, 18, 29, 0.85) 0%,
+      rgba(5, 18, 29, 0.45) 52%,
       rgba(5, 18, 29, 0) 88%);
 }
 
@@ -60,13 +61,13 @@
 @supports not (background: linear-gradient(to inline-end, #000, #fff)) {
   .hero__media::after {
     background:
-      linear-gradient(to bottom, rgba(5, 18, 29, 0.42) 0%, rgba(5, 18, 29, 0.22) 34%, rgba(5, 18, 29, 0.78) 100%),
-      linear-gradient(to right, rgba(5, 18, 29, 0.80) 0%, rgba(5, 18, 29, 0.34) 52%, rgba(5, 18, 29, 0) 88%);
+      linear-gradient(to bottom, rgba(5, 18, 29, 0.58) 0%, rgba(5, 18, 29, 0.35) 34%, rgba(5, 18, 29, 0.85) 100%),
+      linear-gradient(to right, rgba(5, 18, 29, 0.85) 0%, rgba(5, 18, 29, 0.45) 52%, rgba(5, 18, 29, 0) 88%);
   }
   html[dir="rtl"] .hero__media::after {
     background:
-      linear-gradient(to bottom, rgba(5, 18, 29, 0.42) 0%, rgba(5, 18, 29, 0.22) 34%, rgba(5, 18, 29, 0.78) 100%),
-      linear-gradient(to left, rgba(5, 18, 29, 0.80) 0%, rgba(5, 18, 29, 0.34) 52%, rgba(5, 18, 29, 0) 88%);
+      linear-gradient(to bottom, rgba(5, 18, 29, 0.58) 0%, rgba(5, 18, 29, 0.35) 34%, rgba(5, 18, 29, 0.85) 100%),
+      linear-gradient(to left, rgba(5, 18, 29, 0.85) 0%, rgba(5, 18, 29, 0.45) 52%, rgba(5, 18, 29, 0) 88%);
   }
 }
 
@@ -86,8 +87,6 @@
   flex-direction: column;
   align-items: flex-start;
   gap: var(--sp-5);
-  /* Measured so the headline breaks across two or three lines, never one long
-     ribbon on a 1920 monitor. */
   max-inline-size: 46rem;
 }
 
@@ -101,10 +100,9 @@
   font-weight: 600;
   letter-spacing: var(--tr-mono);
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.82);
+  color: rgba(255, 255, 255, 0.88);
 }
 
-/* Brand-blue tick instead of an orange chip — blue carries structure (§7). */
 .hero__eyebrow::before {
   content: '';
   position: absolute;
@@ -134,10 +132,9 @@ html[dir="rtl"] .hero__title { line-height: 1.24; letter-spacing: 0; }
 
 .hero__lede {
   margin: 0;
-  color: rgba(255, 255, 255, 0.84);
+  color: rgba(255, 255, 255, 0.88);
   font-size: var(--fs-lead);
   line-height: 1.65;
-  /* Short by design — the hero makes one claim, not five (§16). */
   max-inline-size: 52ch;
 }
 
@@ -145,8 +142,6 @@ html[dir="rtl"] .hero__title { line-height: 1.24; letter-spacing: 0; }
 
 /* ---------------------------------------------------------------------------
    Capability strip
-   Sits on its own ruled band rather than floating against the image edge, so
-   it reads as part of the composition instead of an afterthought (§17).
    --------------------------------------------------------------------------- */
 
 .hero__strip {
@@ -176,7 +171,6 @@ html[dir="rtl"] .hero__title { line-height: 1.24; letter-spacing: 0; }
 
 .hero__strip-icon { color: var(--c-brand-200); flex: none; }
 
-/* Hairline dividers between strip columns, direction-neutral. */
 .hero__strip-item + .hero__strip-item {
   padding-inline-start: var(--sp-5);
   border-inline-start: 1px solid rgba(255, 255, 255, 0.14);
@@ -199,13 +193,7 @@ html[dir="rtl"] .hero__title { line-height: 1.24; letter-spacing: 0; }
 }
 
 /* ---------------------------------------------------------------------------
-   MOBILE (§18, §46)
-   A deliberately different composition, not a squeezed desktop:
-     · centred copy — at this width a centred stack scans faster
-     · smaller headline with a controlled measure so it cannot eat the screen
-     · full-width stacked CTAs, always inside the viewport
-     · capability strip is not rendered (see Hero.jsx / HomePage.jsx)
-     · scrim rebalanced to vertical only, because there is no side inset
+   MOBILE (§18, §46) — Controlled scrim, centered text, breathable scale
    --------------------------------------------------------------------------- */
 
 @media (max-width: 767.98px) {
@@ -215,49 +203,62 @@ html[dir="rtl"] .hero__title { line-height: 1.24; letter-spacing: 0; }
   }
 
   .hero__media::after {
-    background: linear-gradient(to bottom,
-      rgba(5, 18, 29, 0.52) 0%,
-      rgba(5, 18, 29, 0.42) 40%,
-      rgba(5, 18, 29, 0.84) 100%);
+    background:
+      radial-gradient(circle at 50% 45%, rgba(5, 18, 29, 0.88) 0%, rgba(5, 18, 29, 0.72) 65%, rgba(5, 18, 29, 0.50) 100%),
+      linear-gradient(to bottom,
+        rgba(5, 18, 29, 0.75) 0%,
+        rgba(5, 18, 29, 0.55) 40%,
+        rgba(5, 18, 29, 0.94) 100%);
   }
 
   .hero__image { object-position: center 34%; }
 
   .hero__inner {
     align-items: center;
-    padding-block: var(--sp-9);
+    padding-block: var(--sp-8);
   }
 
   .hero__content {
     align-items: center;
     text-align: center;
-    max-inline-size: 30rem;
+    max-inline-size: 32rem;
     margin-inline: auto;
     gap: var(--sp-4);
   }
 
   .hero__title {
-    font-size: clamp(1.875rem, 1.35rem + 2.6vw, 2.5rem);
-    line-height: 1.14;
+    font-size: clamp(1.875rem, 1.3rem + 2.5vw, 2.35rem);
+    line-height: 1.16;
+    letter-spacing: -0.02em;
   }
+
+  html[dir="rtl"] .hero__title { line-height: 1.32; }
 
   .hero__lede {
     font-size: var(--fs-body);
+    line-height: 1.65;
     max-inline-size: 38ch;
+    color: rgba(255, 255, 255, 0.90);
   }
 
-  .hero__ctas { inline-size: 100%; }
+  .hero__ctas {
+    inline-size: 100%;
+    margin-block-start: var(--sp-3);
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+  }
 }
 
 @media (max-width: 430px) {
   .hero { min-block-size: clamp(470px, calc(80vh - var(--header-h)), 560px); }
-  .hero__title { font-size: clamp(1.75rem, 1.3rem + 2.4vw, 2.125rem); }
+  .hero__title { font-size: clamp(1.75rem, 1.25rem + 2.4vw, 2.125rem); }
   .hero__lede { max-inline-size: 34ch; }
 }
 
 @media (max-width: 360px) {
   .hero { min-block-size: 440px; }
-  .hero__inner { padding-block: var(--sp-8); }
+  .hero__inner { padding-block: var(--sp-6); }
   .hero__title { font-size: 1.625rem; }
   .hero__lede { font-size: var(--fs-sm); }
 }
@@ -267,3 +268,4 @@ html[dir="rtl"] .hero__title { line-height: 1.24; letter-spacing: 0; }
   .hero { min-block-size: 420px; }
   .hero__inner { padding-block: var(--sp-6); }
 }
+

@@ -112,46 +112,50 @@ const ICONS = {
   ),
   /* --------------------------------------------------------------------
      Bottom-nav glyphs.
-     Drawn on a shared 24px grid at 1.7 stroke so the row reads as one
-     family. Each shape says something about its destination rather than
-     falling back to a generic pictogram (§13).
+     Clean, professional Lucide-grade outline icons on a 24x24 grid.
      -------------------------------------------------------------------- */
 
-  /* House with a solid door — reads instantly at 22px. */
+  /* Modern outline House */
   'nav-home': (
-    <g fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M3.5 10.6 12 4l8.5 6.6" />
-      <path d="M5.6 9.6V20h12.8V9.6" />
-      <path d="M9.9 20v-5.4h4.2V20" />
+    <g fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M3 10.5L12 3l9 7.5V20a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-9.5z" />
+      <path d="M9 22v-6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v6" />
     </g>
   ),
-  /* Stacked flooring tiles in perspective — the actual product. */
+  /* Isometric 3D package / products box */
   'nav-products': (
-    <g fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M12 3.4 20.6 8 12 12.6 3.4 8z" />
-      <path d="M3.4 12.2 12 16.8l8.6-4.6" />
-      <path d="M3.4 16.4 12 21l8.6-4.6" />
+    <g fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+      <path d="m3.3 7 8.7 5 8.7-5" />
+      <path d="M12 22V12" />
     </g>
   ),
-  /* Floor plan / zoned environment — where the product is installed. */
+  /* 4-quadrant layout / applications grid */
   'nav-applications': (
-    <g fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="3.4" y="3.4" width="17.2" height="17.2" rx="1.6" />
-      <path d="M3.4 10.2h17.2M10.2 10.2v10.4" />
+    <g fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <rect width="7" height="7" x="3" y="3" rx="1.5" />
+      <rect width="7" height="7" x="14" y="3" rx="1.5" />
+      <rect width="7" height="7" x="14" y="14" rx="1.5" />
+      <rect width="7" height="7" x="3" y="14" rx="1.5" />
     </g>
   ),
-  /* Factory silhouette — the company. */
+  /* Corporate headquarters / Building / Factory */
   'nav-about': (
-    <g fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M3.2 20.6V10.4l5 3.1v-3.1l5 3.1v-3.1l5 3.1V4.6h2.6v16z" />
-      <path d="M7 17.4h1.8M11.4 17.4h1.8M15.8 17.4h1.8" />
+    <g fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" />
+      <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" />
+      <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" />
+      <path d="M10 6h4" />
+      <path d="M10 10h4" />
+      <path d="M10 14h4" />
+      <path d="M10 18h4" />
     </g>
   ),
-  /* Envelope — start the conversation. */
+  /* Envelope / Contact */
   'nav-contact': (
-    <g fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="3" y="5.4" width="18" height="13.2" rx="1.7" />
-      <path d="M3.6 7 12 13l8.4-6" />
+    <g fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <rect width="20" height="16" x="2" y="4" rx="2" />
+      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
     </g>
   ),
 

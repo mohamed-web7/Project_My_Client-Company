@@ -42,14 +42,16 @@ export default function ServiceSupportPage() {
 
   return (
     <>
-      <PageHero
-        eyebrow={t('sections.service')}
-        title={t('service.pageTitle')}
-        lede={t('service.pageLede')}
-        sequence="04"
-        tone="minimal"
-        size="compact"
-      />
+      <header className="svc-page-hero">
+        <Container>
+          <Reveal className="svc-page-hero__inner">
+            <span className="edn">04 — {t('sections.service')}</span>
+            <h1 className="svc-page-hero__title">{t('service.pageTitle')}</h1>
+            <p className="svc-page-hero__lede">{t('service.pageLede')}</p>
+          </Reveal>
+        </Container>
+      </header>
+
 
       {/* Featured OEM / Customization block — §38 */}
       <Section tone="surface" aria-labelledby="svc-oem-title">

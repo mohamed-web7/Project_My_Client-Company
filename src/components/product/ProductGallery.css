@@ -1,31 +1,35 @@
 /* ============================================================================
    ProductGallery — main image + thumbnails
-   Real product photography uses object-fit: cover; thumbnails square.
-   Light surface; bordered container so empty/loading states don't look broken.
+   - Crisp 4:3 main container with clean border & subtle surface
+   - Previous/Next arrows positioned at container edges with clear directional cues
+   - Horizontally scrollable thumbnails with zero viewport overflow
    ============================================================================ */
 
 .product-gallery {
   display: flex;
   flex-direction: column;
   gap: var(--sp-3);
+  inline-size: 100%;
+  min-inline-size: 0;
 }
 
 .product-gallery__main {
   position: relative;
   background: var(--c-surface-2, #FBFCFD);
   border: 1px solid var(--c-border);
-  border-radius: var(--radius-card);
+  border-radius: var(--radius-card, 8px);
   overflow: hidden;
   aspect-ratio: 4 / 3;
   display: flex;
   align-items: center;
   justify-content: center;
+  inline-size: 100%;
 }
 
 .product-gallery__image {
   display: block;
-  width: 100%;
-  height: 100%;
+  inline-size: 100%;
+  block-size: 100%;
   object-fit: cover;
   transition: opacity var(--dur-fast) var(--ease-out);
 }
@@ -34,15 +38,17 @@
   position: absolute;
   inset-block-start: 50%;
   transform: translateY(-50%);
-  width: 44px;
-  height: 44px;
+  inline-size: 42px;
+  block-size: 42px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.95);
   color: var(--c-text);
   display: inline-grid;
   place-items: center;
-  box-shadow: var(--shadow-2);
+  box-shadow: var(--shadow-2, 0 4px 16px rgba(7, 21, 34, 0.1));
   border: 1px solid var(--c-border);
+  cursor: pointer;
+  z-index: 2;
   transition: background var(--dur-fast) var(--ease-out),
               transform var(--dur-fast) var(--ease-out),
               color var(--dur-fast) var(--ease-out);
@@ -61,38 +67,36 @@
 .product-gallery__nav--prev { inset-inline-start: 12px; }
 .product-gallery__nav--next { inset-inline-end: 12px; }
 
-.product-gallery__nav--prev svg,
-.product-gallery__nav--next svg {
-  transition: transform var(--dur-fast) var(--ease-out);
+.product-gallery__nav--prev:hover svg {
+  transform: translateX(-3px);
 }
 
-.product-gallery__nav:hover svg {
-  transform: translateX(2px);
-}
-
-html[dir="rtl"] .product-gallery__nav:hover svg {
-  transform: translateX(-2px);
+.product-gallery__nav--next:hover svg {
+  transform: translateX(3px);
 }
 
 /* Thumbnails */
 .product-gallery__thumbs {
   list-style: none;
   margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
+  padding: 2px;
+  display: flex;
   gap: var(--sp-2);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
 }
 
 .product-gallery__thumb-wrap {
-  display: block;
+  flex: 0 0 72px;
 }
 
 .product-gallery__thumb {
   display: block;
-  width: 100%;
+  inline-size: 100%;
   aspect-ratio: 1 / 1;
-  border-radius: var(--radius-img);
+  border-radius: var(--radius-img, 6px);
   overflow: hidden;
   border: 2px solid transparent;
   background: var(--c-surface-2, #FBFCFD);
@@ -109,6 +113,7 @@ html[dir="rtl"] .product-gallery__nav:hover svg {
 
 .product-gallery__thumb.is-active {
   border-color: var(--c-brand);
+  box-shadow: 0 0 0 1px var(--c-brand);
 }
 
 .product-gallery__thumb:focus-visible {
@@ -117,15 +122,17 @@ html[dir="rtl"] .product-gallery__nav:hover svg {
 }
 
 .product-gallery__thumb img {
-  width: 100%;
-  height: 100%;
+  inline-size: 100%;
+  block-size: 100%;
   object-fit: cover;
   display: block;
 }
 
 /* Responsive */
 @media (max-width: 600px) {
-  .product-gallery__main { aspect-ratio: 1 / 1; }
-  .product-gallery__thumbs { grid-template-columns: repeat(auto-fit, minmax(60px, 1fr)); gap: var(--sp-1); }
-  .product-gallery__nav { width: 36px; height: 36px; }
+  .product-gallery__main { aspect-ratio: 4 / 3; }
+  .product-gallery__thumb-wrap { flex: 0 0 60px; }
+  .product-gallery__nav { inline-size: 36px; block-size: 36px; }
+  .product-gallery__nav--prev { inset-inline-start: 8px; }
+  .product-gallery__nav--next { inset-inline-end: 8px; }
 }

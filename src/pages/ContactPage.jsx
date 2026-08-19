@@ -23,14 +23,6 @@ export default function ContactPage() {
   const { t, tn } = useLanguage();
   return (
     <>
-      <PageHero
-        eyebrow={t('sections.contact')}
-        title={t('contact.pageTitle')}
-        lede={t('contact.pageLede')}
-        sequence="06"
-        tone="minimal"
-        size="compact"
-      />
 
       <Section tone="light" className="contact-page__layout">
         <Container>

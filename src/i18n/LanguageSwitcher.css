@@ -132,9 +132,6 @@
 .lang-switcher--compact .lang-switcher__menu {
   inset-inline-end: 0;
   inset-inline-start: auto;
+  max-width: calc(100vw - 24px);
 }
 
-[dir="rtl"] .lang-switcher--compact .lang-switcher__menu {
-  inset-inline-end: auto;
-  inset-inline-start: 0;
-}
